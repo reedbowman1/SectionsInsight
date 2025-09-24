@@ -1,51 +1,51 @@
-interface Query {
+export interface Query {
 	body: Body;
 	options: Options;
 }
 
-interface Body {
+export interface Body {
 	where: Filter;
 }
 
-type Filter = LogicComparison | MComparison | SComparison | Negation | EmptyFilter; // EMPTY
-type Logic = "AND" | "OR";
-type MComparator = "LT" | "GT" | "EQ";
+export type Filter = LogicComparison | MComparison | SComparison | Negation | EmptyFilter; // EMPTY
+export type Logic = "AND" | "OR";
+export type MComparator = "LT" | "GT" | "EQ";
 
-interface EmptyFilter {
+export interface EmptyFilter {
 	type: "EMPTY";
 }
 
-interface LogicComparison {
+export interface LogicComparison {
 	type: "LOGIC";
 	op: Logic;
 	filterList: Filter[]; // FILTER_LIST
 }
 
-interface MComparison {
+export interface MComparison {
 	type: "MCOMPARISON";
 	op: MComparator;
-	key: mKey; // M_KEY
+	key: string; // M_KEY
 	input: number;
 }
 
-interface SComparison {
+export interface SComparison {
 	type: "SCOMPARISON";
 	op: "IS";
-	key: sKey; // S_KEY
+	key: string; // S_KEY
 	input: string; // INPUT_STRING
 }
 
-interface Negation {
+export interface Negation {
 	type: "NEGATION";
 	op: "NOT";
 	filter: Filter;
 }
 
-interface Options {
-	columns: key[]; // KEY_LIST
-	order?: key; // KEY
+export interface Options {
+	columns: string[]; // KEY_LIST
+	order?: string; // KEY
 }
 
-type key = string; // KEY
-type mKey = string; // M_KEY
-type sKey = string; // S_KEY
+// export type key = string; // KEY
+// export type mKey = string; // M_KEY
+// export type sKey = string; // S_KEY
