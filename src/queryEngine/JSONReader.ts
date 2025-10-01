@@ -1,3 +1,4 @@
+import { Log } from "@ubccpsc310/project-support";
 import { InsightError } from "../controller/IInsightFacade";
 import {
 	Query,
@@ -9,6 +10,7 @@ import {
 	Negation,
 	Options,
 	EmptyFilter,
+	Logic,
 } from "./QueryTypes";
 
 export function parseQuery(raw: unknown): Query {
@@ -30,20 +32,19 @@ export function parseQuery(raw: unknown): Query {
 	return { body, options };
 }
 
-function parseFilter(raw: any): Filter {
-	// empty WHERE means match all
+export function parseFilter(raw: any): Filter {
 	if (!raw || Object.keys(raw).length === 0) {
-		return {} as EmptyFilter;
+		return { type: "EMPTY", op: "EMPTY" } as EmptyFilter;
 	}
 
 	if ("AND" in raw || "OR" in raw) {
 		const opr = "AND" in raw ? "AND" : "OR";
 		const filters = (raw[opr] as any[]).map(parseFilter);
-		return { op: opr, filterList: filters } as LogicComparison;
+		return { type: "LOGIC", op: opr, filterList: filters } as LogicComparison;
 	}
 
 	if ("NOT" in raw) {
-		return { filter: parseFilter(raw.NOT) } as Negation;
+		return { type: "NEGATION", filter: parseFilter(raw.NOT) } as Negation;
 	}
 
 	if ("LT" in raw || "GT" in raw || "EQ" in raw) {
@@ -51,20 +52,20 @@ function parseFilter(raw: any): Filter {
 		const inner = raw[opr];
 		const keyIn = Object.keys(inner)[0];
 		const valIn = inner[keyIn];
-		return { op: opr, key: keyIn, input: valIn } as MComparison;
+		return { type: "MCOMPARISON", op: opr, key: keyIn, input: valIn } as MComparison;
 	}
 
 	if ("IS" in raw) {
 		const inner = raw.IS;
 		const keyIn = Object.keys(inner)[0];
 		const valIn = inner[keyIn];
-		return { op: "IS", key: keyIn, input: valIn } as SComparison;
+		return { type: "SCOMPARISON", op: "IS", key: keyIn, input: valIn } as SComparison;
 	}
 
 	throw new InsightError("Invalid Query");
 }
 
-function parseOptions(raw: any): Options {
+export function parseOptions(raw: any): Options {
 	if (!("COLUMNS" in raw)) {
 		throw new InsightError("COLUMNS missing");
 	}
@@ -80,3 +81,52 @@ function parseOptions(raw: any): Options {
 // const reader = new JSONReader('./queries.json');
 // const queries = reader.readQueries();
 // console.log(queries);
+
+/*
+const q = parseQuery({
+	WHERE: {
+		AND: [
+			{
+				OR: [
+					{
+						LT: {
+							sections_avg: 60,
+						},
+					},
+					{
+						GT: {
+							sections_pass: 100,
+						},
+					},
+				],
+			},
+			{
+				EQ: {
+					sections_year: 2010,
+				},
+			},
+			{
+				NOT: {
+					IS: {
+						sections_instructor: "v*",
+					},
+				},
+			},
+			{
+				IS: {
+					sections_dept: "cps*",
+				},
+			},
+		],
+	},
+	OPTIONS: {
+		COLUMNS: ["sections_dept", "sections_id", "sections_avg", "sections_instructor", "sections_year"],
+		ORDER: "sections_avg",
+	},
+});
+
+console.log(q);
+console.log((q.body.where as LogicComparison).filterList);
+console.log(((q.body.where as LogicComparison).filterList.at(0) as LogicComparison).filterList);
+
+*/

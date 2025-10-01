@@ -7,36 +7,44 @@ export interface Body {
 	where: Filter;
 }
 
-export type Filter = LogicComparison | MComparison | SComparison | Negation | EmptyFilter; // EMPTY
+export interface BaseFilter {
+	type: string;
+	op: FilterOperator;
+}
+
+export type FilterOperator = Logic | MComparator | "IS" | "NOT" | "EMPTY";
+
+export type Filter = BaseFilter; // EMPTY
 export type Logic = "AND" | "OR";
 export type MComparator = "LT" | "GT" | "EQ";
 
 export interface EmptyFilter {
-	type: "EMPTY";
+	type: string;
+	op: "EMPTY";
 }
 
 export interface LogicComparison {
-	type: "LOGIC";
+	type: string;
 	op: Logic;
 	filterList: Filter[]; // FILTER_LIST
 }
 
 export interface MComparison {
-	type: "MCOMPARISON";
+	type: string;
 	op: MComparator;
 	key: string; // M_KEY
 	input: number;
 }
 
 export interface SComparison {
-	type: "SCOMPARISON";
+	type: string;
 	op: "IS";
 	key: string; // S_KEY
 	input: string; // INPUT_STRING
 }
 
 export interface Negation {
-	type: "NEGATION";
+	type: string;
 	op: "NOT";
 	filter: Filter;
 }
