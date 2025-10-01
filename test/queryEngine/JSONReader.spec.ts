@@ -63,6 +63,43 @@ describe("JSONReader", function () {
 				expect(err).to.be.instanceOf(InsightError);
 			}
 		});
+
+		it("should reject a query with extra keys", () => {
+			try {
+				parseQuery({
+					WHERE: {
+						IS: {
+							sections_dept: "cps*",
+						},
+					},
+					OPTIONS: {
+						COLUMNS: ["sections_dept"],
+					},
+					EXTRA: "field",
+				});
+				expect.fail("Should have thrown an error");
+			} catch (err) {
+				expect(err).to.be.instanceOf(InsightError);
+			}
+		});
+
+		it("should return a valid query for a valid input", () => {
+			let result;
+			try {
+				result = parseQuery({
+					WHERE: {
+						IS: {
+							sections_dept: "cps*",
+						},
+					},
+					OPTIONS: {
+						COLUMNS: ["sections_dept"],
+					},
+				});
+			} catch (err) {
+				expect.fail("Incorrectly threw an Error");
+			}
+		});
 	});
 
 	describe("parseFilter", function () {

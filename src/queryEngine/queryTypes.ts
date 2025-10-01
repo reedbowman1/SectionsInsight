@@ -18,32 +18,27 @@ export type Filter = BaseFilter; // EMPTY
 export type Logic = "AND" | "OR";
 export type MComparator = "LT" | "GT" | "EQ";
 
-export interface EmptyFilter {
-	type: string;
-	op: "EMPTY";
-}
-
-export interface LogicComparison {
+export interface LogicComparison extends BaseFilter {
 	type: string;
 	op: Logic;
 	filterList: Filter[]; // FILTER_LIST
 }
 
-export interface MComparison {
+export interface MComparison extends BaseFilter {
 	type: string;
 	op: MComparator;
 	key: string; // M_KEY
 	input: number;
 }
 
-export interface SComparison {
+export interface SComparison extends BaseFilter {
 	type: string;
 	op: "IS";
 	key: string; // S_KEY
 	input: string; // INPUT_STRING
 }
 
-export interface Negation {
+export interface Negation extends BaseFilter {
 	type: string;
 	op: "NOT";
 	filter: Filter;

@@ -1,17 +1,6 @@
 import { Log } from "@ubccpsc310/project-support";
 import { InsightError } from "../controller/IInsightFacade";
-import {
-	Query,
-	Body,
-	Filter,
-	LogicComparison,
-	MComparison,
-	SComparison,
-	Negation,
-	Options,
-	EmptyFilter,
-	Logic,
-} from "./QueryTypes";
+import { Query, Body, Filter, LogicComparison, MComparison, SComparison, Negation, Options } from "./QueryTypes";
 
 export function parseQuery(raw: unknown): Query {
 	if (typeof raw !== "object" || raw === null) {
@@ -26,6 +15,14 @@ export function parseQuery(raw: unknown): Query {
 		throw new InsightError("Query missing OPTIONS");
 	}
 
+	// Check for extra keys
+	const allowedKeys = ["WHERE", "OPTIONS"];
+	const queryKeys = Object.keys(obj);
+	const hasExtraKeys = queryKeys.some((key) => !allowedKeys.includes(key));
+	if (hasExtraKeys) {
+		throw new InsightError("Query contains invalid fields");
+	}
+
 	const body: Body = { where: parseFilter(obj.WHERE) };
 	const options: Options = parseOptions(obj.OPTIONS);
 
@@ -34,7 +31,7 @@ export function parseQuery(raw: unknown): Query {
 
 export function parseFilter(raw: any): Filter {
 	if (!raw || Object.keys(raw).length === 0) {
-		return { type: "EMPTY", op: "EMPTY" } as EmptyFilter;
+		return { type: "EMPTY", op: "EMPTY" } as Filter; // EMPTY filter
 	}
 
 	if ("AND" in raw || "OR" in raw) {
@@ -82,7 +79,6 @@ export function parseOptions(raw: any): Options {
 // const queries = reader.readQueries();
 // console.log(queries);
 
-/*
 const q = parseQuery({
 	WHERE: {
 		AND: [
@@ -128,5 +124,3 @@ const q = parseQuery({
 console.log(q);
 console.log((q.body.where as LogicComparison).filterList);
 console.log(((q.body.where as LogicComparison).filterList.at(0) as LogicComparison).filterList);
-
-*/
