@@ -1,4 +1,3 @@
-import { Log } from "@ubccpsc310/project-support";
 import { InsightError } from "../controller/IInsightFacade";
 import { Query, Body, Filter, LogicComparison, MComparison, SComparison, Negation, Options } from "./QueryTypes";
 
@@ -41,7 +40,7 @@ export function parseFilter(raw: any): Filter {
 	}
 
 	if ("NOT" in raw) {
-		return { type: "NEGATION", filter: parseFilter(raw.NOT) } as Negation;
+		return { type: "NEGATION", op: "NOT", filter: parseFilter(raw.NOT) } as Negation;
 	}
 
 	if ("LT" in raw || "GT" in raw || "EQ" in raw) {
@@ -79,48 +78,48 @@ export function parseOptions(raw: any): Options {
 // const queries = reader.readQueries();
 // console.log(queries);
 
-const q = parseQuery({
-	WHERE: {
-		AND: [
-			{
-				OR: [
-					{
-						LT: {
-							sections_avg: 60,
-						},
-					},
-					{
-						GT: {
-							sections_pass: 100,
-						},
-					},
-				],
-			},
-			{
-				EQ: {
-					sections_year: 2010,
-				},
-			},
-			{
-				NOT: {
-					IS: {
-						sections_instructor: "v*",
-					},
-				},
-			},
-			{
-				IS: {
-					sections_dept: "cps*",
-				},
-			},
-		],
-	},
-	OPTIONS: {
-		COLUMNS: ["sections_dept", "sections_id", "sections_avg", "sections_instructor", "sections_year"],
-		ORDER: "sections_avg",
-	},
-});
+// const q = parseQuery({
+// 	WHERE: {
+// 		AND: [
+// 			{
+// 				OR: [
+// 					{
+// 						LT: {
+// 							sections_avg: 60,
+// 						},
+// 					},
+// 					{
+// 						GT: {
+// 							sections_pass: 100,
+// 						},
+// 					},
+// 				],
+// 			},
+// 			{
+// 				EQ: {
+// 					sections_year: 2010,
+// 				},
+// 			},
+// 			{
+// 				NOT: {
+// 					IS: {
+// 						sections_instructor: "v*",
+// 					},
+// 				},
+// 			},
+// 			{
+// 				IS: {
+// 					sections_dept: "cps*",
+// 				},
+// 			},
+// 		],
+// 	},
+// 	OPTIONS: {
+// 		COLUMNS: ["sections_dept", "sections_id", "sections_avg", "sections_instructor", "sections_year"],
+// 		ORDER: "sections_avg",
+// 	},
+// });
 
-console.log(q);
-console.log((q.body.where as LogicComparison).filterList);
-console.log(((q.body.where as LogicComparison).filterList.at(0) as LogicComparison).filterList);
+// console.log(q);
+// console.log((q.body.where as LogicComparison).filterList);
+// console.log(((q.body.where as LogicComparison).filterList.at(0) as LogicComparison).filterList);

@@ -1,6 +1,6 @@
 import { expect } from "chai";
 import { parseFilter, parseOptions, parseQuery } from "../../src/queryEngine/JSONReader";
-import { Negation } from "../../src/queryEngine/QueryTypes";
+import { Negation, SComparison } from "../../src/queryEngine/QueryTypes";
 import { InsightError } from "../../src/controller/IInsightFacade";
 
 describe("JSONReader", function () {
@@ -84,9 +84,8 @@ describe("JSONReader", function () {
 		});
 
 		it("should return a valid query for a valid input", () => {
-			let result;
 			try {
-				result = parseQuery({
+				const result = parseQuery({
 					WHERE: {
 						IS: {
 							sections_dept: "cps*",
@@ -96,8 +95,13 @@ describe("JSONReader", function () {
 						COLUMNS: ["sections_dept"],
 					},
 				});
+				expect(result.body.where.op).to.deep.equal("IS");
+				expect((result.body.where as SComparison).input).to.deep.equal("cps*");
+				expect((result.body.where as SComparison).key).to.deep.equal("sections_dept");
+				expect(result.options.columns).to.deep.equal(["sections_dept"]);
 			} catch (err) {
 				expect.fail("Incorrectly threw an Error");
+				err;
 			}
 		});
 	});
@@ -109,6 +113,7 @@ describe("JSONReader", function () {
 				result = parseFilter({});
 			} catch (err) {
 				expect.fail("Incorrectly threw an Error");
+				err;
 			}
 			//console.log(result);
 			expect(result.type).to.deep.equal("EMPTY");
