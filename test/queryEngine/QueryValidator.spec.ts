@@ -1,7 +1,6 @@
 import { expect } from "chai";
-import { parseFilter, parseOptions, parseQuery } from "../../src/queryEngine/JSONReader";
-import { Negation, SComparison } from "../../src/queryEngine/QueryTypes";
-import { InsightError } from "../../src/controller/IInsightFacade";
+import { parseFilter, parseQuery } from "../../src/queryEngine/JSONReader";
+import { SComparison } from "../../src/queryEngine/QueryTypes";
 import { QueryValidator } from "../../src/queryEngine/QueryValidator";
 
 describe("QueryValidator", function () {
@@ -39,7 +38,121 @@ describe("QueryValidator", function () {
 					COLUMNS: ["sections_dept"],
 				},
 			});
-			return expect(validator.validateQuery(query)).to.eventually.equal(true);
+			const r = validator.validateQuery(query);
+			return expect(r).to.eventually.equal(true);
+		});
+
+		it("should accept a query with IS with asterisks", function () {
+			const query = parseQuery({
+				WHERE: {
+					IS: {
+						sections_dept: "*cpsc*",
+					},
+				},
+				OPTIONS: {
+					COLUMNS: ["sections_dept"],
+				},
+			});
+			const r = validator.validateQuery(query);
+			return expect(r).to.eventually.equal(true);
+		});
+
+		it("should reject an IS query with asterisks in the middle", function () {
+			const query = parseQuery({
+				WHERE: {
+					IS: {
+						sections_dept: "*cp*sc*",
+					},
+				},
+				OPTIONS: {
+					COLUMNS: ["sections_dept"],
+				},
+			});
+			const r = validator.validateQuery(query);
+			return expect(r).to.eventually.equal(false);
+		});
+	});
+
+	describe("getSInputString", function () {
+		beforeEach(function () {
+			validator = new QueryValidator();
+		});
+		it("should remove asterisks from both ends of a string", function () {
+			const input = "*hello*";
+			const result = validator.getSInputString(input);
+			expect(result).to.equal("hello");
+		});
+		it("should remove asterisk from the start of a string", function () {
+			const input = "*hello";
+			const result = validator.getSInputString(input);
+			expect(result).to.equal("hello");
+		});
+		it("should remove asterisk from the end of a string", function () {
+			const input = "hello*";
+			const result = validator.getSInputString(input);
+			expect(result).to.equal("hello");
+		});
+		it("should return the same string if there are no asterisks", function () {
+			const input = "hello";
+			const result = validator.getSInputString(input);
+			expect(result).to.equal("hello");
+		});
+	});
+
+	describe("validateKeyId", function () {
+		beforeEach(function () {
+			validator = new QueryValidator();
+		});
+		it("should return true for valid key with existing dataset id", async function () {
+			const key = "sections_dept";
+			const result = await validator.validateKeyId(key);
+			expect(result).to.equal(true);
+		});
+		it("should return false for valid key with non-existing dataset id", async function () {
+			const key = "nonexistent_dept";
+			const result = await validator.validateKeyId(key);
+			expect(result).to.equal(false);
+		});
+	});
+
+	describe("parseKey", function () {
+		beforeEach(function () {
+			validator = new QueryValidator();
+		});
+		it("should correctly parse a valid key", function () {
+			const key = "sections_dept";
+			const result = validator.parseKey(key);
+			expect(result).to.deep.equal(["sections", "dept"]);
+		});
+		it("should return an empty array for an invalid key", function () {
+			const key = "invalidkey";
+			const result = validator.parseKey(key);
+			expect(result).to.deep.equal([]);
+		});
+	});
+
+	describe("validateFilter", function () {
+		beforeEach(function () {
+			validator = new QueryValidator();
+		});
+		it("should validate a simple IS filter", async function () {
+			const filter = parseFilter({
+				IS: {
+					sections_dept: "cpsc",
+				},
+			}) as SComparison;
+			const result = await validator.validateFilter(filter);
+			expect(result).to.equal(true);
+		});
+		it("should validate an IS filter with asterisks", async function () {
+			const filter = parseFilter({
+				IS: {
+					sections_dept: "*cpsc*",
+				},
+			}) as SComparison;
+			const result = await validator.validateFilter(filter);
+			//console.log("result = ", result);
+			expect(result).to.equal(true);
 		});
 	});
 });
