@@ -1,16 +1,18 @@
 import { expect } from "chai";
-import { parseFilter, parseQuery } from "../../src/queryEngine/JSONReader";
+import { JSONReader } from "../../src/queryEngine/JSONReader";
 import { SComparison } from "../../src/queryEngine/QueryTypes";
 import { QueryValidator } from "../../src/queryEngine/QueryValidator";
 
 describe("QueryValidator", function () {
 	let validator: QueryValidator;
+	let reader: JSONReader;
+	before(function () {
+		reader = new JSONReader();
+		validator = new QueryValidator();
+	});
 	describe("validateQuery", function () {
-		beforeEach(function () {
-			validator = new QueryValidator();
-		});
 		it("should accept empty columns and empty WHERE", function () {
-			const query = parseQuery({
+			const query = reader.parseQuery({
 				WHERE: {},
 				OPTIONS: {
 					COLUMNS: [],
@@ -19,7 +21,7 @@ describe("QueryValidator", function () {
 			return expect(validator.validateQuery(query)).to.eventually.equal(true);
 		});
 		it("should accept a query with empty WHERE and a valid COLUMNS", function () {
-			const query = parseQuery({
+			const query = reader.parseQuery({
 				WHERE: {},
 				OPTIONS: {
 					COLUMNS: ["sections_dept"],
@@ -28,7 +30,7 @@ describe("QueryValidator", function () {
 			return expect(validator.validateQuery(query)).to.eventually.equal(true);
 		});
 		it("should accept a query with simple IS", function () {
-			const query = parseQuery({
+			const query = reader.parseQuery({
 				WHERE: {
 					IS: {
 						sections_dept: "cpsc",
@@ -43,7 +45,7 @@ describe("QueryValidator", function () {
 		});
 
 		it("should accept a query with IS with asterisks", function () {
-			const query = parseQuery({
+			const query = reader.parseQuery({
 				WHERE: {
 					IS: {
 						sections_dept: "*cpsc*",
@@ -58,7 +60,7 @@ describe("QueryValidator", function () {
 		});
 
 		it("should reject an IS query with asterisks in the middle", function () {
-			const query = parseQuery({
+			const query = reader.parseQuery({
 				WHERE: {
 					IS: {
 						sections_dept: "*cp*sc*",
@@ -74,9 +76,6 @@ describe("QueryValidator", function () {
 	});
 
 	describe("getSInputString", function () {
-		beforeEach(function () {
-			validator = new QueryValidator();
-		});
 		it("should remove asterisks from both ends of a string", function () {
 			const input = "*hello*";
 			const result = validator.getSInputString(input);
@@ -100,9 +99,6 @@ describe("QueryValidator", function () {
 	});
 
 	describe("validateKeyId", function () {
-		beforeEach(function () {
-			validator = new QueryValidator();
-		});
 		it("should return true for valid key with existing dataset id", async function () {
 			const key = "sections_dept";
 			const result = await validator.validateKeyId(key);
@@ -116,9 +112,6 @@ describe("QueryValidator", function () {
 	});
 
 	describe("parseKey", function () {
-		beforeEach(function () {
-			validator = new QueryValidator();
-		});
 		it("should correctly parse a valid key", function () {
 			const key = "sections_dept";
 			const result = validator.parseKey(key);
@@ -132,11 +125,8 @@ describe("QueryValidator", function () {
 	});
 
 	describe("validateFilter", function () {
-		beforeEach(function () {
-			validator = new QueryValidator();
-		});
 		it("should validate a simple IS filter", async function () {
-			const filter = parseFilter({
+			const filter = reader.parseFilter({
 				IS: {
 					sections_dept: "cpsc",
 				},
@@ -145,7 +135,7 @@ describe("QueryValidator", function () {
 			expect(result).to.equal(true);
 		});
 		it("should validate an IS filter with asterisks", async function () {
-			const filter = parseFilter({
+			const filter = reader.parseFilter({
 				IS: {
 					sections_dept: "*cpsc*",
 				},

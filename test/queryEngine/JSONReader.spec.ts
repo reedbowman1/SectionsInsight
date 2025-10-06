@@ -1,13 +1,17 @@
 import { expect } from "chai";
-import { parseFilter, parseOptions, parseQuery } from "../../src/queryEngine/JSONReader";
+import { JSONReader } from "../../src/queryEngine/JSONReader";
 import { Negation, SComparison } from "../../src/queryEngine/QueryTypes";
 import { InsightError } from "../../src/controller/IInsightFacade";
 
 describe("JSONReader", function () {
+	let reader: JSONReader;
+	before(function () {
+		reader = new JSONReader();
+	});
 	describe("parseQuery", function () {
 		it("should reject an empty query", () => {
 			try {
-				parseQuery(null);
+				reader.parseQuery(null);
 				expect.fail("Should have thrown an error");
 			} catch (err) {
 				expect(err).to.be.instanceOf(InsightError);
@@ -16,7 +20,7 @@ describe("JSONReader", function () {
 
 		it("should reject a non-object query", () => {
 			try {
-				parseQuery("hello");
+				reader.parseQuery("hello");
 				expect.fail("Should have thrown an error");
 			} catch (err) {
 				expect(err).to.be.instanceOf(InsightError);
@@ -25,7 +29,7 @@ describe("JSONReader", function () {
 
 		it("should reject a non-object query", () => {
 			try {
-				parseQuery("hello");
+				reader.parseQuery("hello");
 				expect.fail("Should have thrown an error");
 			} catch (err) {
 				expect(err).to.be.instanceOf(InsightError);
@@ -34,7 +38,7 @@ describe("JSONReader", function () {
 
 		it("should reject a query not containing WHERE", () => {
 			try {
-				parseQuery({
+				reader.parseQuery({
 					IS: {
 						sections_dept: "cps*",
 					},
@@ -51,7 +55,7 @@ describe("JSONReader", function () {
 
 		it("should reject a query not containing OPTIONS", () => {
 			try {
-				parseQuery({
+				reader.parseQuery({
 					WHERE: {
 						IS: {
 							sections_dept: "cps*",
@@ -66,7 +70,7 @@ describe("JSONReader", function () {
 
 		it("should reject a query with extra keys", () => {
 			try {
-				parseQuery({
+				reader.parseQuery({
 					WHERE: {
 						IS: {
 							sections_dept: "cps*",
@@ -85,7 +89,7 @@ describe("JSONReader", function () {
 
 		it("should return a valid query for a valid input", () => {
 			try {
-				const result = parseQuery({
+				const result = reader.parseQuery({
 					WHERE: {
 						IS: {
 							sections_dept: "cps*",
@@ -110,7 +114,7 @@ describe("JSONReader", function () {
 		it("should parse an empty filter as match all", () => {
 			let result;
 			try {
-				result = parseFilter({});
+				result = reader.parseFilter({});
 			} catch (err) {
 				expect.fail("Incorrectly threw an Error");
 				err;
@@ -122,7 +126,7 @@ describe("JSONReader", function () {
 		it("should return the correct filter type for a simple LOGICCOMPARISON", () => {
 			let result;
 			try {
-				result = parseFilter({ AND: [] });
+				result = reader.parseFilter({ AND: [] });
 			} catch (err) {
 				expect.fail("Incorrectly threw an Error");
 			}
@@ -133,7 +137,7 @@ describe("JSONReader", function () {
 		it("should return the correct filter type for a simple IS", () => {
 			let result;
 			try {
-				result = parseFilter({ IS: [] });
+				result = reader.parseFilter({ IS: [] });
 			} catch (err) {
 				expect.fail("Incorrectly threw an Error");
 			}
@@ -144,7 +148,7 @@ describe("JSONReader", function () {
 		it("should return the correct filter type for a simple MCOMPARISON", () => {
 			let result;
 			try {
-				result = parseFilter({ GT: [] });
+				result = reader.parseFilter({ GT: [] });
 			} catch (err) {
 				expect.fail("Incorrectly threw an Error");
 			}
@@ -155,7 +159,7 @@ describe("JSONReader", function () {
 		it("should return the correct filter type for a simple NEGATION", () => {
 			let result;
 			try {
-				result = parseFilter({ NOT: [] });
+				result = reader.parseFilter({ NOT: [] });
 			} catch (err) {
 				expect.fail("Incorrectly threw an Error");
 			}
@@ -166,7 +170,7 @@ describe("JSONReader", function () {
 		it("should return a valid nested IS inside a NOT", () => {
 			let result;
 			try {
-				result = parseFilter({ NOT: { IS: { courses_dept: "cpsc" } } });
+				result = reader.parseFilter({ NOT: { IS: { courses_dept: "cpsc" } } });
 			} catch (err) {
 				expect.fail("Incorrectly threw an Error");
 			}
@@ -177,7 +181,7 @@ describe("JSONReader", function () {
 
 		it("should reject with an invalid filter", () => {
 			try {
-				parseFilter({ NOT: { ARE: { sections_id: "cpsc" } } });
+				reader.parseFilter({ NOT: { ARE: { sections_id: "cpsc" } } });
 				expect.fail();
 			} catch (err) {
 				expect(err).to.be.instanceOf(InsightError);
@@ -188,7 +192,7 @@ describe("JSONReader", function () {
 	describe("parseOptions", function () {
 		it("should return a valid options interface given no order and one column", function () {
 			try {
-				const result = parseOptions({ COLUMNS: ["sections_id"] });
+				const result = reader.parseOptions({ COLUMNS: ["sections_id"] });
 				expect(result.order).to.deep.equal(undefined);
 				expect(result.columns).to.deep.equal(["sections_id"]);
 			} catch (err) {
@@ -198,7 +202,7 @@ describe("JSONReader", function () {
 
 		it("should return a valid options interface given order and one column", function () {
 			try {
-				const result = parseOptions({ COLUMNS: ["sections_id"], ORDER: "sections_id" });
+				const result = reader.parseOptions({ COLUMNS: ["sections_id"], ORDER: "sections_id" });
 				expect(result.order).to.deep.equal("sections_id");
 				expect(result.columns).to.deep.equal(["sections_id"]);
 			} catch (err) {
@@ -208,7 +212,7 @@ describe("JSONReader", function () {
 
 		it("should reject options with no columns", function () {
 			try {
-				parseOptions({});
+				reader.parseOptions({});
 				expect.fail();
 			} catch (err) {
 				expect(err).to.be.instanceOf(InsightError);
@@ -217,7 +221,7 @@ describe("JSONReader", function () {
 
 		it("should reject options with no columns and only order", function () {
 			try {
-				parseOptions({ ORDER: "sections_id" });
+				reader.parseOptions({ ORDER: "sections_id" });
 				expect.fail();
 			} catch (err) {
 				expect(err).to.be.instanceOf(InsightError);
@@ -226,7 +230,7 @@ describe("JSONReader", function () {
 
 		it("should reject options with no array in columns", function () {
 			try {
-				parseOptions({ COLUMNS: "sections_id" });
+				reader.parseOptions({ COLUMNS: "sections_id" });
 				expect.fail();
 			} catch (err) {
 				expect(err).to.be.instanceOf(InsightError);
