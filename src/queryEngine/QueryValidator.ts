@@ -1,3 +1,4 @@
+import { QueryEngine } from "./QueryEngine";
 import { Filter, LogicComparison, Query, MComparison, SComparison, Options } from "./QueryTypes";
 //import { IInsightFacade, InsightDataset } from "../controller/IInsightFacade";
 
@@ -41,7 +42,7 @@ export class QueryValidator {
 		switch (filter.type) {
 			case "LOGIC":
 				const results = await Promise.all(
-					(filter as LogicComparison).filterList.map((subFilter) => this.validateFilter(subFilter))
+					(filter as LogicComparison).filterList.map(async (subFilter) => this.validateFilter(subFilter))
 				);
 				return results.every((valid) => valid);
 
