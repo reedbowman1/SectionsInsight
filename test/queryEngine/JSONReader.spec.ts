@@ -129,6 +129,7 @@ describe("JSONReader", function () {
 				result = reader.parseFilter({ AND: [] });
 			} catch (err) {
 				expect.fail("Incorrectly threw an Error");
+				err;
 			}
 			//console.log(result);
 			expect(result.type).to.deep.equal("LOGIC");
@@ -140,6 +141,7 @@ describe("JSONReader", function () {
 				result = reader.parseFilter({ IS: [] });
 			} catch (err) {
 				expect.fail("Incorrectly threw an Error");
+				err;
 			}
 			//console.log(result);
 			expect(result.type).to.deep.equal("SCOMPARISON");
@@ -151,6 +153,7 @@ describe("JSONReader", function () {
 				result = reader.parseFilter({ GT: [] });
 			} catch (err) {
 				expect.fail("Incorrectly threw an Error");
+				err;
 			}
 			//console.log(result);
 			expect(result.type).to.deep.equal("MCOMPARISON");
@@ -162,6 +165,7 @@ describe("JSONReader", function () {
 				result = reader.parseFilter({ NOT: [] });
 			} catch (err) {
 				expect.fail("Incorrectly threw an Error");
+				err;
 			}
 			//console.log(result);
 			expect(result.type).to.deep.equal("NEGATION");
@@ -173,6 +177,7 @@ describe("JSONReader", function () {
 				result = reader.parseFilter({ NOT: { IS: { courses_dept: "cpsc" } } });
 			} catch (err) {
 				expect.fail("Incorrectly threw an Error");
+				err;
 			}
 			//console.log(result);
 			expect(result.type).to.deep.equal("NEGATION");
@@ -197,6 +202,7 @@ describe("JSONReader", function () {
 				expect(result.columns).to.deep.equal(["sections_id"]);
 			} catch (err) {
 				expect.fail();
+				err;
 			}
 		});
 
@@ -207,6 +213,7 @@ describe("JSONReader", function () {
 				expect(result.columns).to.deep.equal(["sections_id"]);
 			} catch (err) {
 				expect.fail();
+				err;
 			}
 		});
 

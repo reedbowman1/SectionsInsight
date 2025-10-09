@@ -11,14 +11,14 @@ describe("QueryValidator", function () {
 		validator = new QueryValidator();
 	});
 	describe("validateQuery", function () {
-		it("should accept empty columns and empty WHERE", function () {
+		it("should reject empty columns and empty WHERE", function () {
 			const query = reader.parseQuery({
 				WHERE: {},
 				OPTIONS: {
 					COLUMNS: [],
 				},
 			});
-			return expect(validator.validateQuery(query)).to.eventually.equal(true);
+			return expect(validator.validateQuery(query)).to.eventually.equal(false);
 		});
 		it("should accept a query with empty WHERE and a valid COLUMNS", function () {
 			const query = reader.parseQuery({
@@ -68,6 +68,18 @@ describe("QueryValidator", function () {
 				},
 				OPTIONS: {
 					COLUMNS: ["sections_dept"],
+				},
+			});
+			const r = validator.validateQuery(query);
+			return expect(r).to.eventually.equal(false);
+		});
+
+		it("should reject a query with options not in columns", function () {
+			const query = reader.parseQuery({
+				WHERE: {},
+				OPTIONS: {
+					COLUMNS: ["sections_dept"],
+					ORDER: "sections_avg",
 				},
 			});
 			const r = validator.validateQuery(query);
@@ -143,6 +155,39 @@ describe("QueryValidator", function () {
 			const result = await validator.validateFilter(filter);
 			//console.log("result = ", result);
 			expect(result).to.equal(true);
+		});
+	});
+
+	describe("validateOptions", function () {
+		it("should validate options with valid columns and no order", async function () {
+			const options = reader.parseOptions({
+				COLUMNS: ["sections_dept", "sections_id"],
+			});
+			const result = await validator.validateOptions(options);
+			expect(result).to.equal(true);
+		});
+		it("should validate options with valid columns and valid order", async function () {
+			const options = reader.parseOptions({
+				COLUMNS: ["sections_dept", "sections_id"],
+				ORDER: "sections_id",
+			});
+			const result = await validator.validateOptions(options);
+			expect(result).to.equal(true);
+		});
+		it("should invalidate options with valid columns and invalid order", async function () {
+			const options = reader.parseOptions({
+				COLUMNS: ["sections_dept", "sections_id"],
+				ORDER: "sections_avg",
+			});
+			const result = await validator.validateOptions(options);
+			expect(result).to.equal(false);
+		});
+		it("should invalidate options with an invalid column", async function () {
+			const options = reader.parseOptions({
+				COLUMNS: ["sections_dept", "invalid_id"],
+			});
+			const result = await validator.validateOptions(options);
+			expect(result).to.equal(false);
 		});
 	});
 });

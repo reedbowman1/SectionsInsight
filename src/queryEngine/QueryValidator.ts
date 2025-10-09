@@ -1,4 +1,3 @@
-import { QueryEngine } from "./QueryEngine";
 import { Filter, LogicComparison, Query, MComparison, SComparison, Options } from "./QueryTypes";
 //import { IInsightFacade, InsightDataset } from "../controller/IInsightFacade";
 
@@ -10,21 +9,23 @@ export class QueryValidator {
 	// }
 
 	public async validateQuery(query: Query): Promise<boolean> {
-		if (query.body.where.type === "EMPTY") {
-			return true;
+		if (!(await this.validateOptions(query.options))) {
+			return false;
 		}
-		return (await this.validateFilter(query.body.where)) && this.validateOptions(query.options);
+		return await this.validateFilter(query.body.where);
 	}
+
 	public async validateOptions(options: Options): Promise<boolean> {
 		const validKeys = ["dept", "id", "instructor", "title", "uuid", "avg", "pass", "fail", "audit", "year"];
-		if (options.order) {
-			const orderField = this.parseKey(options.order).at(1);
-			if (typeof orderField !== "string" || !validKeys.includes(orderField)) {
-				return false;
-			}
-			return await this.validateKeyId(options.order);
+		//console.log(options.order, options.columns);
+		if (options.order && !options.columns.includes(options.order)) {
+			//console.log("invalid order");
+			return false;
 		}
 
+		if (options.columns.length === 0) {
+			return false;
+		}
 		const results = await Promise.all(
 			options.columns.map(async (key) => {
 				const keyField = this.parseKey(key).at(1);
@@ -40,6 +41,8 @@ export class QueryValidator {
 
 	public async validateFilter(filter: Filter): Promise<boolean> {
 		switch (filter.type) {
+			case "EMPTY":
+				return true;
 			case "LOGIC":
 				const results = await Promise.all(
 					(filter as LogicComparison).filterList.map(async (subFilter) => this.validateFilter(subFilter))

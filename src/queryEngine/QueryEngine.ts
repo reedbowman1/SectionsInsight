@@ -25,6 +25,7 @@ export interface Section {
 	year: number;
 }
 
+import { Options } from "./QueryTypes";
 import { InsightError, ResultTooLargeError, InsightResult } from "../controller/IInsightFacade";
 import { JSONReader } from "./JSONReader";
 import { Query } from "./QueryTypes";
@@ -36,6 +37,7 @@ export class QueryEngine {
 	private datasets: Map<string, Section[]>;
 	private dataset: Section[];
 	private datasetKey: string;
+	private static readonly MAX_RESULT_LENGTH = 5000;
 
 	constructor(datasets: Map<string, Section[]>) {
 		this.reader = new JSONReader();
@@ -45,19 +47,19 @@ export class QueryEngine {
 		this.datasetKey = "";
 	}
 
-	public async executeQuery(raw: unknown) {
+	public async executeQuery(raw: unknown): Promise<InsightResult[]> {
 		const query = this.reader.parseQuery(raw);
-		if (!this.validator.validateQuery(query)) throw new InsightError("Invalid Query");
+		if (!(await this.validator.validateQuery(query))) throw new InsightError("Invalid Query");
 		const retrieval = this.datasets.get(this.retrieveDatasetId(query));
 		if (retrieval) this.dataset = retrieval;
 		else throw new InsightError("Invalid Dataset Referenced");
 		this.datasetKey = this.retrieveDatasetId(query);
 		const results = this.performQueryFilter(query.body.where);
-		if (results.length > 5000) throw new ResultTooLargeError();
-		return this.sortResults(results);
+		if (results.length > QueryEngine.MAX_RESULT_LENGTH) throw new ResultTooLargeError();
+		return this.sortResults(results, query.options);
 	}
 
-	private performQueryFilter(filter: any): Section[] {
+	public performQueryFilter(filter: any): Section[] {
 		switch (filter.type) {
 			case "EMPTY":
 				const sections: Section[] = [];
@@ -78,7 +80,7 @@ export class QueryEngine {
 		}
 	}
 
-	private handleSComparison(filter: any): Section[] {
+	public handleSComparison(filter: any): Section[] {
 		const sections: Section[] = [];
 		const input = filter.input;
 		// TODO: implement wildcard matching
@@ -90,7 +92,7 @@ export class QueryEngine {
 		return sections;
 	}
 
-	private handleMComparison(filter: any): Section[] {
+	public handleMComparison(filter: any): Section[] {
 		const sections: Section[] = [];
 		const input = filter.input;
 		for (const section of this.dataset) {
@@ -101,14 +103,14 @@ export class QueryEngine {
 		return sections;
 	}
 
-	private handleNegation(filter: any): Section[] {
+	public handleNegation(filter: any): Section[] {
 		const allSections = this.performQueryFilter({ type: "EMPTY" });
 		const negatedSections = this.performQueryFilter(filter.filter);
 		const negatedSet = new Set(negatedSections);
 		return allSections.filter((section) => !negatedSet.has(section));
 	}
 
-	private handleLogicComparison(filter: any): Section[] {
+	public handleLogicComparison(filter: any): Section[] {
 		const filterList = filter.filterList;
 		let results: Section[] = [];
 		if (filter.op === "AND") {
@@ -121,7 +123,7 @@ export class QueryEngine {
 		return results;
 	}
 
-	private handleAnd(filterList: any[]): Section[] {
+	public handleAnd(filterList: any[]): Section[] {
 		let results: Section[] = [];
 		const allResults: Section[][] = [];
 		for (const subFilter of filterList) {
@@ -137,7 +139,7 @@ export class QueryEngine {
 		return results;
 	}
 
-	private handleOr(filterList: any[]): Section[] {
+	public handleOr(filterList: any[]): Section[] {
 		const results: Section[] = [];
 		const allResults: Section[][] = [];
 
@@ -157,7 +159,7 @@ export class QueryEngine {
 		return results;
 	}
 
-	private getSectionSField(section: Section, attribute: string): string {
+	public getSectionSField(section: Section, attribute: string): string {
 		switch (attribute) {
 			case "dept":
 				return section.dept;
@@ -174,7 +176,7 @@ export class QueryEngine {
 		}
 	}
 
-	private getSectionMField(section: Section, attribute: string): number {
+	public getSectionMField(section: Section, attribute: string): number {
 		switch (attribute) {
 			case "avg":
 				return section.avg;
@@ -191,29 +193,41 @@ export class QueryEngine {
 		}
 	}
 
-	private async sortResults(sections: Section[]): Promise<InsightResult[]> {
+	public async sortResults(sections: Section[], options: Options): Promise<InsightResult[]> {
 		const results: InsightResult[] = [];
+
 		for (const section of sections) {
-			const result: InsightResult = {
-				dept: section.dept,
-				id: section.id,
-				avg: section.avg,
-				instructor: section.instructor,
-				title: section.title,
-				pass: section.pass,
-				fail: section.fail,
-				audit: section.audit,
-				uuid: section.uuid,
-				year: section.year,
-			};
+			const result: InsightResult = {};
+			for (const column of options.columns) {
+				const [dataset, field] = column.split("_");
+				dataset;
+				if (["dept", "id", "instructor", "title", "uuid"].includes(field)) {
+					result[column] = this.getSectionSField(section, field);
+				} else if (["avg", "pass", "fail", "audit", "year"].includes(field)) {
+					result[column] = this.getSectionMField(section, field);
+				}
+			}
 			results.push(result);
+		}
+
+		// If order is specified, sort the results
+		if (options.order) {
+			results.sort((a, b) => {
+				const aVal = a[options.order as string];
+				const bVal = b[options.order as string];
+
+				if (typeof aVal === "string" && typeof bVal === "string") {
+					return aVal.localeCompare(bVal);
+				}
+				return Number(aVal) - Number(bVal);
+			});
 		}
 
 		return results;
 	}
 
-	private retrieveDatasetId(query: Query): string {
-		if (query.options.columns.at(0) == undefined) throw new InsightError();
+	public retrieveDatasetId(query: Query): string {
+		if (query.options.columns.at(0) === undefined) throw new InsightError();
 		const id = query.options.columns.at(0)?.split("_").at(0);
 		if (!id) throw new InsightError("Columns references nonexistent dataset");
 		else return id;
