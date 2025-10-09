@@ -124,19 +124,11 @@ export class QueryEngine {
 	}
 
 	public handleAnd(filterList: any[]): Section[] {
-		let results: Section[] = [];
-		const allResults: Section[][] = [];
-		for (const subFilter of filterList) {
-			const subResults = this.performQueryFilter(subFilter);
-			allResults.push(subResults);
+		const allResults: Section[][] = filterList.map((subFilter) => this.performQueryFilter(subFilter));
+		if (allResults.length === 0) {
+			return [];
 		}
-		if (allResults.length > 0) {
-			results = allResults[0];
-			allResults.slice(1).forEach((currentArray) => {
-				results = results.filter((item) => currentArray.some((other) => other === item));
-			});
-		}
-		return results;
+		return allResults.reduce((acc, curr) => acc.filter((item) => curr.includes(item)));
 	}
 
 	public handleOr(filterList: any[]): Section[] {
