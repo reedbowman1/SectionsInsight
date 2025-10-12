@@ -35,7 +35,7 @@ export class JSONReader {
 
 		if ("AND" in raw || "OR" in raw) {
 			const opr = "AND" in raw ? "AND" : "OR";
-			const filters = (raw[opr] as any[]).map(this.parseFilter);
+			const filters = (raw[opr] as any[]).map((filter) => this.parseFilter(filter));
 			return { type: "LOGIC", op: opr, filterList: filters } as LogicComparison;
 		}
 

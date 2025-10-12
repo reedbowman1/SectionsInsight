@@ -2,6 +2,7 @@ import { expect } from "chai";
 import { JSONReader } from "../../src/queryEngine/JSONReader";
 import { SComparison } from "../../src/queryEngine/QueryTypes";
 import { QueryValidator } from "../../src/queryEngine/QueryValidator";
+import { InsightError } from "../../src/controller/IInsightFacade";
 
 describe("QueryValidator", function () {
 	let validator: QueryValidator;
@@ -44,6 +45,21 @@ describe("QueryValidator", function () {
 			return expect(r).to.eventually.equal(true);
 		});
 
+		it("should reject a query with an invalid key in COLUMNS", function () {
+			const query = reader.parseQuery({
+				WHERE: {
+					IS: {
+						sections_dept: "cpsc",
+					},
+				},
+				OPTIONS: {
+					COLUMNS: ["sections_depts"],
+				},
+			});
+			const r = validator.validateQuery(query);
+			return expect(r).to.eventually.equal(false);
+		});
+
 		it("should accept a query with IS with asterisks", function () {
 			const query = reader.parseQuery({
 				WHERE: {
@@ -80,6 +96,118 @@ describe("QueryValidator", function () {
 				OPTIONS: {
 					COLUMNS: ["sections_dept"],
 					ORDER: "sections_avg",
+				},
+			});
+			const r = validator.validateQuery(query);
+			return expect(r).to.eventually.equal(false);
+		});
+
+		it("should validate a complex query", function () {
+			const query = reader.parseQuery({
+				WHERE: {
+					AND: [
+						{
+							IS: {
+								sections_dept: "cpsc",
+							},
+						},
+						{
+							OR: [
+								{
+									GT: {
+										sections_avg: 90,
+									},
+								},
+								{
+									LT: {
+										sections_avg: 50,
+									},
+								},
+							],
+						},
+						{
+							NOT: {
+								EQ: {
+									sections_audit: 10,
+								},
+							},
+						},
+					],
+				},
+				OPTIONS: {
+					COLUMNS: ["sections_dept"],
+					ORDER: "sections_dept",
+				},
+			});
+			const r = validator.validateQuery(query);
+			return expect(r).to.eventually.equal(true);
+		});
+
+		it("should reject a query with a string in an MComparison", function () {
+			const query = reader.parseQuery({
+				WHERE: {
+					AND: [
+						{
+							IS: {
+								sections_dept: "cpsc",
+							},
+						},
+						{
+							OR: [
+								{
+									GT: {
+										sections_avg: 90,
+									},
+								},
+								{
+									LT: {
+										sections_avg: 50,
+									},
+								},
+							],
+						},
+						{
+							NOT: {
+								EQ: {
+									sections_audit: "10",
+								},
+							},
+						},
+					],
+				},
+				OPTIONS: {
+					COLUMNS: ["sections_dept"],
+					ORDER: "sections_dept",
+				},
+			});
+			const r = validator.validateQuery(query);
+			return expect(r).to.eventually.equal(false);
+		});
+
+		it("should reject a query with invalid key in Mcomparison", function () {
+			const query = reader.parseQuery({
+				WHERE: {
+					GT: {
+						sections_avgs: 10,
+					},
+				},
+				OPTIONS: {
+					COLUMNS: ["sections_dept"],
+				},
+			});
+			const r = validator.validateQuery(query);
+			return expect(r).to.eventually.equal(false);
+		});
+
+		it("should reject a query with invalid key in Scomparison", function () {
+			const query = reader.parseQuery({
+				WHERE: {
+					IS: {
+						sections_depts: "CPSC",
+					},
+				},
+				OPTIONS: {
+					COLUMNS: ["sections_dept"],
 				},
 			});
 			const r = validator.validateQuery(query);

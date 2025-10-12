@@ -1,4 +1,4 @@
-import { Filter, LogicComparison, Query, MComparison, SComparison, Options } from "./QueryTypes";
+import { Filter, LogicComparison, Query, MComparison, SComparison, Options, Negation } from "./QueryTypes";
 //import { IInsightFacade, InsightDataset } from "../controller/IInsightFacade";
 
 export class QueryValidator {
@@ -44,13 +44,13 @@ export class QueryValidator {
 			case "EMPTY":
 				return true;
 			case "LOGIC":
-				const results = await Promise.all(
-					(filter as LogicComparison).filterList.map(async (subFilter) => this.validateFilter(subFilter))
-				);
-				return results.every((valid) => valid);
+				const logicFilter = filter as LogicComparison;
+				const results = await Promise.all(logicFilter.filterList.map((f) => this.validateFilter(f)));
+				return results.every((result) => result === true);
 
 			case "NEGATION":
-				return this.validateFilter(filter);
+				const negFilter = filter as Negation;
+				return await this.validateFilter(negFilter.filter);
 
 			case "MCOMPARISON":
 				const mFilter = filter as MComparison;
@@ -64,7 +64,7 @@ export class QueryValidator {
 				if (mField !== "avg" && mField !== "pass" && mField !== "fail" && mField !== "audit" && mField !== "year") {
 					return false;
 				}
-				return this.validateKeyId(mFilter.key);
+				return await this.validateKeyId(mFilter.key);
 
 			case "SCOMPARISON":
 				const sFilter = filter as SComparison;
@@ -88,7 +88,7 @@ export class QueryValidator {
 					return false;
 				}
 				//console.log("validating key id for ", sFilter.key);
-				return this.validateKeyId(sFilter.key);
+				return await this.validateKeyId(sFilter.key);
 
 			default:
 				return false;

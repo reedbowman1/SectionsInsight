@@ -1,7 +1,8 @@
 import { expect } from "chai";
 import { JSONReader } from "../../src/queryEngine/JSONReader";
-import { Negation, SComparison } from "../../src/queryEngine/QueryTypes";
+import { LogicComparison, Negation, SComparison } from "../../src/queryEngine/QueryTypes";
 import { InsightError } from "../../src/controller/IInsightFacade";
+import { Log } from "@ubccpsc310/project-support";
 
 describe("JSONReader", function () {
 	let reader: JSONReader;
@@ -103,6 +104,60 @@ describe("JSONReader", function () {
 				expect((result.body.where as SComparison).input).to.deep.equal("cps*");
 				expect((result.body.where as SComparison).key).to.deep.equal("sections_dept");
 				expect(result.options.columns).to.deep.equal(["sections_dept"]);
+			} catch (err) {
+				expect.fail("Incorrectly threw an Error");
+				err;
+			}
+		});
+
+		it("should return a valid query for a valid complex input", () => {
+			try {
+				const result = reader.parseQuery({
+					WHERE: {
+						AND: [
+							{
+								IS: {
+									sections_dept: "cpsc",
+								},
+							},
+							{
+								OR: [
+									{
+										GT: {
+											sections_avg: 90,
+										},
+									},
+									{
+										LT: {
+											sections_avg: 50,
+										},
+									},
+								],
+							},
+							{
+								NOT: {
+									EQ: {
+										sections_audit: 10,
+									},
+								},
+							},
+						],
+					},
+					OPTIONS: {
+						COLUMNS: ["sections_dept"],
+						ORDER: "sections_avg",
+					},
+				});
+				expect(result.body.where.op).to.deep.equal("AND");
+				expect((result.body.where as LogicComparison).filterList.at(0)?.op).to.deep.equal("IS");
+				expect((result.body.where as LogicComparison).filterList.at(1)?.op).to.deep.equal("OR");
+				expect(
+					((result.body.where as LogicComparison).filterList.at(1) as LogicComparison).filterList.at(0)?.op
+				).to.deep.equal("GT");
+				expect(
+					((result.body.where as LogicComparison).filterList.at(1) as LogicComparison).filterList.at(1)?.op
+				).to.deep.equal("LT");
+				expect((result.body.where as LogicComparison).filterList.at(2)?.op).to.deep.equal("NOT");
 			} catch (err) {
 				expect.fail("Incorrectly threw an Error");
 				err;
