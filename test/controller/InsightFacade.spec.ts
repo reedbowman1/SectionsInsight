@@ -1,5 +1,4 @@
 import {
-	IInsightFacade,
 	InsightDatasetKind,
 	InsightResult,
 	InsightError,
@@ -22,7 +21,7 @@ export interface ITestQuery {
 }
 
 describe("InsightFacade", function () {
-	let facade: IInsightFacade;
+	let facade: InsightFacade;
 
 	// Declare datasets used in tests. You should add more datasets like this!
 	let sections: string;
@@ -36,8 +35,118 @@ describe("InsightFacade", function () {
 	});
 
 	describe("AddDataset", function () {
-		it("should reject with  an empty dataset id", async function () {
+		beforeEach(async function () {
+			await clearDisk();
+			facade = new InsightFacade();
+		});
+
+		// Free Mutant --- Rejecting AddDataset where ID is empty
+		it("should reject adding with an empty dataset id", async function () {
 			// Read the "Free Mutant Walkthrough" in the spec for tips on how to get started!
+			try {
+				await facade.addDataset("", sections, InsightDatasetKind.Sections);
+				expect.fail("Should have thrown!");
+			} catch (err) {
+				expect(err).to.be.instanceOf(InsightError);
+			}
+		});
+
+		// Successfully add a Dataset with valid inputs
+		it("should successfully add dataset with valid inputs", async function () {
+			// Read the "Free Mutant Walkthrough" in the spec for tips on how to get started!
+
+			const result = await facade.addDataset("ubc", sections, InsightDatasetKind.Sections);
+			expect(result).to.have.members(["ubc"]);
+		});
+
+		// Rejecting AddDataset where ID only contains a space
+		it("should reject adding a whitespace dataset id", async function () {
+			try {
+				await facade.addDataset(" ", sections, InsightDatasetKind.Sections);
+				expect.fail("Should have thrown!");
+			} catch (err) {
+				expect(err).to.be.instanceOf(InsightError);
+			}
+		});
+
+		// Rejecting AddDataset where ID contains an underscore
+		it("should reject adding with underscore at the end of id", async function () {
+			try {
+				await facade.addDataset("ubc_", sections, InsightDatasetKind.Sections);
+				expect.fail("Should have thrown!");
+			} catch (err) {
+				expect(err).to.be.instanceOf(InsightError);
+			}
+		});
+
+		// Rejecting adding with underscore at the start of id
+		it("should reject adding with underscore at the start of id", async function () {
+			try {
+				await facade.addDataset("_ubc", sections, InsightDatasetKind.Sections);
+				expect.fail("Should have thrown!");
+			} catch (err) {
+				expect(err).to.be.instanceOf(InsightError);
+			}
+		});
+
+		// Rejecting AddDataset where content being passed is invalid
+		it("should reject invalid content input", async function () {
+			try {
+				await facade.addDataset("ubc1", "invalid_base64_string!@#", InsightDatasetKind.Sections);
+				expect.fail("Should have thrown!");
+			} catch (err) {
+				expect(err).to.be.instanceOf(InsightError);
+			}
+		});
+
+		// Rejecting null content
+		it("should reject null content input", async function () {
+			try {
+				await facade.addDataset("ubc1", null as any, InsightDatasetKind.Sections);
+				expect.fail("Should have thrown!");
+			} catch (err) {
+				expect(err).to.be.instanceOf(InsightError);
+			}
+		});
+
+		// Reject adding with a newline passed into id
+		it("should reject adding with a newline passed into id", async function () {
+			try {
+				await facade.addDataset("\n", sections, InsightDatasetKind.Sections);
+				expect.fail("Should have thrown!");
+			} catch (err) {
+				expect(err).to.be.instanceOf(InsightError);
+			}
+		});
+
+		// Rejecting AddDataset where id is a tab character
+		it("should reject adding a tab id", async function () {
+			try {
+				await facade.addDataset("\t", sections, InsightDatasetKind.Sections);
+				expect.fail("Should have thrown!");
+			} catch (err) {
+				expect(err).to.be.instanceOf(InsightError);
+			}
+		});
+
+		// Rejecting Duplicate Dataset IDs
+		it("should reject adding the same id twice", async function () {
+			await facade.addDataset("ubc", sections, InsightDatasetKind.Sections);
+			try {
+				await facade.addDataset("ubc", sections, InsightDatasetKind.Sections);
+				expect.fail("Should have thrown!");
+			} catch (err) {
+				expect(err).to.be.instanceOf(InsightError);
+			}
+		});
+
+		it("should handle case-sensitive dataset IDs correctly", async function () {
+			await facade.addDataset("Test", sections, InsightDatasetKind.Sections);
+			await facade.addDataset("test", sections, InsightDatasetKind.Sections);
+			const result = await facade.addDataset("TEST", sections, InsightDatasetKind.Sections);
+
+			expect(result).to.have.lengthOf(3);
+			expect(result).to.include.members(["Test", "test", "TEST"]);
 		});
 	});
 
