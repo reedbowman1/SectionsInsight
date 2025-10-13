@@ -52,11 +52,12 @@ describe("InsightFacade", function () {
 		});
 
 		// Successfully add a Dataset with valid inputs
-		it("should successfully add dataset with valid inputs", async function () {
-			// Read the "Free Mutant Walkthrough" in the spec for tips on how to get started!
-
+		it("should successfully add a valid dataset", async function () {
 			const result = await facade.addDataset("ubc", sections, InsightDatasetKind.Sections);
-			expect(result).to.have.members(["ubc"]);
+
+			expect(result).to.be.an("array");
+			expect(result).to.have.lengthOf(1);
+			expect(result).to.include("ubc");
 		});
 
 		// Rejecting AddDataset where ID only contains a space
@@ -147,6 +148,79 @@ describe("InsightFacade", function () {
 
 			expect(result).to.have.lengthOf(3);
 			expect(result).to.include.members(["Test", "test", "TEST"]);
+		});
+
+		it("should store sections in the datasets map", async function () {
+			await facade.addDataset("ubc", sections, InsightDatasetKind.Sections);
+
+			const stored = facade.datasets.get("ubc");
+			expect(stored).to.not.be.undefined;
+			expect(stored).to.be.an("array");
+			expect(stored!.length).to.be.greaterThan(0);
+		});
+
+		it("should parse sections with all required fields", async function () {
+			await facade.addDataset("ubc", sections, InsightDatasetKind.Sections);
+
+			const stored = facade.datasets.get("ubc");
+			const firstSection = stored![0];
+
+			// Check all fields exist
+			expect(firstSection).to.have.property("dept");
+			expect(firstSection).to.have.property("id");
+			expect(firstSection).to.have.property("avg");
+			expect(firstSection).to.have.property("instructor");
+			expect(firstSection).to.have.property("title");
+			expect(firstSection).to.have.property("pass");
+			expect(firstSection).to.have.property("fail");
+			expect(firstSection).to.have.property("audit");
+			expect(firstSection).to.have.property("uuid");
+			expect(firstSection).to.have.property("year");
+
+			// Check types
+			expect(firstSection.dept).to.be.a("string");
+			expect(firstSection.id).to.be.a("string");
+			expect(firstSection.avg).to.be.a("number");
+			expect(firstSection.instructor).to.be.a("string");
+			expect(firstSection.title).to.be.a("string");
+			expect(firstSection.pass).to.be.a("number");
+			expect(firstSection.fail).to.be.a("number");
+			expect(firstSection.audit).to.be.a("number");
+			expect(firstSection.uuid).to.be.a("string");
+			expect(firstSection.year).to.be.a("number");
+		});
+
+		it("should add multiple datasets successfully", async function () {
+			await facade.addDataset("ubc", sections, InsightDatasetKind.Sections);
+			await facade.addDataset("sfu", sections, InsightDatasetKind.Sections);
+			const result = await facade.addDataset("bcit", sections, InsightDatasetKind.Sections);
+
+			expect(result).to.have.lengthOf(3);
+			expect(result).to.include.members(["ubc", "sfu", "bcit"]);
+
+			// Verify all are stored
+			expect(facade.datasets.has("ubc")).to.be.true;
+			expect(facade.datasets.has("sfu")).to.be.true;
+			expect(facade.datasets.has("bcit")).to.be.true;
+		});
+
+		it("should parse numeric fields correctly", async function () {
+			await facade.addDataset("ubc", sections, InsightDatasetKind.Sections);
+
+			const stored = facade.datasets.get("ubc")!;
+			const section = stored[0];
+
+			expect(section.avg).to.be.a("number");
+			expect(section.pass).to.be.a("number");
+			expect(section.fail).to.be.a("number");
+			expect(section.audit).to.be.a("number");
+			expect(section.year).to.be.a("number");
+
+			// Check reasonable ranges
+			expect(section.avg).to.be.at.least(0).and.at.most(100);
+			expect(section.pass).to.be.at.least(0);
+			expect(section.fail).to.be.at.least(0);
+			expect(section.audit).to.be.at.least(0);
 		});
 	});
 

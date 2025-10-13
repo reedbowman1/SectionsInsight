@@ -40,7 +40,7 @@ export class DatasetProcessor {
 	private getCourses(zip: JSZip): string[] {
 		const fileNames = Object.keys(zip.files);
 		return fileNames.filter((name) => {
-			return name.startsWith("courses/") && name.endsWith(".json") && !zip.files[name].dir;
+			return name.startsWith("courses/") && !zip.files[name].dir;
 		});
 	}
 
@@ -105,7 +105,7 @@ export class DatasetProcessor {
 	private hasRequiredFields(courseData: any): boolean {
 		const requiredFields = ["Subject", "Course", "Avg", "Professor", "Title", "Pass", "Fail", "Audit", "id"];
 
-		for (const field in requiredFields) {
+		for (const field of requiredFields) {
 			if (!(field in courseData)) {
 				return false;
 			}
