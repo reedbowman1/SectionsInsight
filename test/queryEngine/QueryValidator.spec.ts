@@ -2,7 +2,6 @@ import { expect } from "chai";
 import { JSONReader } from "../../src/queryEngine/JSONReader";
 import { SComparison } from "../../src/queryEngine/QueryTypes";
 import { QueryValidator } from "../../src/queryEngine/QueryValidator";
-import { InsightError } from "../../src/controller/IInsightFacade";
 
 describe("QueryValidator", function () {
 	let validator: QueryValidator;
@@ -212,6 +211,214 @@ describe("QueryValidator", function () {
 			});
 			const r = validator.validateQuery(query);
 			return expect(r).to.eventually.equal(false);
+		});
+
+		it("should accept a query with a wildcard", function () {
+			const query = reader.parseQuery({
+				WHERE: {
+					IS: {
+						sections_dept: "cps*",
+					},
+				},
+				OPTIONS: {
+					COLUMNS: ["sections_dept"],
+				},
+			});
+			const r = validator.validateQuery(query);
+			return expect(r).to.eventually.equal(true);
+		});
+
+		it("should reject a query with an asterisk in the middle", function () {
+			const query = reader.parseQuery({
+				WHERE: {
+					IS: {
+						sections_dept: "cps*c*",
+					},
+				},
+				OPTIONS: {
+					COLUMNS: ["sections_dept"],
+				},
+			});
+			const r = validator.validateQuery(query);
+			return expect(r).to.eventually.equal(false);
+		});
+
+		it("should reject a query with an invalid key no underscore", function () {
+			const query = reader.parseQuery({
+				WHERE: {
+					IS: {
+						sectionsdept: "cpsc",
+					},
+				},
+				OPTIONS: {
+					COLUMNS: ["sections_dept"],
+				},
+			});
+			const r = validator.validateQuery(query);
+			return expect(r).to.eventually.equal(false);
+		});
+
+		it("should reject a query with an invalid key with extra underscore", function () {
+			const query = reader.parseQuery({
+				WHERE: {
+					IS: {
+						sec_tions_dept: "cps*c*",
+					},
+				},
+				OPTIONS: {
+					COLUMNS: ["sections_dept"],
+				},
+			});
+			const r = validator.validateQuery(query);
+			return expect(r).to.eventually.equal(false);
+		});
+
+		it("should validate a query with multiple numeric comparisons", function () {
+			const query = reader.parseQuery({
+				WHERE: {
+					AND: [
+						{
+							GT: {
+								sections_avg: 85,
+							},
+						},
+						{
+							LT: {
+								sections_fail: 10,
+							},
+						},
+						{
+							EQ: {
+								sections_year: 2020,
+							},
+						},
+					],
+				},
+				OPTIONS: {
+					COLUMNS: ["sections_avg", "sections_fail", "sections_year"],
+					ORDER: "sections_avg",
+				},
+			});
+			return expect(validator.validateQuery(query)).to.eventually.equal(true);
+		});
+
+		it("should reject a query with mismatched dataset IDs", function () {
+			const query = reader.parseQuery({
+				WHERE: {
+					GT: {
+						sections_avg: 90,
+					},
+				},
+				OPTIONS: {
+					COLUMNS: ["rooms_fullname"],
+					ORDER: "rooms_fullname",
+				},
+			});
+			return expect(validator.validateQuery(query)).to.eventually.equal(false);
+		});
+
+		it("should validate a query with nested NOT operators", function () {
+			const query = reader.parseQuery({
+				WHERE: {
+					NOT: {
+						NOT: {
+							NOT: {
+								IS: {
+									sections_dept: "cpsc",
+								},
+							},
+						},
+					},
+				},
+				OPTIONS: {
+					COLUMNS: ["sections_dept"],
+				},
+			});
+			return expect(validator.validateQuery(query)).to.eventually.equal(true);
+		});
+
+		it("should reject a query with empty logic comparison array", function () {
+			const query = reader.parseQuery({
+				WHERE: {
+					OR: [],
+				},
+				OPTIONS: {
+					COLUMNS: ["sections_dept"],
+				},
+			});
+			return expect(validator.validateQuery(query)).to.eventually.equal(false);
+		});
+
+		it("should reject a query with invalid numeric value type", function () {
+			const query = reader.parseQuery({
+				WHERE: {
+					GT: {
+						sections_avg: "90.5", // string instead of number
+					},
+				},
+				OPTIONS: {
+					COLUMNS: ["sections_avg"],
+				},
+			});
+			return expect(validator.validateQuery(query)).to.eventually.equal(false);
+		});
+
+		it("should validate a query with deeply nested logic operators", function () {
+			const query = reader.parseQuery({
+				WHERE: {
+					OR: [
+						{
+							AND: [
+								{
+									GT: {
+										sections_avg: 90,
+									},
+								},
+								{
+									NOT: {
+										IS: {
+											sections_dept: "math",
+										},
+									},
+								},
+							],
+						},
+						{
+							AND: [
+								{
+									LT: {
+										sections_fail: 5,
+									},
+								},
+								{
+									EQ: {
+										sections_year: 2020,
+									},
+								},
+							],
+						},
+					],
+				},
+				OPTIONS: {
+					COLUMNS: ["sections_dept", "sections_avg", "sections_fail"],
+					ORDER: "sections_avg",
+				},
+			});
+			return expect(validator.validateQuery(query)).to.eventually.equal(true);
+		});
+
+		it("should reject a query with invalid wildcard pattern in IS", function () {
+			const query = reader.parseQuery({
+				WHERE: {
+					IS: {
+						sections_dept: "cp*sc*s", // invalid middle wildcard
+					},
+				},
+				OPTIONS: {
+					COLUMNS: ["sections_dept"],
+				},
+			});
+			return expect(validator.validateQuery(query)).to.eventually.equal(false);
 		});
 	});
 

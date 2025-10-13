@@ -49,10 +49,14 @@ export class QueryEngine {
 
 	public async executeQuery(raw: unknown): Promise<InsightResult[]> {
 		const query = this.reader.parseQuery(raw);
-		if (!(await this.validator.validateQuery(query))) throw new InsightError("Invalid Query");
+		if (!(await this.validator.validateQuery(query))) {
+			throw new InsightError("Invalid Query");
+		}
 		const retrieval = this.datasets.get(this.retrieveDatasetId(query));
 		if (retrieval) this.dataset = retrieval;
-		else throw new InsightError("Invalid Dataset Referenced");
+		else {
+			throw new InsightError("Invalid Dataset Referenced");
+		}
 		this.datasetKey = this.retrieveDatasetId(query);
 		const results = this.performQueryFilter(query.body.where);
 		if (results.length > QueryEngine.MAX_RESULT_LENGTH) throw new ResultTooLargeError();
@@ -93,10 +97,44 @@ export class QueryEngine {
 	}
 
 	public handleMComparison(filter: any): Section[] {
+		switch (filter.op) {
+			case "LT":
+				return this.handleMComparisonLT(filter);
+			case "GT":
+				return this.handleMComparisonGT(filter);
+			case "EQ":
+				return this.handleMComparisonEQ(filter);
+			default:
+				throw new InsightError("Invalid MComparator");
+		}
+	}
+	private handleMComparisonLT(filter: any): Section[] {
+		const sections: Section[] = [];
+		const input = filter.input;
+		for (const section of this.dataset) {
+			if (this.getSectionMField(section, filter.key.split("_").at(1)) < input) {
+				sections.push(section);
+			}
+		}
+		return sections;
+	}
+
+	private handleMComparisonEQ(filter: any): Section[] {
 		const sections: Section[] = [];
 		const input = filter.input;
 		for (const section of this.dataset) {
 			if (this.getSectionMField(section, filter.key.split("_").at(1)) === input) {
+				sections.push(section);
+			}
+		}
+		return sections;
+	}
+
+	private handleMComparisonGT(filter: any): Section[] {
+		const sections: Section[] = [];
+		const input = filter.input;
+		for (const section of this.dataset) {
+			if (this.getSectionMField(section, filter.key.split("_").at(1)) > input) {
 				sections.push(section);
 			}
 		}

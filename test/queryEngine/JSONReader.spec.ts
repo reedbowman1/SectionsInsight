@@ -2,7 +2,6 @@ import { expect } from "chai";
 import { JSONReader } from "../../src/queryEngine/JSONReader";
 import { LogicComparison, Negation, SComparison } from "../../src/queryEngine/QueryTypes";
 import { InsightError } from "../../src/controller/IInsightFacade";
-import { Log } from "@ubccpsc310/project-support";
 
 describe("JSONReader", function () {
 	let reader: JSONReader;
