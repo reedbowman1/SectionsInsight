@@ -187,17 +187,14 @@ describe("Data Persistence Tests", function () {
 
 		const datasetsAfterAdd = await facade.listDatasets();
 		const numRowsAfterAdd = datasetsAfterAdd[0].numRows;
-		console.log(`Size after add: ${numRowsAfterAdd}`);
 
 		// Create new instance (loads from disk)
 		const facade2 = new InsightFacade();
 
 		const datasetsAfterRead = await facade2.listDatasets();
 		const numRowsAfterRead = datasetsAfterRead[0].numRows;
-		console.log(`Size after read: ${numRowsAfterRead}`);
 
 		// Verify they match
 		expect(numRowsAfterRead).to.equal(numRowsAfterAdd);
-		console.log(`✓ Sizes match: ${numRowsAfterAdd} === ${numRowsAfterRead}`);
 	});
 });
