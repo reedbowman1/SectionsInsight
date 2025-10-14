@@ -1,16 +1,123 @@
-import { IInsightFacade, InsightDataset, InsightDatasetKind, InsightResult } from "./IInsightFacade";
-
+import { IInsightFacade, InsightDataset, InsightDatasetKind, InsightError, InsightResult } from "./IInsightFacade";
+import { Section } from "../model/Section";
+import { DatasetValidator } from "../dataUtils/datasetUtils";
+import { DatasetProcessor } from "../dataProcessor/datasetProcessor";
+import path from "path";
+import fs from "fs-extra";
 /**
  * This is the main programmatic entry point for the project.
  * Method documentation is in IInsightFacade
  *
  */
+
 export default class InsightFacade implements IInsightFacade {
+	public datasets: Map<string, Section[]>;
+	private metadata: Map<string, { kind: InsightDatasetKind }>;
+	private dataDir: string;
+	private processor: DatasetProcessor;
+	private initialized: boolean = false;
+
+	constructor() {
+		this.datasets = new Map();
+		this.metadata = new Map();
+		this.processor = new DatasetProcessor();
+		this.dataDir = path.join(__dirname, "..", "..", "data");
+	}
+
+	private async ensureInitialized(): Promise<void> {
+		if (!this.initialized) {
+			await this.loadDatasetsFromDisk();
+			this.initialized = true;
+		}
+	}
+
 	public async addDataset(id: string, content: string, kind: InsightDatasetKind): Promise<string[]> {
-		// TODO: Remove this once you implement the methods!
-		throw new Error(
-			`InsightFacadeImpl::addDataset() is unimplemented! - id=${id}; content=${content?.length}; kind=${kind}`
-		);
+		await this.ensureInitialized();
+
+		// Check if ID currently exists
+		if (this.datasets.has(id)) {
+			throw new InsightError("Cannot have duplicate dataset IDs");
+		}
+
+		// Use DatasetValidator class to help validate parameters
+		DatasetValidator.validateId(id);
+		DatasetValidator.validateContent(content);
+		DatasetValidator.validateKind(kind);
+
+		// Call processZipContent function from DatasetProcessor Class
+		const sections = await this.processor.processZipContent(content);
+
+		// Sotring files to memeory in map
+		this.datasets.set(id, sections);
+		this.metadata.set(id, { kind });
+
+		await this.saveToDisk(id, sections, kind);
+
+		return Array.from(this.datasets.keys());
+	}
+
+	private async saveToDisk(id: string, sections: Section[], kind: InsightDatasetKind): Promise<void> {
+		// Ensure the data directory exists (creates it if it doesn't)
+		await fs.ensureDir(this.dataDir);
+
+		// Save the sections data
+		const dataPath = path.join(this.dataDir, `${id}.json`);
+		const metaPath = path.join(this.dataDir, `${id}.meta.json`);
+
+		try {
+			// Write both files in parallel - both must complete
+			await Promise.all([fs.writeJSON(dataPath, sections), fs.writeJSON(metaPath, { kind })]);
+		} catch (error) {
+			// If either write fails, clean up both
+			await Promise.allSettled([fs.remove(dataPath), fs.remove(metaPath)]);
+			throw error;
+		}
+	}
+
+	private async loadDatasetsFromDisk(): Promise<void> {
+		try {
+			await fs.ensureDir(this.dataDir);
+			const files = await fs.readdir(this.dataDir);
+			const dataFiles = files.filter((f) => f.endsWith(".json") && !f.endsWith(".meta.json"));
+
+			const loadPromises = dataFiles.map(async (file) => this.loadSingleDataset(file));
+			const results = await Promise.all(loadPromises);
+
+			for (const result of results) {
+				if (result) {
+					this.datasets.set(result.id, result.sections);
+					this.metadata.set(result.id, result.meta);
+				}
+			}
+		} catch (_error) {
+			// Start fresh with empty datasets
+		}
+	}
+
+	private async loadSingleDataset(
+		file: string
+	): Promise<{ id: string; sections: Section[]; meta: { kind: InsightDatasetKind } } | undefined> {
+		const id = file.replace(".json", "");
+		const filePath = path.join(this.dataDir, file);
+		const metaPath = path.join(this.dataDir, `${id}.meta.json`);
+
+		try {
+			const [dataExists, metaExists] = await Promise.all([fs.pathExists(filePath), fs.pathExists(metaPath)]);
+
+			if (!dataExists || !metaExists) {
+				return undefined;
+			}
+
+			const [sections, meta] = await Promise.all([fs.readJSON(filePath), fs.readJSON(metaPath)]);
+
+			if (!Array.isArray(sections) || !meta?.kind) {
+				return undefined;
+			}
+
+			return { id, sections, meta };
+		} catch (_error) {
+			return undefined;
+		}
 	}
 
 	public async removeDataset(id: string): Promise<string> {
@@ -24,7 +131,21 @@ export default class InsightFacade implements IInsightFacade {
 	}
 
 	public async listDatasets(): Promise<InsightDataset[]> {
-		// TODO: Remove this once you implement the methods!
-		throw new Error(`InsightFacadeImpl::listDatasets is unimplemented!`);
+		await this.ensureInitialized();
+
+		const result: InsightDataset[] = [];
+
+		for (const [id, sections] of this.datasets.entries()) {
+			const meta = this.metadata.get(id);
+			if (meta) {
+				result.push({
+					id,
+					kind: meta.kind,
+					numRows: sections.length,
+				});
+			}
+		}
+
+		return result;
 	}
 }
