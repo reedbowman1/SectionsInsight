@@ -1,4 +1,5 @@
 import {
+	IInsightFacade,
 	InsightDatasetKind,
 	InsightResult,
 	InsightError,
@@ -260,14 +261,11 @@ describe("InsightFacade", function () {
 				if (expected === "ResultTooLarge") {
 					expect(err).to.be.instanceOf(ResultTooLargeError);
 				}
-
 				return;
 			}
 			if (errorExpected) {
 				expect.fail(`performQuery resolved when it should have rejected with ${expected}`);
 			}
-			// TODO: replace this failing assertion with your assertions. You will need to reason about the code in this function
-			// to determine what to put here :)
 			expect(result).to.deep.equal(expected);
 		}
 

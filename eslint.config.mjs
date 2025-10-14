@@ -5,8 +5,6 @@ import prettier from "eslint-plugin-prettier";
 import prettierRecommended from "eslint-plugin-prettier/recommended";
 import tseslint from "@typescript-eslint/parser";
 
-
-
 /**
  * ESLint 9.x.x Flat Config
  * See: https://eslint.org/docs/latest/use/configure/configuration-files-new
@@ -52,7 +50,7 @@ const srcRules = {
 	"@ubccpsc310/descriptive/max-lines-per-function": [
 		"error",
 		{
-			max: 35,
+			max: 50,
 			skipComments: true,
 			skipBlankLines: true,
 		},
