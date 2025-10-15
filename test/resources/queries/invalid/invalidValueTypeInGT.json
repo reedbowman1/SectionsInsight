@@ -1,0 +1,17 @@
+{
+	"title": "Invalid value type in GT",
+	"input": {
+		"WHERE": {
+			"GT": {
+				"sections_avg": "100"
+			}
+		},
+		"OPTIONS": {
+			"COLUMNS": [
+				"sections_avg"
+			]
+		}
+	},
+	"errorExpected": true,
+	"expected": "InsightError"
+}

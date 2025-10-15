@@ -1,0 +1,17 @@
+{
+	"title": "Invalid key type in GT",
+	"input": {
+		"WHERE": {
+			"GT": {
+				"sections_dept": 100
+			}
+		},
+		"OPTIONS": {
+			"COLUMNS": [
+				"sections_avg"
+			]
+		}
+	},
+	"errorExpected": true,
+	"expected": "InsightError"
+}

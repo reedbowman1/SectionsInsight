@@ -1,9 +1,20 @@
-import { IInsightFacade, InsightDataset, InsightDatasetKind, InsightError, InsightResult } from "./IInsightFacade";
+import {
+	IInsightFacade,
+	InsightDataset,
+	InsightDatasetKind,
+	InsightError,
+	InsightResult,
+	ResultTooLargeError,
+} from "./IInsightFacade";
 import { Section } from "../model/Section";
 import { DatasetValidator } from "../dataUtils/datasetUtils";
 import { DatasetProcessor } from "../dataProcessor/datasetProcessor";
 import path from "path";
 import fs from "fs-extra";
+import { QueryEngine } from "../queryEngine/QueryEngine";
+import { JSONReader } from "../queryEngine/JSONReader";
+import { Query } from "../queryEngine/QueryTypes";
+import { QueryValidator } from "../queryEngine/QueryValidator";
 /**
  * This is the main programmatic entry point for the project.
  * Method documentation is in IInsightFacade
@@ -11,17 +22,22 @@ import fs from "fs-extra";
  */
 
 export default class InsightFacade implements IInsightFacade {
-	public datasets: Map<string, Section[]>;
+	private datasets: Map<string, Section[]>;
 	private metadata: Map<string, { kind: InsightDatasetKind }>;
 	private dataDir: string;
 	private processor: DatasetProcessor;
 	private initialized: boolean = false;
+	private reader: JSONReader;
+	private validator: QueryValidator;
+	private static readonly MAX_RESULT_LENGTH = 5000;
 
 	constructor() {
 		this.datasets = new Map();
 		this.metadata = new Map();
 		this.processor = new DatasetProcessor();
 		this.dataDir = path.join(__dirname, "..", "..", "data");
+		this.reader = new JSONReader();
+		this.validator = new QueryValidator();
 	}
 
 	private async ensureInitialized(): Promise<void> {
@@ -125,9 +141,27 @@ export default class InsightFacade implements IInsightFacade {
 		throw new Error(`InsightFacadeImpl::removeDataset() is unimplemented! - id=${id};`);
 	}
 
-	public async performQuery(query: unknown): Promise<InsightResult[]> {
-		// TODO: Remove this once you implement the methods!
-		throw new Error(`InsightFacadeImpl::performQuery() is unimplemented! - query=${query};`);
+	public async performQuery(raw: unknown): Promise<InsightResult[]> {
+		const query = this.reader.parseQuery(raw);
+		if (!(await this.validator.validateQuery(query))) {
+			throw new InsightError("Invalid Query");
+		}
+		const retrieval = this.datasets.get(this.retrieveDatasetId(query));
+		let engine: QueryEngine;
+		if (retrieval) engine = new QueryEngine(retrieval);
+		else {
+			throw new InsightError("Invalid Dataset Referenced");
+		}
+		const results = engine.performQueryFilter(query.body.where);
+		if (results.length > InsightFacade.MAX_RESULT_LENGTH) throw new ResultTooLargeError();
+		return engine.sortResults(results, query.options);
+	}
+
+	private retrieveDatasetId(query: Query): string {
+		if (query.options.columns.at(0) === undefined) throw new InsightError();
+		const id = query.options.columns.at(0)?.split("_").at(0);
+		if (!id) throw new InsightError("Columns references nonexistent dataset");
+		else return id;
 	}
 
 	public async listDatasets(): Promise<InsightDataset[]> {

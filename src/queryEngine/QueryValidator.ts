@@ -27,7 +27,7 @@ export class QueryValidator {
 			return false;
 		}
 		const results = await Promise.all(
-			options.columns.map(async (key) => {
+			options.columns.map(async (key: string) => {
 				const keyField = this.parseKey(key).at(1);
 				if (typeof keyField !== "string" || !validKeys.includes(keyField)) {
 					return false;
@@ -36,7 +36,7 @@ export class QueryValidator {
 			})
 		);
 
-		return results.every((valid) => valid);
+		return results.every((valid: boolean) => valid);
 	}
 
 	public async validateFilter(filter: Filter): Promise<boolean> {
@@ -48,8 +48,8 @@ export class QueryValidator {
 				if (logicFilter.filterList.length === 0) {
 					return false;
 				}
-				const results = await Promise.all(logicFilter.filterList.map(async (f) => this.validateFilter(f)));
-				return results.every((result) => result === true);
+				const rs = await Promise.all(logicFilter.filterList.map(async (f: Filter) => this.validateFilter(f)));
+				return rs.every((result: boolean) => result === true);
 
 			case "NEGATION":
 				const negFilter = filter as Negation;

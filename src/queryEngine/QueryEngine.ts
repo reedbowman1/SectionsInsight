@@ -1,66 +1,12 @@
-// class Dataset {
-// 	id: string;
-// 	kind: InsightDatasetKind;
-// 	sections: Section[];
-// 	numRows: number;
-// }
-
-export interface Dataset {
-	id: string;
-	kind: string;
-	sections: Section[];
-	numRows: number;
-}
-
-export interface Section {
-	dept: string;
-	id: string;
-	avg: number;
-	instructor: string;
-	title: string;
-	pass: number;
-	fail: number;
-	audit: number;
-	uuid: string;
-	year: number;
-}
-
+import { Section } from "../model/Section";
 import { Options } from "./QueryTypes";
-import { InsightError, ResultTooLargeError, InsightResult } from "../controller/IInsightFacade";
-import { JSONReader } from "./JSONReader";
-import { Query } from "./QueryTypes";
-import { QueryValidator } from "./QueryValidator";
+import { InsightError, InsightResult } from "../controller/IInsightFacade";
 
 export class QueryEngine {
-	private reader: JSONReader;
-	private validator: QueryValidator;
-	private datasets: Map<string, Section[]>;
 	private dataset: Section[];
-	private datasetKey: string;
-	private static readonly MAX_RESULT_LENGTH = 5000;
 
-	constructor(datasets: Map<string, Section[]>) {
-		this.reader = new JSONReader();
-		this.validator = new QueryValidator();
-		this.datasets = datasets;
-		this.dataset = [];
-		this.datasetKey = "";
-	}
-
-	public async executeQuery(raw: unknown): Promise<InsightResult[]> {
-		const query = this.reader.parseQuery(raw);
-		if (!(await this.validator.validateQuery(query))) {
-			throw new InsightError("Invalid Query");
-		}
-		const retrieval = this.datasets.get(this.retrieveDatasetId(query));
-		if (retrieval) this.dataset = retrieval;
-		else {
-			throw new InsightError("Invalid Dataset Referenced");
-		}
-		this.datasetKey = this.retrieveDatasetId(query);
-		const results = this.performQueryFilter(query.body.where);
-		if (results.length > QueryEngine.MAX_RESULT_LENGTH) throw new ResultTooLargeError();
-		return this.sortResults(results, query.options);
+	constructor(dataset: Section[]) {
+		this.dataset = dataset;
 	}
 
 	public performQueryFilter(filter: any): Section[] {
@@ -254,12 +200,5 @@ export class QueryEngine {
 		}
 
 		return results;
-	}
-
-	public retrieveDatasetId(query: Query): string {
-		if (query.options.columns.at(0) === undefined) throw new InsightError();
-		const id = query.options.columns.at(0)?.split("_").at(0);
-		if (!id) throw new InsightError("Columns references nonexistent dataset");
-		else return id;
 	}
 }

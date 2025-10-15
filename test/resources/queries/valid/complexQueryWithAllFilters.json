@@ -1,0 +1,67 @@
+{
+	"title": "complex query with all filters",
+	"input": {
+		"WHERE": {
+			"AND": [
+				{
+					"OR": [
+						{
+							"LT": {
+								"sections_avg": 60
+							}
+						},
+						{
+							"GT": {
+								"sections_pass": 100
+							}
+						}
+					]
+				},
+				{
+					"EQ": {
+						"sections_year": 2010
+					}
+				},
+				{
+					"NOT": {
+						"IS": {
+							"sections_instructor": "v*"
+						}
+					}
+				},
+				{
+					"IS": {
+						"sections_dept": "cps*"
+					}
+				}
+			]
+		},
+		"OPTIONS": {
+			"COLUMNS": [
+				"sections_dept",
+				"sections_id",
+				"sections_avg",
+				"sections_instructor",
+				"sections_year"
+			],
+			"ORDER": "sections_avg"
+		}
+	},
+	"errorExpected": false,
+	"expected": [
+		{
+			"sections_dept": "cpsc",
+			"sections_id": "110",
+			"sections_avg": 76.59,
+			"sections_instructor": "eiselt, kurt",
+			"sections_year": 2010
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_id": "110",
+			"sections_avg": 78.85,
+			"sections_instructor": "carter, paul martin",
+			"sections_year": 2010
+		}
+	]
+}

@@ -1,0 +1,15 @@
+{
+	"title": "nonexistent department",
+	"input": {
+		"WHERE": {
+			"IS": {
+				"sections_dept": "nonexistentdept"
+			}
+		},
+		"OPTIONS": {
+			"COLUMNS": ["sections_dept"]
+		}
+	},
+	"errorExpected": false,
+	"expected": []
+}

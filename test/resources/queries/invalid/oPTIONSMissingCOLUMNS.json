@@ -1,0 +1,17 @@
+{
+	"title": "OPTIONS missing COLUMNS",
+	"input": {
+		"WHERE": {
+			"IS": {
+				"sections_dept": "swed"
+			}
+		},
+		"OPTIONS": {
+			"ORDER": [
+				"sections_avg"
+			]
+		}
+	},
+	"errorExpected": true,
+	"expected": "InsightError"
+}
