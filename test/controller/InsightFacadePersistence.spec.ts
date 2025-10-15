@@ -211,8 +211,7 @@ describe("Data Persistence Tests", function () {
 		expect(existsBefore[1]).to.be.true;
 
 		// Remove dataset
-		const removedId = await facade.removeDataset("courses");
-		console.log(`Removed dataset: ${removedId}`);
+		await facade.removeDataset("courses");
 
 		// Verify files are deleted after removal
 		const existsAfter = await Promise.all([fs.pathExists(dataPath), fs.pathExists(metaPath)]);

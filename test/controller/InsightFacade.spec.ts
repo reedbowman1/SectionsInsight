@@ -455,6 +455,37 @@ describe("InsightFacade", function () {
 			}
 		});
 
+		it("should accept a query with a different dataset name", async function () {
+			try {
+				await facade.addDataset("ubc", sections, InsightDatasetKind.Sections);
+				const result = await facade.performQuery({
+					WHERE: {
+						AND: [
+							{
+								IS: {
+									sections_id: "310",
+								},
+							},
+							{
+								IS: {
+									sections_dept: "cpsc",
+								},
+							},
+						],
+					},
+					OPTIONS: {
+						COLUMNS: ["ubc_dept", "ubc_avg"],
+						ORDER: "ubc_avg",
+					},
+				});
+				expect(result).to.be.an("array");
+				expect(result).to.have.lengthOf(39);
+			} catch (err) {
+				expect.fail("Should not have thrown!");
+				err;
+			}
+		});
+
 		it("should reject a query with a nonexistent key", async function () {
 			try {
 				await facade.performQuery({
@@ -493,11 +524,13 @@ describe("InsightFacade", function () {
 		// Examples demonstrating how to test performQuery using the JSON Test Queries.
 		// The relative path to the query file must be given in square brackets.
 		it("[valid/simple.json] SELECT dept, avg WHERE avg > 97", checkQuery);
-		//it("[valid/validWildcard.json] Query with valid Wildcard", checkQuery);
+		it("[valid/validWildcard.json] Query with valid Wildcard", checkQuery);
 		it("[valid/nonexistentDepartment.json] Query with nonexistent department", checkQuery);
 		it("[valid/complexTest.json] complex query", checkQuery);
 		it("[valid/queryWithNot.json] Query containing NOT", checkQuery);
-		//it("[valid/complexQueryWithAllFilters.json] Query containing all possible filters", checkQuery);
+		it("[valid/complexQueryWithAllFilters.json] Query containing all possible filters", checkQuery);
+		it("[valid/aNDWithNoResults.json] Query returning no results with an AND", checkQuery);
+		it("[valid/startsWithWildcard.json] Query using a starts with wildcard", checkQuery);
 
 		it("[invalid/invalid.json] Query missing WHERE", checkQuery);
 		it("[invalid/asteriskInMiddleOfString.json] query with asterisk 'in the middle'", checkQuery);
@@ -509,7 +542,7 @@ describe("InsightFacade", function () {
 		it("[invalid/invalidKeyTypeInGT.json] Query with invalid key type in GT", checkQuery);
 		it("[invalid/complexTooMany.json] Complex result is too big using NOT IS", checkQuery);
 		it("[invalid/moreThanOneDataset.json] Query with more than one dataset referenced", checkQuery);
-		//it("[invalid/invalidKeyTypeInsideIS.json] Query with invalid key type inside IS", checkQuery);
+		it("[invalid/invalidKeyTypeInsideIS.json] Query with invalid key type inside IS", checkQuery);
 		it("[invalid/invalidFilterKey.json] Query with invalid filter key", checkQuery);
 		it("[invalid/invalidValueTypeInGT.json] Query with invalid value type of string in GT", checkQuery);
 		it("[invalid/missingOPTIONS.json] Query missing OPTIONS", checkQuery);
