@@ -240,7 +240,6 @@ describe("InsightFacade", function () {
 			// Destructuring assignment to reduce property accesses
 			const { input, expected, errorExpected } = await loadTestQuery(this.test.title);
 			let result: InsightResult[] = []; // dummy value before being reassigned
-			//console.log(input);
 			try {
 				result = await facade.performQuery(input);
 			} catch (err) {
@@ -257,7 +256,46 @@ describe("InsightFacade", function () {
 			if (errorExpected) {
 				expect.fail(`performQuery resolved when it should have rejected with ${expected}`);
 			}
-			expect(result).to.deep.equal(expected);
+			//expect(result).to.deep.equal(expected);
+
+			expect(result).to.have.lengthOf((expected as InsightResult[]).length);
+			(expected as InsightResult[]).forEach((item: InsightResult) => {
+				expect(result).to.deep.include(item);
+			});
+
+			const options = (input as any).OPTIONS;
+			if (options && options.ORDER) {
+				// Determine order key. If ORDER doesn't explicitly provide a key, use the first column (low->high).
+				let orderKey: string | null = null;
+				if (typeof options.ORDER === "string") {
+					orderKey = options.ORDER;
+				} else if (typeof options.ORDER === "object" && options.ORDER !== null) {
+					if (Array.isArray((options.ORDER as any).keys) && (options.ORDER as any).keys.length > 0) {
+						orderKey = (options.ORDER as any).keys[0];
+					} else if (Array.isArray(options.ORDER) && options.ORDER.length > 0) {
+						orderKey = options.ORDER[0];
+					} else {
+						// No explicit key provided in ORDER object -> fall back to first column
+						orderKey = Array.isArray(options.COLUMNS) && options.COLUMNS.length > 0 ? options.COLUMNS[0] : null;
+					}
+				}
+
+				// If ORDER exists but no key resolved, use first column (ascending low->high)
+				if (!orderKey && Array.isArray(options.COLUMNS) && options.COLUMNS.length > 0) {
+					orderKey = options.COLUMNS[0];
+				}
+
+				if (orderKey) {
+					for (let i = 0; i < result.length - 1; i++) {
+						const a = (result[i] as any)[orderKey];
+						const b = (result[i + 1] as any)[orderKey];
+						// numeric ascending when both numbers, otherwise lexicographic ascending
+						const cmp =
+							typeof a === "number" && typeof b === "number" ? a <= b : String(a).localeCompare(String(b)) <= 0;
+						expect(cmp, `result not sorted ascending (low->high) by ${orderKey} at index ${i}`).to.be.true;
+					}
+				}
+			}
 		}
 
 		before(async function () {
@@ -372,11 +410,11 @@ describe("InsightFacade", function () {
 
 		// Examples demonstrating how to test performQuery using the JSON Test Queries.
 		// The relative path to the query file must be given in square brackets.
-		//it("[valid/simple.json] SELECT dept, avg WHERE avg > 97", checkQuery);
+		it("[valid/simple.json] SELECT dept, avg WHERE avg > 97", checkQuery);
 		//it("[valid/validWildcard.json] Query with valid Wildcard", checkQuery);
 		it("[valid/nonexistentDepartment.json] Query with nonexistent department", checkQuery);
-		//it("[valid/complexTest.json] complex query", checkQuery);
-		//it("[valid/queryWithNot.json] Query containing NOT", checkQuery);
+		it("[valid/complexTest.json] complex query", checkQuery);
+		it("[valid/queryWithNot.json] Query containing NOT", checkQuery);
 		//it("[valid/complexQueryWithAllFilters.json] Query containing all possible filters", checkQuery);
 
 		it("[invalid/invalid.json] Query missing WHERE", checkQuery);
@@ -395,6 +433,5 @@ describe("InsightFacade", function () {
 		it("[invalid/missingOPTIONS.json] Query missing OPTIONS", checkQuery);
 		it("[invalid/emptyANDArray.json] Query with empty AND array", checkQuery);
 		it("[invalid/columnsArrayIsEmpty.json] Query with empty columns array", checkQuery);
-		//it("[invalid/] ", checkQuery);
 	});
 });

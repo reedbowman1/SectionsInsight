@@ -29,9 +29,7 @@ export default class InsightFacade implements IInsightFacade {
 	private initialized: boolean = false;
 	private reader: JSONReader;
 	private validator: QueryValidator;
-	private dataset: Section[];
 	private static readonly MAX_RESULT_LENGTH = 5000;
-	private datasetKey: string;
 
 	constructor() {
 		this.datasets = new Map();
@@ -40,8 +38,6 @@ export default class InsightFacade implements IInsightFacade {
 		this.dataDir = path.join(__dirname, "..", "..", "data");
 		this.reader = new JSONReader();
 		this.validator = new QueryValidator();
-		this.dataset = [];
-		this.datasetKey = "";
 	}
 
 	private async ensureInitialized(): Promise<void> {
