@@ -48,8 +48,8 @@ export class QueryValidator {
 				if (logicFilter.filterList.length === 0) {
 					return false;
 				}
-				const results = await Promise.all(logicFilter.filterList.map(async (f: Filter) => this.validateFilter(f)));
-				return results.every((result: boolean) => result === true);
+				const rs = await Promise.all(logicFilter.filterList.map(async (f: Filter) => this.validateFilter(f)));
+				return rs.every((result: boolean) => result === true);
 
 			case "NEGATION":
 				const negFilter = filter as Negation;
