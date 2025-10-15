@@ -22,7 +22,7 @@ import { QueryValidator } from "../queryEngine/QueryValidator";
  */
 
 export default class InsightFacade implements IInsightFacade {
-	public datasets: Map<string, Section[]>;
+	private datasets: Map<string, Section[]>;
 	private metadata: Map<string, { kind: InsightDatasetKind }>;
 	private dataDir: string;
 	private processor: DatasetProcessor;
