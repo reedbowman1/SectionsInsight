@@ -1,0 +1,102 @@
+{
+	"title": "Valid Wildcard",
+	"input": {
+		"WHERE": {
+			"IS": {
+				"sections_dept": "cic*"
+			}
+		},
+		"OPTIONS": {
+			"COLUMNS": [
+				"sections_dept"
+			]
+		}
+	},
+	"errorExpected": false,
+	"expected": [
+		{
+			"sections_dept": "cics"
+		},
+		{
+			"sections_dept": "cics"
+		},
+		{
+			"sections_dept": "cics"
+		},
+		{
+			"sections_dept": "cics"
+		},
+		{
+			"sections_dept": "cics"
+		},
+		{
+			"sections_dept": "cics"
+		},
+		{
+			"sections_dept": "cics"
+		},
+		{
+			"sections_dept": "cics"
+		},
+		{
+			"sections_dept": "cics"
+		},
+		{
+			"sections_dept": "cics"
+		},
+		{
+			"sections_dept": "cics"
+		},
+		{
+			"sections_dept": "cics"
+		},
+		{
+			"sections_dept": "cics"
+		},
+		{
+			"sections_dept": "cics"
+		},
+		{
+			"sections_dept": "cics"
+		},
+		{
+			"sections_dept": "cics"
+		},
+		{
+			"sections_dept": "cics"
+		},
+		{
+			"sections_dept": "cics"
+		},
+		{
+			"sections_dept": "cics"
+		},
+		{
+			"sections_dept": "cics"
+		},
+		{
+			"sections_dept": "cics"
+		},
+		{
+			"sections_dept": "cics"
+		},
+		{
+			"sections_dept": "cics"
+		},
+		{
+			"sections_dept": "cics"
+		},
+		{
+			"sections_dept": "cics"
+		},
+		{
+			"sections_dept": "cics"
+		},
+		{
+			"sections_dept": "cics"
+		},
+		{
+			"sections_dept": "cics"
+		}
+	]
+}

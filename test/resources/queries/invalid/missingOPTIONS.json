@@ -1,0 +1,12 @@
+{
+	"title": "Missing OPTIONS",
+	"input": {
+		"WHERE": {
+			"GT": {
+				"sections_avg": 99
+			}
+		}
+	},
+	"errorExpected": true,
+	"expected": "InsightError"
+}

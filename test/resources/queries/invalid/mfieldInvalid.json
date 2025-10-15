@@ -1,0 +1,17 @@
+{
+	"title": "mfield Invalid",
+	"input": {
+		"WHERE": {
+			"GT": {
+				"sections_avgs": 90
+			}
+		},
+		"OPTIONS": {
+			"COLUMNS": [
+				"sections_avgs"
+			]
+		}
+	},
+	"errorExpected": true,
+	"expected": "InsightError"
+}

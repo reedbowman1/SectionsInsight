@@ -1,0 +1,26 @@
+{
+	"title": "more than one dataset",
+	"input": {
+		"WHERE": {
+			"OR": [
+				{
+					"IS": {
+						"onlyOne_dept": "swed"
+					}
+				},
+				{
+					"IS": {
+						"sections_dept": "micb"
+					}
+				}
+			]
+		},
+		"OPTIONS": {
+			"COLUMNS": [
+				"sections_dept"
+			]
+		}
+	},
+	"errorExpected": true,
+	"expected": "InsightError"
+}

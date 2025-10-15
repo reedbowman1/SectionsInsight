@@ -48,7 +48,3 @@ export interface Options {
 	columns: string[]; // KEY_LIST
 	order?: string; // KEY
 }
-
-// export type key = string; // KEY
-// export type mKey = string; // M_KEY
-// export type sKey = string; // S_KEY

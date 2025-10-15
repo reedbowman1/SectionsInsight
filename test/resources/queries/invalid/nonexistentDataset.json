@@ -1,0 +1,17 @@
+{
+	"title": "Nonexistent Dataset",
+	"input": {
+		"WHERE": {
+			"IS": {
+				"section_dept": "math"
+			}
+		},
+		"OPTIONS": {
+			"COLUMNS": [
+				"section_dept"
+			]
+		}
+	},
+	"errorExpected": true,
+	"expected": "InsightError"
+}

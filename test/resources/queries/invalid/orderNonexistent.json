@@ -1,0 +1,12 @@
+{
+	"title": "query with an ORDER key not specified in the COLUMN KEY_LIST array",
+	"input": {
+		"WHERE": {},
+		"OPTIONS": {
+			"COLUMNS": ["sections_dept", "sections_avg"],
+			"ORDER": "sections_id"
+		}
+	},
+	"errorExpected": true,
+	"expected": "InsightError"
+}

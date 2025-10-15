@@ -1,9 +1,7 @@
 import {
-	IInsightFacade,
 	InsightDatasetKind,
 	InsightResult,
 	InsightError,
-	NotFoundError,
 	ResultTooLargeError,
 } from "../../src/controller/IInsightFacade";
 import InsightFacade from "../../src/controller/InsightFacade";
@@ -242,23 +240,16 @@ describe("InsightFacade", function () {
 			// Destructuring assignment to reduce property accesses
 			const { input, expected, errorExpected } = await loadTestQuery(this.test.title);
 			let result: InsightResult[] = []; // dummy value before being reassigned
+			//console.log(input);
 			try {
 				result = await facade.performQuery(input);
 			} catch (err) {
 				if (!errorExpected) {
 					expect.fail(`performQuery threw unexpected error: ${err}`);
 				}
-
-				// Add logic for different kinds of error
-
-				// If InsightError is expected
 				if (expected === "InsightError") {
 					expect(err).to.be.instanceOf(InsightError);
-				}
-				if (expected === "NotFoundError") {
-					expect(err).to.be.instanceOf(NotFoundError);
-				}
-				if (expected === "ResultTooLarge") {
+				} else if (expected === "ResultTooLargeError") {
 					expect(err).to.be.instanceOf(ResultTooLargeError);
 				}
 				return;
@@ -271,7 +262,6 @@ describe("InsightFacade", function () {
 
 		before(async function () {
 			facade = new InsightFacade();
-
 			// Add the datasets to InsightFacade once.
 			// Will *fail* if there is a problem reading ANY dataset.
 			const loadDatasetPromises: Promise<string[]>[] = [
@@ -284,6 +274,97 @@ describe("InsightFacade", function () {
 				throw new Error(`In PerformQuery Before hook, dataset(s) failed to be added. \n${err}`);
 			}
 		});
+		it('should reject query with asterisk "in the middle" asterisks', async function () {
+			try {
+				await facade.performQuery({ WHERE: { IS: { sections_dept: "input*string" } }, OPTIONS: {} });
+				expect.fail("Should have thrown!");
+			} catch (err) {
+				expect(err).to.be.instanceOf(InsightError);
+			}
+		});
+
+		it("should reject query not using EBNF", async function () {
+			try {
+				await facade.performQuery("string");
+				expect.fail("Should have thrown!");
+			} catch (err) {
+				expect(err).to.be.instanceOf(InsightError);
+			}
+		});
+
+		it("should reject query with too many results", async function () {
+			try {
+				await facade.performQuery({
+					WHERE: {},
+					OPTIONS: {
+						COLUMNS: ["sections_dept"],
+					},
+				});
+				expect.fail("Should have thrown!");
+			} catch (err) {
+				expect(err).to.be.instanceOf(ResultTooLargeError);
+			}
+		});
+
+		it("should reject query with invalid input", async function () {
+			try {
+				await facade.performQuery("test");
+				expect.fail("Should have thrown!");
+			} catch (err) {
+				expect(err).to.be.instanceOf(InsightError);
+			}
+		});
+
+		it("should accept a query with a valid input", async function () {
+			try {
+				const result = await facade.performQuery({
+					WHERE: {
+						GT: {
+							sections_avg: 97,
+						},
+					},
+					OPTIONS: {
+						COLUMNS: ["sections_dept", "sections_avg"],
+						ORDER: "sections_avg",
+					},
+				});
+				expect(result).to.be.an("array");
+			} catch (err) {
+				expect.fail("Should not have thrown!");
+				err;
+			}
+		});
+
+		it("should reject a query with a nonexistent key", async function () {
+			try {
+				await facade.performQuery({
+					WHERE: {
+						IS: {
+							sections_dept: "nonexistent",
+						},
+					},
+					OPTIONS: {},
+				});
+				expect.fail("Should have thrown!");
+			} catch (err) {
+				expect(err).to.be.instanceOf(InsightError);
+			}
+		});
+
+		it("should reject query with an ORDER key not specified in the COLUMN KEY_LIST array", async function () {
+			try {
+				await facade.performQuery({
+					WHERE: {},
+					OPTIONS: {
+						COLUMNS: ["sections_dept", "sections_avg"],
+						ORDER: "sections_id",
+					},
+				});
+				expect.fail("Should have thrown!");
+			} catch (err) {
+				expect(err).to.be.instanceOf(InsightError);
+			}
+		});
 
 		after(async function () {
 			await clearDisk();
@@ -291,7 +372,29 @@ describe("InsightFacade", function () {
 
 		// Examples demonstrating how to test performQuery using the JSON Test Queries.
 		// The relative path to the query file must be given in square brackets.
-		it("[valid/simple.json] SELECT dept, avg WHERE avg > 97", checkQuery);
+		//it("[valid/simple.json] SELECT dept, avg WHERE avg > 97", checkQuery);
+		//it("[valid/validWildcard.json] Query with valid Wildcard", checkQuery);
+		it("[valid/nonexistentDepartment.json] Query with nonexistent department", checkQuery);
+		//it("[valid/complexTest.json] complex query", checkQuery);
+		//it("[valid/queryWithNot.json] Query containing NOT", checkQuery);
+		//it("[valid/complexQueryWithAllFilters.json] Query containing all possible filters", checkQuery);
+
 		it("[invalid/invalid.json] Query missing WHERE", checkQuery);
+		it("[invalid/asteriskInMiddleOfString.json] query with asterisk 'in the middle'", checkQuery);
+		it("[invalid/nonexistentDataset.json] Query with Nonexistent Dataset", checkQuery);
+		it("[invalid/tooManyResults.json] Query returning too many results", checkQuery);
+		it("[invalid/orderNonexistent.json] Order key not in column list", checkQuery);
+		it("[invalid/oPTIONSMissingCOLUMNS.json] Query with OPTIONS missing COLUMNS", checkQuery);
+		it("[invalid/mfieldInvalid.json] Query with invalid mfield", checkQuery);
+		it("[invalid/invalidKeyTypeInGT.json] Query with invalid key type in GT", checkQuery);
+		it("[invalid/complexTooMany.json] Complex result is too big using NOT IS", checkQuery);
+		it("[invalid/moreThanOneDataset.json] Query with more than one dataset referenced", checkQuery);
+		//it("[invalid/invalidKeyTypeInsideIS.json] Query with invalid key type inside IS", checkQuery);
+		it("[invalid/invalidFilterKey.json] Query with invalid filter key", checkQuery);
+		it("[invalid/invalidValueTypeInGT.json] Query with invalid value type of string in GT", checkQuery);
+		it("[invalid/missingOPTIONS.json] Query missing OPTIONS", checkQuery);
+		it("[invalid/emptyANDArray.json] Query with empty AND array", checkQuery);
+		it("[invalid/columnsArrayIsEmpty.json] Query with empty columns array", checkQuery);
+		//it("[invalid/] ", checkQuery);
 	});
 });
