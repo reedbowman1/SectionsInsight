@@ -197,4 +197,27 @@ describe("Data Persistence Tests", function () {
 		// Verify they match
 		expect(numRowsAfterRead).to.equal(numRowsAfterAdd);
 	});
+
+	it("should delete both .json and .meta.json files when removing dataset", async function () {
+		await facade.addDataset("courses", persistTestContent, InsightDatasetKind.Sections);
+
+		const dataPath = path.join(dataDir, "courses.json");
+		const metaPath = path.join(dataDir, "courses.meta.json");
+
+		// Verify files exist before removal
+		const existsBefore = await Promise.all([fs.pathExists(dataPath), fs.pathExists(metaPath)]);
+
+		expect(existsBefore[0]).to.be.true;
+		expect(existsBefore[1]).to.be.true;
+
+		// Remove dataset
+		const removedId = await facade.removeDataset("courses");
+		console.log(`Removed dataset: ${removedId}`);
+
+		// Verify files are deleted after removal
+		const existsAfter = await Promise.all([fs.pathExists(dataPath), fs.pathExists(metaPath)]);
+
+		expect(existsAfter[0]).to.be.false;
+		expect(existsAfter[1]).to.be.false;
+	});
 });
