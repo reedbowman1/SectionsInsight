@@ -1,102 +1,107 @@
+import { InsightError } from "../controller/IInsightFacade";
 import { Filter, LogicComparison, Query, MComparison, SComparison, Options, Negation } from "./QueryTypes";
-//import { IInsightFacade, InsightDataset } from "../controller/IInsightFacade";
 
 export class QueryValidator {
-	//private insightFacade: IInsightFacade;
+	private datasetIds: string[];
 
-	// constructor(insightFacade: IInsightFacade) {
-	// 	this.insightFacade = insightFacade;
-	// }
-
-	public async validateQuery(query: Query): Promise<boolean> {
-		if (!(await this.validateOptions(query.options))) {
-			return false;
-		}
-		return await this.validateFilter(query.body.where);
+	public constructor() {
+		this.datasetIds = [];
 	}
 
-	public async validateOptions(options: Options): Promise<boolean> {
+	public loadDatasetIds(ids: string[]): void {
+		this.datasetIds = ids;
+	}
+
+	public validateQuery(query: Query, ids: string[]): void {
+		this.loadDatasetIds(ids);
+		this.validateOptions(query.options);
+		this.validateFilter(query.body.where);
+		return;
+	}
+
+	public validateOptions(options: Options): void {
 		const validKeys = ["dept", "id", "instructor", "title", "uuid", "avg", "pass", "fail", "audit", "year"];
-		//console.log(options.order, options.columns);
 		if (options.order && !options.columns.includes(options.order)) {
-			//console.log("invalid order");
-			return false;
+			throw new InsightError("ORDER key must be in COLUMNS");
+			//return false;
 		}
 
 		if (options.columns.length === 0) {
-			return false;
+			throw new InsightError("COLUMNS must be a non-empty array");
+			//return false;
 		}
-		const results = await Promise.all(
-			options.columns.map(async (key: string) => {
-				const keyField = this.parseKey(key).at(1);
-				if (typeof keyField !== "string" || !validKeys.includes(keyField)) {
-					return false;
-				}
-				return this.validateKeyId(key);
-			})
-		);
-
-		return results.every((valid: boolean) => valid);
+		options.columns.map((key: string) => {
+			const keyField = this.parseKey(key).at(1);
+			if (typeof keyField !== "string" || !validKeys.includes(keyField)) {
+				throw new InsightError("Invalid key: " + key + " in COLUMNS");
+			}
+			this.validateKeyId(key);
+		});
+		return;
 	}
 
-	public async validateFilter(filter: Filter): Promise<boolean> {
+	public validateFilter(filter: Filter): void {
 		switch (filter.type) {
 			case "EMPTY":
-				return true;
+				return;
 			case "LOGIC":
-				const logicFilter = filter as LogicComparison;
-				if (logicFilter.filterList.length === 0) {
-					return false;
-				}
-				const rs = await Promise.all(logicFilter.filterList.map(async (f: Filter) => this.validateFilter(f)));
-				return rs.every((result: boolean) => result === true);
-
+				return this.validateLogic(filter as LogicComparison);
 			case "NEGATION":
-				const negFilter = filter as Negation;
-				return await this.validateFilter(negFilter.filter);
-
+				this.validateFilter((filter as Negation).filter);
+				return;
 			case "MCOMPARISON":
-				const mFilter = filter as MComparison;
-				if (mFilter.op !== "LT" && mFilter.op !== "GT" && mFilter.op !== "EQ") {
-					return false;
-				}
-				if (typeof mFilter.input !== "number") {
-					return false;
-				}
-				const mField = this.parseKey(mFilter.key).at(1);
-				if (mField !== "avg" && mField !== "pass" && mField !== "fail" && mField !== "audit" && mField !== "year") {
-					return false;
-				}
-				return await this.validateKeyId(mFilter.key);
-
+				this.validateMComparison(filter as MComparison);
+				return;
 			case "SCOMPARISON":
-				const sFilter = filter as SComparison;
-				if (sFilter.op !== "IS") {
-					//console.log("invalid op");
-					return false;
-				}
-				if (this.getSInputString(sFilter.input).includes("*")) {
-					//console.log("invalid input string");
-					return false;
-				}
-				const sField = this.parseKey(sFilter.key).at(1);
-				if (
-					sField !== "dept" &&
-					sField !== "id" &&
-					sField !== "instructor" &&
-					sField !== "title" &&
-					sField !== "uuid"
-				) {
-					//console.log("invalid key");
-					return false;
-				}
-				//console.log("validating key id for ", sFilter.key);
-				return await this.validateKeyId(sFilter.key);
-
+				return this.validateSComparison(filter as SComparison);
 			default:
-				return false;
+				return;
 		}
 	}
+	private validateLogic(logicFilter: LogicComparison): void {
+		if (logicFilter.filterList.length === 0) {
+			throw new InsightError(logicFilter.op + " must be a non-empty array");
+		}
+		logicFilter.filterList.map((f: Filter) => this.validateFilter(f));
+		return;
+	}
+
+	private validateMComparison(mFilter: MComparison): void {
+		if (mFilter.op !== "LT" && mFilter.op !== "GT" && mFilter.op !== "EQ") {
+			throw new InsightError("Invalid query string");
+		}
+		if (typeof mFilter.input !== "number") {
+			throw new InsightError("Invalid value type in " + mFilter.op + ", should be number");
+		}
+		const mField = this.parseKey(mFilter.key).at(1);
+		if (mField !== "avg" && mField !== "pass" && mField !== "fail" && mField !== "audit" && mField !== "year") {
+			throw new InsightError("Invalid key " + mFilter.key + " in " + mFilter.op);
+		}
+		this.validateKeyId(mFilter.key);
+	}
+
+	private validateSComparison(sFilter: SComparison): void {
+		if (sFilter.op !== "IS") {
+			//console.log("invalid op");
+			throw new InsightError("Invalid query string");
+		}
+		if (typeof sFilter.input !== "string") {
+			throw new InsightError("Invalid value type in IS, should be string");
+		}
+		if (this.getSInputString(sFilter.input).includes("*")) {
+			//console.log("invalid input string");
+			throw new InsightError("Asterisks (*) can only be the first or last characters of input strings");
+		}
+		const sField = this.parseKey(sFilter.key).at(1);
+		if (sField !== "dept" && sField !== "id" && sField !== "instructor" && sField !== "title" && sField !== "uuid") {
+			//console.log("invalid key");
+			throw new InsightError("Invalid key " + sFilter.key + " in IS");
+		}
+		//console.log("validating key id for ", sFilter.key);
+		this.validateKeyId(sFilter.key);
+		return;
+	}
+
 	public parseKey(key: string): string[] {
 		const parts = key.split("_");
 		if (parts.length !== 2) {
@@ -125,14 +130,9 @@ export class QueryValidator {
 		return input;
 	}
 
-	public async validateKeyId(key: string): Promise<boolean> {
+	public validateKeyId(key: string): void {
 		const id = this.parseKey(key).at(0);
-		// try {
-		// 	const datasets = await this.insightFacade.listDatasets();
-		// 	return datasets.some((dataset) => dataset.id === id);
-		// } catch (error) {
-		// 	return false;
-		// }
-		return id === "sections";
+		if (!id) throw new InsightError("Referenced dataset cannot be an empty string");
+		if (!this.datasetIds.includes(id)) throw new InsightError('Referenced dataset "' + id + '" not added yet');
 	}
 }

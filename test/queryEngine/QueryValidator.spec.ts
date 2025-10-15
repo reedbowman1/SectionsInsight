@@ -1,7 +1,7 @@
 import { expect } from "chai";
 import { JSONReader } from "../../src/queryEngine/JSONReader";
-import { SComparison } from "../../src/queryEngine/QueryTypes";
 import { QueryValidator } from "../../src/queryEngine/QueryValidator";
+import { InsightError } from "../../src/controller/IInsightFacade";
 
 describe("QueryValidator", function () {
 	let validator: QueryValidator;
@@ -18,7 +18,13 @@ describe("QueryValidator", function () {
 					COLUMNS: [],
 				},
 			});
-			return expect(validator.validateQuery(query)).to.eventually.equal(false);
+
+			try {
+				validator.validateQuery(query, ["sections"]);
+				expect.fail("Should have thrown an error");
+			} catch (err) {
+				expect(err).to.be.instanceOf(InsightError);
+			}
 		});
 		it("should accept a query with empty WHERE and a valid COLUMNS", function () {
 			const query = reader.parseQuery({
@@ -27,8 +33,14 @@ describe("QueryValidator", function () {
 					COLUMNS: ["sections_dept"],
 				},
 			});
-			return expect(validator.validateQuery(query)).to.eventually.equal(true);
+			try {
+				validator.validateQuery(query, ["sections"]);
+			} catch (err) {
+				expect.fail("Should not have thrown an error");
+				err;
+			}
 		});
+
 		it("should accept a query with simple IS", function () {
 			const query = reader.parseQuery({
 				WHERE: {
@@ -40,8 +52,33 @@ describe("QueryValidator", function () {
 					COLUMNS: ["sections_dept"],
 				},
 			});
-			const r = validator.validateQuery(query);
-			return expect(r).to.eventually.equal(true);
+
+			try {
+				validator.validateQuery(query, ["sections"]);
+			} catch (err) {
+				expect.fail("Should not have thrown an error");
+				err;
+			}
+		});
+
+		it("should accept a query with simple IS diff dataset name", function () {
+			const query = reader.parseQuery({
+				WHERE: {
+					IS: {
+						ubc_dept: "cpsc",
+					},
+				},
+				OPTIONS: {
+					COLUMNS: ["ubc_dept"],
+				},
+			});
+
+			try {
+				validator.validateQuery(query, ["sections", "ubc"]);
+			} catch (err) {
+				expect.fail("Should not have thrown an error");
+				err;
+			}
 		});
 
 		it("should reject a query with an invalid key in COLUMNS", function () {
@@ -55,8 +92,13 @@ describe("QueryValidator", function () {
 					COLUMNS: ["sections_depts"],
 				},
 			});
-			const r = validator.validateQuery(query);
-			return expect(r).to.eventually.equal(false);
+
+			try {
+				validator.validateQuery(query, ["sections"]);
+				expect.fail("Should have thrown an error");
+			} catch (err) {
+				expect(err).to.be.instanceOf(InsightError);
+			}
 		});
 
 		it("should accept a query with IS with asterisks", function () {
@@ -70,8 +112,13 @@ describe("QueryValidator", function () {
 					COLUMNS: ["sections_dept"],
 				},
 			});
-			const r = validator.validateQuery(query);
-			return expect(r).to.eventually.equal(true);
+
+			try {
+				validator.validateQuery(query, ["sections"]);
+			} catch (err) {
+				expect.fail("Should not have thrown an error");
+				err;
+			}
 		});
 
 		it("should reject an IS query with asterisks in the middle", function () {
@@ -85,8 +132,13 @@ describe("QueryValidator", function () {
 					COLUMNS: ["sections_dept"],
 				},
 			});
-			const r = validator.validateQuery(query);
-			return expect(r).to.eventually.equal(false);
+
+			try {
+				validator.validateQuery(query, ["sections"]);
+				expect.fail("Should have thrown an error");
+			} catch (err) {
+				expect(err).to.be.instanceOf(InsightError);
+			}
 		});
 
 		it("should reject a query with options not in columns", function () {
@@ -97,8 +149,13 @@ describe("QueryValidator", function () {
 					ORDER: "sections_avg",
 				},
 			});
-			const r = validator.validateQuery(query);
-			return expect(r).to.eventually.equal(false);
+
+			try {
+				validator.validateQuery(query, ["sections"]);
+				expect.fail("Should have thrown an error");
+			} catch (err) {
+				expect(err).to.be.instanceOf(InsightError);
+			}
 		});
 
 		it("should validate a complex query", function () {
@@ -138,8 +195,13 @@ describe("QueryValidator", function () {
 					ORDER: "sections_dept",
 				},
 			});
-			const r = validator.validateQuery(query);
-			return expect(r).to.eventually.equal(true);
+
+			try {
+				validator.validateQuery(query, ["sections"]);
+			} catch (err) {
+				expect.fail("Should not have thrown an error");
+				err;
+			}
 		});
 
 		it("should reject a query with a string in an MComparison", function () {
@@ -179,8 +241,13 @@ describe("QueryValidator", function () {
 					ORDER: "sections_dept",
 				},
 			});
-			const r = validator.validateQuery(query);
-			return expect(r).to.eventually.equal(false);
+
+			try {
+				validator.validateQuery(query, ["sections"]);
+				expect.fail("Should have thrown an error");
+			} catch (err) {
+				expect(err).to.be.instanceOf(InsightError);
+			}
 		});
 
 		it("should reject a query with invalid key in Mcomparison", function () {
@@ -194,8 +261,13 @@ describe("QueryValidator", function () {
 					COLUMNS: ["sections_dept"],
 				},
 			});
-			const r = validator.validateQuery(query);
-			return expect(r).to.eventually.equal(false);
+
+			try {
+				validator.validateQuery(query, ["sections"]);
+				expect.fail("Should have thrown an error");
+			} catch (err) {
+				expect(err).to.be.instanceOf(InsightError);
+			}
 		});
 
 		it("should reject a query with invalid key in Scomparison", function () {
@@ -209,8 +281,13 @@ describe("QueryValidator", function () {
 					COLUMNS: ["sections_dept"],
 				},
 			});
-			const r = validator.validateQuery(query);
-			return expect(r).to.eventually.equal(false);
+
+			try {
+				validator.validateQuery(query, ["sections"]);
+				expect.fail("Should have thrown an error");
+			} catch (err) {
+				expect(err).to.be.instanceOf(InsightError);
+			}
 		});
 
 		it("should accept a query with a wildcard", function () {
@@ -224,8 +301,13 @@ describe("QueryValidator", function () {
 					COLUMNS: ["sections_dept"],
 				},
 			});
-			const r = validator.validateQuery(query);
-			return expect(r).to.eventually.equal(true);
+
+			try {
+				validator.validateQuery(query, ["sections"]);
+			} catch (err) {
+				expect.fail("Should not have thrown an error");
+				err;
+			}
 		});
 
 		it("should reject a query with an asterisk in the middle", function () {
@@ -239,8 +321,13 @@ describe("QueryValidator", function () {
 					COLUMNS: ["sections_dept"],
 				},
 			});
-			const r = validator.validateQuery(query);
-			return expect(r).to.eventually.equal(false);
+
+			try {
+				validator.validateQuery(query, ["sections"]);
+				expect.fail("Should have thrown an error");
+			} catch (err) {
+				expect(err).to.be.instanceOf(InsightError);
+			}
 		});
 
 		it("should reject a query with an invalid key no underscore", function () {
@@ -254,8 +341,13 @@ describe("QueryValidator", function () {
 					COLUMNS: ["sections_dept"],
 				},
 			});
-			const r = validator.validateQuery(query);
-			return expect(r).to.eventually.equal(false);
+
+			try {
+				validator.validateQuery(query, ["sections"]);
+				expect.fail("Should have thrown an error");
+			} catch (err) {
+				expect(err).to.be.instanceOf(InsightError);
+			}
 		});
 
 		it("should reject a query with an invalid key with extra underscore", function () {
@@ -269,8 +361,13 @@ describe("QueryValidator", function () {
 					COLUMNS: ["sections_dept"],
 				},
 			});
-			const r = validator.validateQuery(query);
-			return expect(r).to.eventually.equal(false);
+
+			try {
+				validator.validateQuery(query, ["sections"]);
+				expect.fail("Should have thrown an error");
+			} catch (err) {
+				expect(err).to.be.instanceOf(InsightError);
+			}
 		});
 
 		it("should validate a query with multiple numeric comparisons", function () {
@@ -299,7 +396,12 @@ describe("QueryValidator", function () {
 					ORDER: "sections_avg",
 				},
 			});
-			return expect(validator.validateQuery(query)).to.eventually.equal(true);
+			try {
+				validator.validateQuery(query, ["sections"]);
+			} catch (err) {
+				expect.fail("Should not have thrown an error");
+				err;
+			}
 		});
 
 		it("should reject a query with mismatched dataset IDs", function () {
@@ -314,7 +416,12 @@ describe("QueryValidator", function () {
 					ORDER: "rooms_fullname",
 				},
 			});
-			return expect(validator.validateQuery(query)).to.eventually.equal(false);
+			try {
+				validator.validateQuery(query, ["sections"]);
+				expect.fail("Should have thrown an error");
+			} catch (err) {
+				expect(err).to.be.instanceOf(InsightError);
+			}
 		});
 
 		it("should validate a query with nested NOT operators", function () {
@@ -334,7 +441,12 @@ describe("QueryValidator", function () {
 					COLUMNS: ["sections_dept"],
 				},
 			});
-			return expect(validator.validateQuery(query)).to.eventually.equal(true);
+			try {
+				validator.validateQuery(query, ["sections"]);
+			} catch (err) {
+				expect.fail("Should not have thrown an error");
+				err;
+			}
 		});
 
 		it("should reject a query with empty logic comparison array", function () {
@@ -346,7 +458,12 @@ describe("QueryValidator", function () {
 					COLUMNS: ["sections_dept"],
 				},
 			});
-			return expect(validator.validateQuery(query)).to.eventually.equal(false);
+			try {
+				validator.validateQuery(query, ["sections"]);
+				expect.fail("Should have thrown an error");
+			} catch (err) {
+				expect(err).to.be.instanceOf(InsightError);
+			}
 		});
 
 		it("should reject a query with invalid numeric value type", function () {
@@ -360,7 +477,12 @@ describe("QueryValidator", function () {
 					COLUMNS: ["sections_avg"],
 				},
 			});
-			return expect(validator.validateQuery(query)).to.eventually.equal(false);
+			try {
+				validator.validateQuery(query, ["sections"]);
+				expect.fail("Should have thrown an error");
+			} catch (err) {
+				expect(err).to.be.instanceOf(InsightError);
+			}
 		});
 
 		it("should validate a query with deeply nested logic operators", function () {
@@ -404,7 +526,12 @@ describe("QueryValidator", function () {
 					ORDER: "sections_avg",
 				},
 			});
-			return expect(validator.validateQuery(query)).to.eventually.equal(true);
+			try {
+				validator.validateQuery(query, ["sections"]);
+			} catch (err) {
+				expect.fail("Should not have thrown an error");
+				err;
+			}
 		});
 
 		it("should reject a query with invalid wildcard pattern in IS", function () {
@@ -418,7 +545,31 @@ describe("QueryValidator", function () {
 					COLUMNS: ["sections_dept"],
 				},
 			});
-			return expect(validator.validateQuery(query)).to.eventually.equal(false);
+			try {
+				validator.validateQuery(query, ["sections"]);
+				expect.fail("Should have thrown an error");
+			} catch (err) {
+				expect(err).to.be.instanceOf(InsightError);
+			}
+		});
+
+		it("should validate an IS query with asterisks", async function () {
+			const query = reader.parseQuery({
+				WHERE: {
+					IS: {
+						sections_dept: "*cpsc*",
+					},
+				},
+				OPTIONS: {
+					COLUMNS: ["sections_dept"],
+				},
+			});
+			try {
+				validator.validateQuery(query, ["sections"]);
+			} catch (err) {
+				expect.fail("Should have thrown");
+				err;
+			}
 		});
 	});
 
@@ -448,13 +599,21 @@ describe("QueryValidator", function () {
 	describe("validateKeyId", function () {
 		it("should return true for valid key with existing dataset id", async function () {
 			const key = "sections_dept";
-			const result = await validator.validateKeyId(key);
-			expect(result).to.equal(true);
+			try {
+				validator.validateKeyId(key);
+			} catch (err) {
+				expect.fail("Should not have thrown an error");
+				err;
+			}
 		});
 		it("should return false for valid key with non-existing dataset id", async function () {
 			const key = "nonexistent_dept";
-			const result = await validator.validateKeyId(key);
-			expect(result).to.equal(false);
+			try {
+				validator.validateKeyId(key);
+				expect.fail("Should have thrown an error");
+			} catch (err) {
+				expect(err).to.be.instanceOf(InsightError);
+			}
 		});
 	});
 
@@ -471,58 +630,36 @@ describe("QueryValidator", function () {
 		});
 	});
 
-	describe("validateFilter", function () {
-		it("should validate a simple IS filter", async function () {
-			const filter = reader.parseFilter({
-				IS: {
-					sections_dept: "cpsc",
-				},
-			}) as SComparison;
-			const result = await validator.validateFilter(filter);
-			expect(result).to.equal(true);
-		});
-		it("should validate an IS filter with asterisks", async function () {
-			const filter = reader.parseFilter({
-				IS: {
-					sections_dept: "*cpsc*",
-				},
-			}) as SComparison;
-			const result = await validator.validateFilter(filter);
-			//console.log("result = ", result);
-			expect(result).to.equal(true);
-		});
-	});
-
-	describe("validateOptions", function () {
-		it("should validate options with valid columns and no order", async function () {
-			const options = reader.parseOptions({
-				COLUMNS: ["sections_dept", "sections_id"],
-			});
-			const result = await validator.validateOptions(options);
-			expect(result).to.equal(true);
-		});
-		it("should validate options with valid columns and valid order", async function () {
-			const options = reader.parseOptions({
-				COLUMNS: ["sections_dept", "sections_id"],
-				ORDER: "sections_id",
-			});
-			const result = await validator.validateOptions(options);
-			expect(result).to.equal(true);
-		});
-		it("should invalidate options with valid columns and invalid order", async function () {
-			const options = reader.parseOptions({
-				COLUMNS: ["sections_dept", "sections_id"],
-				ORDER: "sections_avg",
-			});
-			const result = await validator.validateOptions(options);
-			expect(result).to.equal(false);
-		});
-		it("should invalidate options with an invalid column", async function () {
-			const options = reader.parseOptions({
-				COLUMNS: ["sections_dept", "invalid_id"],
-			});
-			const result = await validator.validateOptions(options);
-			expect(result).to.equal(false);
-		});
-	});
+	// describe("validateOptions", function () {
+	// 	it("should validate options with valid columns and no order", async function () {
+	// 		const options = reader.parseOptions({
+	// 			COLUMNS: ["sections_dept", "sections_id"],
+	// 		});
+	// 		const result = await validator.validateOptions(options);
+	// 		expect(result).to.equal(true);
+	// 	});
+	// 	it("should validate options with valid columns and valid order", async function () {
+	// 		const options = reader.parseOptions({
+	// 			COLUMNS: ["sections_dept", "sections_id"],
+	// 			ORDER: "sections_id",
+	// 		});
+	// 		const result = await validator.validateOptions(options);
+	// 		expect(result).to.equal(true);
+	// 	});
+	// 	it("should invalidate options with valid columns and invalid order", async function () {
+	// 		const options = reader.parseOptions({
+	// 			COLUMNS: ["sections_dept", "sections_id"],
+	// 			ORDER: "sections_avg",
+	// 		});
+	// 		const result = await validator.validateOptions(options);
+	// 		expect(result).to.equal(false);
+	// 	});
+	// 	it("should invalidate options with an invalid column", async function () {
+	// 		const options = reader.parseOptions({
+	// 			COLUMNS: ["sections_dept", "invalid_id"],
+	// 		});
+	// 		const result = await validator.validateOptions(options);
+	// 		expect(result).to.equal(false);
+	// 	});
+	// });
 });
