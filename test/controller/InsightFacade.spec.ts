@@ -396,7 +396,6 @@ describe("InsightFacade", function () {
 				expect(result).to.be.an("array");
 				expect(result).to.have.lengthOf(39);
 			} catch (err) {
-				console.log((err as InsightError).message);
 				expect.fail("Should not have thrown!");
 				err;
 			}

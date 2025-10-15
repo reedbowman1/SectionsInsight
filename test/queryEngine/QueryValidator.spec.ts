@@ -1,6 +1,5 @@
 import { expect } from "chai";
 import { JSONReader } from "../../src/queryEngine/JSONReader";
-import { SComparison } from "../../src/queryEngine/QueryTypes";
 import { QueryValidator } from "../../src/queryEngine/QueryValidator";
 import { InsightError } from "../../src/controller/IInsightFacade";
 
@@ -38,6 +37,7 @@ describe("QueryValidator", function () {
 				validator.validateQuery(query, ["sections"]);
 			} catch (err) {
 				expect.fail("Should not have thrown an error");
+				err;
 			}
 		});
 
@@ -57,6 +57,7 @@ describe("QueryValidator", function () {
 				validator.validateQuery(query, ["sections"]);
 			} catch (err) {
 				expect.fail("Should not have thrown an error");
+				err;
 			}
 		});
 
@@ -76,6 +77,7 @@ describe("QueryValidator", function () {
 				validator.validateQuery(query, ["sections", "ubc"]);
 			} catch (err) {
 				expect.fail("Should not have thrown an error");
+				err;
 			}
 		});
 
@@ -115,6 +117,7 @@ describe("QueryValidator", function () {
 				validator.validateQuery(query, ["sections"]);
 			} catch (err) {
 				expect.fail("Should not have thrown an error");
+				err;
 			}
 		});
 
@@ -197,6 +200,7 @@ describe("QueryValidator", function () {
 				validator.validateQuery(query, ["sections"]);
 			} catch (err) {
 				expect.fail("Should not have thrown an error");
+				err;
 			}
 		});
 
@@ -302,6 +306,7 @@ describe("QueryValidator", function () {
 				validator.validateQuery(query, ["sections"]);
 			} catch (err) {
 				expect.fail("Should not have thrown an error");
+				err;
 			}
 		});
 
@@ -395,6 +400,7 @@ describe("QueryValidator", function () {
 				validator.validateQuery(query, ["sections"]);
 			} catch (err) {
 				expect.fail("Should not have thrown an error");
+				err;
 			}
 		});
 
@@ -439,6 +445,7 @@ describe("QueryValidator", function () {
 				validator.validateQuery(query, ["sections"]);
 			} catch (err) {
 				expect.fail("Should not have thrown an error");
+				err;
 			}
 		});
 
@@ -523,6 +530,7 @@ describe("QueryValidator", function () {
 				validator.validateQuery(query, ["sections"]);
 			} catch (err) {
 				expect.fail("Should not have thrown an error");
+				err;
 			}
 		});
 
@@ -560,6 +568,7 @@ describe("QueryValidator", function () {
 				validator.validateQuery(query, ["sections"]);
 			} catch (err) {
 				expect.fail("Should have thrown");
+				err;
 			}
 		});
 	});
@@ -594,6 +603,7 @@ describe("QueryValidator", function () {
 				validator.validateKeyId(key);
 			} catch (err) {
 				expect.fail("Should not have thrown an error");
+				err;
 			}
 		});
 		it("should return false for valid key with non-existing dataset id", async function () {

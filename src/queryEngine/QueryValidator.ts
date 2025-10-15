@@ -1,7 +1,5 @@
-import { filter } from "jszip";
 import { InsightError } from "../controller/IInsightFacade";
-import { Filter, LogicComparison, Query, MComparison, SComparison, Options, Negation, BaseFilter } from "./QueryTypes";
-import { Log } from "@ubccpsc310/project-support";
+import { Filter, LogicComparison, Query, MComparison, SComparison, Options, Negation } from "./QueryTypes";
 
 export class QueryValidator {
 	private datasetIds: string[];
@@ -10,11 +8,11 @@ export class QueryValidator {
 		this.datasetIds = [];
 	}
 
-	public loadDatasetIds(ids: string[]) {
+	public loadDatasetIds(ids: string[]): void {
 		this.datasetIds = ids;
 	}
 
-	public validateQuery(query: Query, ids: string[]) {
+	public validateQuery(query: Query, ids: string[]): void {
 		this.loadDatasetIds(ids);
 		this.validateOptions(query.options);
 		this.validateFilter(query.body.where);
@@ -60,7 +58,7 @@ export class QueryValidator {
 				return;
 		}
 	}
-	private validateLogic(logicFilter: LogicComparison) {
+	private validateLogic(logicFilter: LogicComparison): void {
 		if (logicFilter.filterList.length === 0) {
 			throw new InsightError(logicFilter.op + " must be a non-empty array");
 		}
@@ -68,7 +66,7 @@ export class QueryValidator {
 		return;
 	}
 
-	private validateMComparison(mFilter: MComparison) {
+	private validateMComparison(mFilter: MComparison): void {
 		if (mFilter.op !== "LT" && mFilter.op !== "GT" && mFilter.op !== "EQ") {
 			throw new InsightError("Invalid query string");
 		}
@@ -82,7 +80,7 @@ export class QueryValidator {
 		this.validateKeyId(mFilter.key);
 	}
 
-	private validateSComparison(sFilter: SComparison) {
+	private validateSComparison(sFilter: SComparison): void {
 		if (sFilter.op !== "IS") {
 			//console.log("invalid op");
 			throw new InsightError("Invalid query string");
