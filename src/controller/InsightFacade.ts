@@ -4,6 +4,7 @@ import {
 	InsightDatasetKind,
 	InsightError,
 	InsightResult,
+	NotFoundError,
 	ResultTooLargeError,
 } from "./IInsightFacade";
 import { Section } from "../model/Section";
@@ -137,8 +138,36 @@ export default class InsightFacade implements IInsightFacade {
 	}
 
 	public async removeDataset(id: string): Promise<string> {
-		// TODO: Remove this once you implement the methods!
-		throw new Error(`InsightFacadeImpl::removeDataset() is unimplemented! - id=${id};`);
+		// Step 1: Check that ID is valid
+		// Step 2: Check to see if ID exists
+		// Step 3: Remove ID from datasets & metadata
+		// Step 4: Remove ID-associated information from persistent storage
+
+		// Ensure initialization
+		await this.ensureInitialized();
+
+		// Step 1
+		DatasetValidator.validateId(id);
+
+		// Step 2
+		if (!this.datasets.has(id)) {
+			throw new NotFoundError("This dataset doesn't exist");
+		}
+
+		// Step 3
+		this.datasets.delete(id);
+		this.metadata.delete(id);
+
+		// Step 4
+		const dataPath = path.join(this.dataDir, `${id}.json`);
+		const metaPath = path.join(this.dataDir, `${id}.meta.json`);
+
+		try {
+			await Promise.all([fs.remove(dataPath), fs.remove(metaPath)]);
+			return id;
+		} catch (error) {
+			throw new InsightError(`Failed to remove dataset files: ${error}`);
+		}
 	}
 
 	public async performQuery(raw: unknown): Promise<InsightResult[]> {

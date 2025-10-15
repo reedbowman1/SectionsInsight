@@ -3,6 +3,7 @@ import {
 	InsightResult,
 	InsightError,
 	ResultTooLargeError,
+	NotFoundError,
 } from "../../src/controller/IInsightFacade";
 import InsightFacade from "../../src/controller/InsightFacade";
 import { clearDisk, getContentFromArchives, loadTestQuery } from "../TestUtil";
@@ -217,6 +218,89 @@ describe("InsightFacade", function () {
 		// });
 	});
 
+	// Testing RemoveDataSet Method
+	describe("RemoveDataSet", function () {
+		beforeEach(async function () {
+			await clearDisk();
+			facade = new InsightFacade();
+		});
+
+		// Rejecting an empty ID string for removeDataSet
+		it("should reject removal with an empty dataset id", async function () {
+			try {
+				await facade.removeDataset("");
+				expect.fail("Should have thrown!");
+			} catch (err) {
+				expect(err).to.be.instanceOf(InsightError);
+			}
+		});
+
+		// Rejecting an ID string with only whitespace for removeDataset
+		it("should reject removal with a whitespace dataset id", async function () {
+			try {
+				await facade.removeDataset(" ");
+				expect.fail("Should have thrown!");
+			} catch (err) {
+				expect(err).to.be.instanceOf(InsightError);
+			}
+		});
+
+		// Rejecting an ID string with underscore for removeDataset
+		it("should reject removal with an underscore dataset id", async function () {
+			try {
+				await facade.removeDataset("ubc_");
+				expect.fail("Should have thrown!");
+			} catch (err) {
+				expect(err).to.be.instanceOf(InsightError);
+			}
+		});
+
+		// It should reject removal when dataset doesn't exist
+		it("should reject removal with non existent dataset", async function () {
+			try {
+				await facade.removeDataset("nonexistentset");
+				expect.fail("Should have thrown!");
+			} catch (err) {
+				expect(err).to.be.instanceOf(NotFoundError);
+			}
+		});
+
+		it("should succesfully remove existing dataset", async function () {
+			await facade.addDataset("ubc", sections, InsightDatasetKind.Sections);
+			const removedID = await facade.removeDataset("ubc");
+
+			// Verifiy proper output of removeDataset method
+			expect(removedID).to.equal("ubc");
+
+			// Verify list of datasets is now empty
+			const datasets = await facade.listDatasets();
+			expect(datasets).to.be.an("array").that.is.empty;
+		});
+
+		// Rejecting removing a dataset that has already been removed
+		it("should reject removing a dataset that has already been removed", async function () {
+			await facade.addDataset("ubc", sections, InsightDatasetKind.Sections);
+			await facade.removeDataset("ubc");
+
+			try {
+				await facade.removeDataset("ubc");
+				expect.fail("Should have thrown!");
+			} catch (err) {
+				expect(err).to.be.instanceOf(NotFoundError);
+			}
+		});
+
+		// Reject removing dataset that has a tab space id
+		it("should reject removing a dataset that has a tab space id", async function () {
+			try {
+				await facade.removeDataset("	");
+				expect.fail("Should have thrown!");
+			} catch (err) {
+				expect(err).to.be.instanceOf(InsightError);
+			}
+		});
+	});
+
 	describe("PerformQuery", function () {
 		/**
 		 * Loads the TestQuery specified in the test name and asserts the behaviour of performQuery.
@@ -373,6 +457,7 @@ describe("InsightFacade", function () {
 
 		it("should accept a query with a different dataset name", async function () {
 			try {
+				await facade.addDataset("ubc", sections, InsightDatasetKind.Sections);
 				const result = await facade.performQuery({
 					WHERE: {
 						AND: [
