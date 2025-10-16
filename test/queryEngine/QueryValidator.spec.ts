@@ -553,6 +553,55 @@ describe("QueryValidator", function () {
 			}
 		});
 
+		it("should reject a query with invalid keys inside object", function () {
+			try {
+				const query = reader.parseQuery({
+					WHERE: {
+						IS: {
+							sections_dept: "cpsc",
+							sections_avg: 90,
+						},
+					},
+					OPTIONS: {
+						COLUMNS: ["sections_dept"],
+					},
+				});
+				validator.validateQuery(query, ["sections"]);
+				expect.fail("Should have thrown an error");
+			} catch (err) {
+				expect(err).to.be.instanceOf(InsightError);
+			}
+		});
+
+		it("should reject a query with invalid data in NOT", function () {
+			try {
+				const query = reader.parseQuery({
+					WHERE: {
+						NOT: "test",
+					},
+					OPTIONS: {
+						COLUMNS: ["sections_dept"],
+					},
+				});
+				validator.validateQuery(query, ["sections"]);
+				expect.fail("Should have thrown an error");
+			} catch (err) {
+				expect(err).to.be.instanceOf(InsightError);
+			}
+		});
+
+		it("should reject a query with no object inside", function () {
+			try {
+				const query = reader.parseQuery({
+					WHERE: "query",
+				});
+				validator.validateQuery(query, ["sections"]);
+				expect.fail("Should have thrown an error");
+			} catch (err) {
+				expect(err).to.be.instanceOf(InsightError);
+			}
+		});
+
 		it("should validate an IS query with asterisks", async function () {
 			const query = reader.parseQuery({
 				WHERE: {

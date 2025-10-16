@@ -548,5 +548,8 @@ describe("InsightFacade", function () {
 		it("[invalid/missingOPTIONS.json] Query missing OPTIONS", checkQuery);
 		it("[invalid/emptyANDArray.json] Query with empty AND array", checkQuery);
 		it("[invalid/columnsArrayIsEmpty.json] Query with empty columns array", checkQuery);
+		it("[invalid/invalidORObject.json] Query with invalid OR object", checkQuery);
+		it("[invalid/multipleKeysInGT.json] Query with multiple keys in GT", checkQuery);
+		it("[invalid/noKeysInNOT.json] Query with no keys in NOT", checkQuery);
 	});
 });

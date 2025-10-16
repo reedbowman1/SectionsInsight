@@ -5,7 +5,7 @@ export class JSONReader {
 		if (typeof raw !== "object" || raw === null) {
 			throw new InsightError("Query must be an object");
 		}
-		const obj = raw as any;
+		const obj = raw as object;
 
 		if (!("WHERE" in obj)) {
 			throw new InsightError("Query missing WHERE");
@@ -21,7 +21,9 @@ export class JSONReader {
 		if (hasExtraKeys) {
 			throw new InsightError("Query contains invalid fields");
 		}
-
+		if (obj.WHERE === null || typeof obj.WHERE !== "object") {
+			throw new InsightError("WHERE must be an object");
+		}
 		const body: Body = { where: this.parseFilter(obj.WHERE) };
 		const options: Options = this.parseOptions(obj.OPTIONS);
 
@@ -35,17 +37,36 @@ export class JSONReader {
 
 		if ("AND" in raw || "OR" in raw) {
 			const opr = "AND" in raw ? "AND" : "OR";
-			const filters = (raw[opr] as any[]).map((filter) => this.parseFilter(filter));
+			const inner = raw[opr];
+			if (!Array.isArray(inner)) {
+				throw new InsightError(opr + " must be a non-empty array");
+			}
+			const filters = (inner as any[]).map((filter) => this.parseFilter(filter));
 			return { type: "LOGIC", op: opr, filterList: filters } as LogicComparison;
 		}
 
 		if ("NOT" in raw) {
-			return { type: "NEGATION", op: "NOT", filter: this.parseFilter(raw.NOT) } as Negation;
+			const inner = raw.NOT;
+			if (typeof inner !== "object" || inner === null || Array.isArray(inner)) {
+				throw new InsightError("NOT must be object");
+			}
+			const keys = Object.keys(inner);
+			if (keys.length !== 1) {
+				throw new InsightError("NOT should only have 1 key, has " + keys.length);
+			}
+			return { type: "NEGATION", op: "NOT", filter: this.parseFilter(inner) } as Negation;
 		}
 
 		if ("LT" in raw || "GT" in raw || "EQ" in raw) {
 			const opr = "LT" in raw ? "LT" : "GT" in raw ? "GT" : "EQ";
 			const inner = raw[opr];
+			if (typeof inner !== "object" || inner === null || Array.isArray(inner)) {
+				throw new InsightError(opr + " must be object");
+			}
+			const keys = Object.keys(inner);
+			if (keys.length !== 1) {
+				throw new InsightError(opr + " should only have 1 key, has " + keys.length);
+			}
 			const keyIn = Object.keys(inner)[0];
 			const valIn = inner[keyIn];
 			return { type: "MCOMPARISON", op: opr, key: keyIn, input: valIn } as MComparison;
@@ -53,6 +74,13 @@ export class JSONReader {
 
 		if ("IS" in raw) {
 			const inner = raw.IS;
+			if (typeof inner !== "object" || inner === null || Array.isArray(inner)) {
+				throw new InsightError("IS must be object");
+			}
+			const keys = Object.keys(inner);
+			if (keys.length !== 1) {
+				throw new InsightError("IS should only have 1 key, has " + keys.length);
+			}
 			const keyIn = Object.keys(inner)[0];
 			const valIn = inner[keyIn];
 			return { type: "SCOMPARISON", op: "IS", key: keyIn, input: valIn } as SComparison;

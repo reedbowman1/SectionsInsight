@@ -172,7 +172,12 @@ export default class InsightFacade implements IInsightFacade {
 
 	public async performQuery(raw: unknown): Promise<InsightResult[]> {
 		await this.ensureInitialized();
-		const query = this.reader.parseQuery(raw);
+		let query: Query;
+		try {
+			query = this.reader.parseQuery(raw);
+		} catch (err) {
+			throw new InsightError("Invalid query string");
+		}
 		const currDatasets = await this.listDatasets();
 		const currIds = new Array<string>();
 		for (const item of currDatasets) {

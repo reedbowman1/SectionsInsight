@@ -192,7 +192,7 @@ describe("JSONReader", function () {
 		it("should return the correct filter type for a simple IS", () => {
 			let result;
 			try {
-				result = reader.parseFilter({ IS: [] });
+				result = reader.parseFilter({ IS: { sections_id: "cpsc" } });
 			} catch (err) {
 				expect.fail("Incorrectly threw an Error");
 				err;
@@ -204,25 +204,13 @@ describe("JSONReader", function () {
 		it("should return the correct filter type for a simple MCOMPARISON", () => {
 			let result;
 			try {
-				result = reader.parseFilter({ GT: [] });
+				result = reader.parseFilter({ GT: { sections_avg: 90 } });
 			} catch (err) {
 				expect.fail("Incorrectly threw an Error");
 				err;
 			}
 			//console.log(result);
 			expect(result.type).to.deep.equal("MCOMPARISON");
-		});
-
-		it("should return the correct filter type for a simple NEGATION", () => {
-			let result;
-			try {
-				result = reader.parseFilter({ NOT: [] });
-			} catch (err) {
-				expect.fail("Incorrectly threw an Error");
-				err;
-			}
-			//console.log(result);
-			expect(result.type).to.deep.equal("NEGATION");
 		});
 
 		it("should return a valid nested IS inside a NOT", () => {

@@ -83,8 +83,6 @@ export class QueryEngine {
 				return this.handleMComparisonGT(filter);
 			case "EQ":
 				return this.handleMComparisonEQ(filter);
-			default:
-				throw new InsightError("Invalid MComparator");
 		}
 	}
 	private handleMComparisonLT(filter: MComparison): Section[] {
