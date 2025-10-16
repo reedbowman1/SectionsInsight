@@ -36,57 +36,73 @@ export class JSONReader {
 		}
 
 		if ("AND" in raw || "OR" in raw) {
-			const opr = "AND" in raw ? "AND" : "OR";
-			const inner = raw[opr];
-			if (!Array.isArray(inner)) {
-				throw new InsightError(opr + " must be a non-empty array");
-			}
-			const filters = (inner as any[]).map((filter) => this.parseFilter(filter));
-			return { type: "LOGIC", op: opr, filterList: filters } as LogicComparison;
+			return this.parseLogic(raw);
 		}
 
 		if ("NOT" in raw) {
-			const inner = raw.NOT;
-			if (typeof inner !== "object" || inner === null || Array.isArray(inner)) {
-				throw new InsightError("NOT must be object");
-			}
-			const keys = Object.keys(inner);
-			if (keys.length !== 1) {
-				throw new InsightError("NOT should only have 1 key, has " + keys.length);
-			}
-			return { type: "NEGATION", op: "NOT", filter: this.parseFilter(inner) } as Negation;
+			return this.parseNegation(raw);
 		}
 
 		if ("LT" in raw || "GT" in raw || "EQ" in raw) {
-			const opr = "LT" in raw ? "LT" : "GT" in raw ? "GT" : "EQ";
-			const inner = raw[opr];
-			if (typeof inner !== "object" || inner === null || Array.isArray(inner)) {
-				throw new InsightError(opr + " must be object");
-			}
-			const keys = Object.keys(inner);
-			if (keys.length !== 1) {
-				throw new InsightError(opr + " should only have 1 key, has " + keys.length);
-			}
-			const keyIn = Object.keys(inner)[0];
-			const valIn = inner[keyIn];
-			return { type: "MCOMPARISON", op: opr, key: keyIn, input: valIn } as MComparison;
+			return this.parseMComparison(raw);
 		}
 
 		if ("IS" in raw) {
-			const inner = raw.IS;
-			if (typeof inner !== "object" || inner === null || Array.isArray(inner)) {
-				throw new InsightError("IS must be object");
-			}
-			const keys = Object.keys(inner);
-			if (keys.length !== 1) {
-				throw new InsightError("IS should only have 1 key, has " + keys.length);
-			}
-			const keyIn = Object.keys(inner)[0];
-			const valIn = inner[keyIn];
-			return { type: "SCOMPARISON", op: "IS", key: keyIn, input: valIn } as SComparison;
+			return this.parseSComparison(raw);
 		}
 
 		throw new InsightError("Invalid Query");
+	}
+
+	private parseSComparison(raw: any): SComparison {
+		const inner = raw.IS;
+		if (typeof inner !== "object" || inner === null || Array.isArray(inner)) {
+			throw new InsightError("IS must be object");
+		}
+		const keys = Object.keys(inner);
+		if (keys.length !== 1) {
+			throw new InsightError("IS should only have 1 key, has " + keys.length);
+		}
+		const keyIn = Object.keys(inner)[0];
+		const valIn = inner[keyIn];
+		return { type: "SCOMPARISON", op: "IS", key: keyIn, input: valIn } as SComparison;
+	}
+
+	private parseMComparison(raw: any): MComparison {
+		const opr = "LT" in raw ? "LT" : "GT" in raw ? "GT" : "EQ";
+		const inner = raw[opr];
+		if (typeof inner !== "object" || inner === null || Array.isArray(inner)) {
+			throw new InsightError(opr + " must be object");
+		}
+		const keys = Object.keys(inner);
+		if (keys.length !== 1) {
+			throw new InsightError(opr + " should only have 1 key, has " + keys.length);
+		}
+		const keyIn = Object.keys(inner)[0];
+		const valIn = inner[keyIn];
+		return { type: "MCOMPARISON", op: opr, key: keyIn, input: valIn } as MComparison;
+	}
+
+	private parseNegation(raw: any): Negation {
+		const inner = raw.NOT;
+		if (typeof inner !== "object" || inner === null || Array.isArray(inner)) {
+			throw new InsightError("NOT must be object");
+		}
+		const keys = Object.keys(inner);
+		if (keys.length !== 1) {
+			throw new InsightError("NOT should only have 1 key, has " + keys.length);
+		}
+		return { type: "NEGATION", op: "NOT", filter: this.parseFilter(inner) } as Negation;
+	}
+
+	private parseLogic(raw: any): LogicComparison {
+		const opr = "AND" in raw ? "AND" : "OR";
+		const inner = raw[opr];
+		if (!Array.isArray(inner)) {
+			throw new InsightError(opr + " must be a non-empty array");
+		}
+		const filters = (inner as any[]).map((filter) => this.parseFilter(filter));
+		return { type: "LOGIC", op: opr, filterList: filters } as LogicComparison;
 	}
 
 	public parseOptions(raw: any): Options {

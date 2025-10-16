@@ -175,7 +175,7 @@ export default class InsightFacade implements IInsightFacade {
 		let query: Query;
 		try {
 			query = this.reader.parseQuery(raw);
-		} catch (err) {
+		} catch {
 			throw new InsightError("Invalid query string");
 		}
 		const currDatasets = await this.listDatasets();
