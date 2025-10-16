@@ -1,12 +1,23 @@
 import { Section } from "../model/Section";
-import { Filter, LogicComparison, MComparison, Negation, Options, SComparison } from "./QueryTypes";
-import { InsightError, InsightResult } from "../controller/IInsightFacade";
+import { Filter, LogicComparison, MComparison, Negation, Options, Query, SComparison } from "./QueryTypes";
+import { InsightError, InsightResult, ResultTooLargeError } from "../controller/IInsightFacade";
 
 export class QueryEngine {
 	private dataset: Section[];
+	private static readonly MAX_RESULT_LENGTH = 5000;
 
-	constructor(dataset: Section[]) {
-		this.dataset = dataset;
+	constructor() {
+		this.dataset = [];
+	}
+
+	public addDataset(set: Section[]): void {
+		this.dataset = set;
+	}
+	public performQuery(query: Query, set: Section[]): InsightResult[] {
+		this.addDataset(set);
+		const results = this.performQueryFilter(query.body.where);
+		if (results.length > QueryEngine.MAX_RESULT_LENGTH) throw new ResultTooLargeError();
+		return this.sortResults(results, query.options);
 	}
 
 	public performQueryFilter(filter: Filter): Section[] {
@@ -198,7 +209,7 @@ export class QueryEngine {
 		}
 	}
 
-	public async sortResults(sections: Section[], options: Options): Promise<InsightResult[]> {
+	public sortResults(sections: Section[], options: Options): InsightResult[] {
 		const results: InsightResult[] = [];
 
 		for (const section of sections) {

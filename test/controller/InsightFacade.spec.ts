@@ -110,6 +110,15 @@ describe("InsightFacade", function () {
 			}
 		});
 
+		it("should reject string content input", async function () {
+			try {
+				await facade.addDataset("ubc1", "invalid_string_content", InsightDatasetKind.Sections);
+				expect.fail("Should have thrown!");
+			} catch (err) {
+				expect(err).to.be.instanceOf(InsightError);
+			}
+		});
+
 		// Reject adding with a newline passed into id
 		it("should reject adding with a newline passed into id", async function () {
 			try {
