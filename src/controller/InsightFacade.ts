@@ -5,7 +5,6 @@ import {
 	InsightError,
 	InsightResult,
 	NotFoundError,
-	ResultTooLargeError,
 } from "./IInsightFacade";
 import { Section } from "../model/Section";
 import { DatasetValidator } from "../dataUtils/datasetUtils";
@@ -30,12 +29,13 @@ export default class InsightFacade implements IInsightFacade {
 	private initialized: boolean = false;
 	private reader: JSONReader;
 	private validator: QueryValidator;
-	private static readonly MAX_RESULT_LENGTH = 5000;
+	private engine: QueryEngine;
 
 	constructor() {
 		this.datasets = new Map();
 		this.metadata = new Map();
 		this.processor = new DatasetProcessor();
+		this.engine = new QueryEngine();
 		this.dataDir = path.join(__dirname, "..", "..", "data");
 		this.reader = new JSONReader();
 		this.validator = new QueryValidator();
@@ -172,7 +172,15 @@ export default class InsightFacade implements IInsightFacade {
 
 	public async performQuery(raw: unknown): Promise<InsightResult[]> {
 		await this.ensureInitialized();
-		const query = this.reader.parseQuery(raw);
+		let query: Query;
+		try {
+			query = this.reader.parseQuery(raw);
+		} catch (err) {
+			if (err instanceof InsightError) {
+				throw new InsightError("Invalid query string");
+			}
+			throw err;
+		}
 		const currDatasets = await this.listDatasets();
 		const currIds = new Array<string>();
 		for (const item of currDatasets) {
@@ -180,14 +188,8 @@ export default class InsightFacade implements IInsightFacade {
 		}
 		this.validator.validateQuery(query, currIds);
 		const retrieval = this.datasets.get(this.retrieveDatasetId(query));
-		let engine: QueryEngine;
-		if (retrieval) engine = new QueryEngine(retrieval);
-		else {
-			throw new InsightError("Invalid Dataset Referenced");
-		}
-		const results = engine.performQueryFilter(query.body.where);
-		if (results.length > InsightFacade.MAX_RESULT_LENGTH) throw new ResultTooLargeError();
-		return engine.sortResults(results, query.options);
+		if (!retrieval) throw new InsightError("Invalid Dataset Referenced");
+		return this.engine.performQuery(query, retrieval);
 	}
 
 	private retrieveDatasetId(query: Query): string {

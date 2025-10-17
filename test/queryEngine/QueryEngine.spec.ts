@@ -71,8 +71,12 @@ describe("QueryEngine", function () {
 	];
 
 	before(function () {
-		engine = new QueryEngine(dataset);
+		engine = new QueryEngine();
 		parser = new JSONReader();
+	});
+
+	beforeEach(function () {
+		engine.addDataset(dataset);
 	});
 
 	describe("performQueryFilter", function () {
@@ -315,7 +319,7 @@ describe("QueryEngine", function () {
 	describe("SortResults", function () {
 		it("should return a valid list containing one section given a simple dataset", async function () {
 			try {
-				const result = await engine.sortResults(
+				const result = engine.sortResults(
 					[
 						{
 							dept: "cpsc",
