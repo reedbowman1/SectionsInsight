@@ -76,11 +76,49 @@ describe("QueryEngine", function () {
 	});
 
 	beforeEach(function () {
-		engine.addDataset(dataset);
+		engine.setDataset(dataset);
+	});
+
+	describe("performQuery", function () {
+		it("should accept a valid simple group", function () {
+			const result = engine.performQuery(
+				parser.parseQuery({
+					WHERE: {},
+					OPTIONS: {
+						COLUMNS: ["sections_dept"],
+						ORDER: "sections_avg",
+					},
+					TRANSFORMATIONS: {
+						GROUP: ["sections_dept"],
+						APPLY: [],
+					},
+				}),
+				dataset
+			);
+			expect(result).to.have.lengthOf(3);
+		});
+
+		it("should accept a valid simple group", function () {
+			const result = engine.performQuery(
+				parser.parseQuery({
+					WHERE: {},
+					OPTIONS: {
+						COLUMNS: ["sections_dept"],
+						ORDER: "sections_avg",
+					},
+					TRANSFORMATIONS: {
+						GROUP: ["sections_dept"],
+						APPLY: [],
+					},
+				}),
+				dataset
+			);
+			expect(result).to.have.lengthOf(3);
+		});
 	});
 
 	describe("performQueryFilter", function () {
-		it("should handle empty WHERE clause", async function () {
+		it("should handle empty WHERE clause", function () {
 			const result = engine.performQueryFilter(
 				parser.parseQuery({
 					WHERE: {},
@@ -93,7 +131,7 @@ describe("QueryEngine", function () {
 			expect(result).to.have.lengthOf(4);
 		});
 
-		it("should handle simple IS comparison", async function () {
+		it("should handle simple IS comparison", function () {
 			const result = engine.performQueryFilter(
 				parser.parseQuery({
 					WHERE: {
@@ -109,7 +147,7 @@ describe("QueryEngine", function () {
 			expect(result).to.have.lengthOf(2);
 		});
 
-		it("should handle GT comparison", async function () {
+		it("should handle GT comparison", function () {
 			try {
 				const result = engine.performQueryFilter(
 					parser.parseQuery({
@@ -130,7 +168,7 @@ describe("QueryEngine", function () {
 			}
 		});
 
-		it("should handle complex AND query", async function () {
+		it("should handle complex AND query", function () {
 			const result = engine.performQueryFilter(
 				parser.parseQuery({
 					WHERE: {
@@ -155,7 +193,7 @@ describe("QueryEngine", function () {
 			expect(result).to.have.lengthOf(2);
 		});
 
-		it("should handle NOT query", async function () {
+		it("should handle NOT query", function () {
 			const result = engine.performQueryFilter(
 				parser.parseQuery({
 					WHERE: {
@@ -173,7 +211,7 @@ describe("QueryEngine", function () {
 			expect(result).to.have.lengthOf(2);
 		});
 
-		it("should handle complex OR query", async function () {
+		it("should handle complex OR query", function () {
 			const result = engine.performQueryFilter(
 				parser.parseQuery({
 					WHERE: {
@@ -198,7 +236,7 @@ describe("QueryEngine", function () {
 			expect(result.length).to.be.greaterThan(0);
 		});
 
-		// it("should handle string wildcards", async function () {
+		// it("should handle string wildcards", function () {
 		// 	const result = engine.performQueryFilter(
 		// 		parser.parseQuery({
 		// 			WHERE: {
@@ -317,7 +355,7 @@ describe("QueryEngine", function () {
 	});
 
 	describe("SortResults", function () {
-		it("should return a valid list containing one section given a simple dataset", async function () {
+		it("should return a valid list containing one section given a simple dataset", function () {
 			try {
 				const result = engine.sortResults(
 					[

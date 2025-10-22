@@ -540,6 +540,7 @@ describe("InsightFacade", function () {
 		it("[valid/complexQueryWithAllFilters.json] Query containing all possible filters", checkQuery);
 		it("[valid/aNDWithNoResults.json] Query returning no results with an AND", checkQuery);
 		it("[valid/startsWithWildcard.json] Query using a starts with wildcard", checkQuery);
+		it("[valid/validSimpleTransformation.json] Query with a simple transformation", checkQuery);
 
 		it("[invalid/invalid.json] Query missing WHERE", checkQuery);
 		it("[invalid/asteriskInMiddleOfString.json] query with asterisk 'in the middle'", checkQuery);

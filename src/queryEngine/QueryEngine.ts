@@ -1,5 +1,15 @@
 import { Section } from "../model/Section";
-import { Filter, LogicComparison, MComparison, Negation, Options, Query, SComparison } from "./QueryTypes";
+import {
+	ApplyRule,
+	Filter,
+	LogicComparison,
+	MComparison,
+	Negation,
+	Options,
+	Query,
+	SComparison,
+	Transformations,
+} from "./QueryTypes";
 import { InsightError, InsightResult, ResultTooLargeError } from "../controller/IInsightFacade";
 
 export class QueryEngine {
@@ -10,13 +20,16 @@ export class QueryEngine {
 		this.dataset = [];
 	}
 
-	public addDataset(set: Section[]): void {
+	public setDataset(set: Section[]): void {
 		this.dataset = set;
 	}
 	public performQuery(query: Query, set: Section[]): InsightResult[] {
-		this.addDataset(set);
-		const results = this.performQueryFilter(query.body.where);
+		this.setDataset(set);
+		let results = this.performQueryFilter(query.body.where);
 		if (results.length > QueryEngine.MAX_RESULT_LENGTH) throw new ResultTooLargeError();
+		if (query.transformations) {
+			results = this.performTransformations(results, query.transformations as Transformations);
+		}
 		return this.sortResults(results, query.options);
 	}
 
@@ -240,5 +253,61 @@ export class QueryEngine {
 		}
 
 		return results;
+	}
+
+	private performTransformations(results: Section[], trans: Transformations): Section[] {
+		return this.performApply(trans.apply, this.performGroup(results, trans.group));
+	}
+	private performApply(apply: ApplyRule[], groups: Section[][]): Section[] {
+		const out: Section[] = [];
+		// empty APPLY -> produce one "row" per group with group-key fields set
+		if (!apply || apply.length === 0) {
+			for (const group of groups) {
+				const first = group[0];
+				// create a lightweight Section using values from the first element
+				const rep = {
+					dept: first.dept,
+					id: first.id,
+					instructor: first.instructor,
+					title: first.title,
+					uuid: first.uuid,
+					avg: first.avg,
+					pass: first.pass,
+					fail: first.fail,
+					audit: first.audit,
+					year: first.year,
+				} as Section;
+				out.push(rep);
+			}
+			return out;
+		}
+
+		// TODO: implement APPLY rule processing (aggregations) that will produce a row per group
+		throw new InsightError("APPLY rules not yet implemented");
+	}
+	private performGroup(results: Section[], group: string[]): Section[][] {
+		const map = new Map<string, Section[]>();
+
+		for (const sec of results) {
+			const parts: string[] = group.map((g) => {
+				const p = g.split("_");
+				if (p.length !== 2) throw new InsightError("Invalid GROUP key: " + g);
+				const field = p[1];
+				// prefer string field, fallback to numeric field converted to string
+				try {
+					return this.getSectionSField(sec, field);
+				} catch {
+					return String(this.getSectionMField(sec, field));
+				}
+			});
+
+			const compound = parts.join("||");
+			if (!map.has(compound)) {
+				map.set(compound, []);
+			}
+			map.get(compound)!.push(sec);
+		}
+
+		return Array.from(map.values());
 	}
 }
