@@ -87,6 +87,146 @@ describe("JSONReader", function () {
 			}
 		});
 
+		it("should return a valid query with simple TRANSFORMATIONS", () => {
+			let result;
+			try {
+				result = reader.parseQuery({
+					WHERE: {
+						IS: {
+							sections_dept: "cps*",
+						},
+					},
+					OPTIONS: {
+						COLUMNS: ["sections_dept"],
+					},
+					TRANSFORMATIONS: {
+						GROUP: ["sections_dept"],
+						APPLY: [],
+					},
+				});
+			} catch (err) {
+				expect.fail(typeof err + (err as Error).message);
+				err;
+			}
+			expect(result.transformations).to.deep.equal({
+				group: ["sections_dept"],
+				apply: [],
+			});
+		});
+
+		it("should return a valid query with multiple GROUPS", () => {
+			let result;
+			try {
+				result = reader.parseQuery({
+					WHERE: {
+						IS: {
+							sections_dept: "cps*",
+						},
+					},
+					OPTIONS: {
+						COLUMNS: ["sections_dept", "sections_id"],
+					},
+					TRANSFORMATIONS: {
+						GROUP: ["sections_dept", "sections_id"],
+						APPLY: [],
+					},
+				});
+			} catch (err) {
+				expect.fail(typeof err + (err as Error).message);
+				err;
+			}
+			expect(result.transformations).to.deep.equal({
+				group: ["sections_dept", "sections_id"],
+				apply: [],
+			});
+		});
+
+		it("should reject a query with invalid TRANSFORMATIONS", () => {
+			try {
+				reader.parseQuery({
+					WHERE: {
+						IS: {
+							sections_dept: "cps*",
+						},
+					},
+					OPTIONS: {
+						COLUMNS: ["sections_dept"],
+					},
+					TRANSFORMATIONS: "test",
+				});
+				expect.fail("Should have thrown an error");
+			} catch (err) {
+				expect((err as InsightError).message).to.deep.equal("TRANSFORMATIONS not well typed");
+				err;
+			}
+		});
+
+		it("should reject a query with non-array APPLY", () => {
+			try {
+				reader.parseQuery({
+					WHERE: {
+						IS: {
+							sections_dept: "cps*",
+						},
+					},
+					OPTIONS: {
+						COLUMNS: ["sections_dept"],
+					},
+					TRANSFORMATIONS: {
+						GROUP: ["sections_dept"],
+						APPLY: "test",
+					},
+				});
+				expect.fail("Should have thrown an error");
+			} catch (err) {
+				expect((err as InsightError).message).to.deep.equal("APPLY must be an array");
+				err;
+			}
+		});
+
+		it("should reject a query with empty array GROUP", () => {
+			try {
+				reader.parseQuery({
+					WHERE: {
+						IS: {
+							sections_dept: "cps*",
+						},
+					},
+					OPTIONS: {
+						COLUMNS: ["sections_dept"],
+					},
+					TRANSFORMATIONS: {
+						GROUP: [],
+						APPLY: [],
+					},
+				});
+				expect.fail("Should have thrown an error");
+			} catch (err) {
+				expect((err as InsightError).message).to.deep.equal("GROUP must be a non-empty array");
+				err;
+			}
+			try {
+				reader.parseQuery({
+					WHERE: {
+						IS: {
+							sections_dept: "cps*",
+						},
+					},
+					OPTIONS: {
+						COLUMNS: ["sections_dept"],
+					},
+					TRANSFORMATIONS: {
+						GROUP: "test",
+						APPLY: [],
+					},
+				});
+				expect.fail("Should have thrown an error");
+			} catch (err) {
+				expect((err as InsightError).message).to.deep.equal("GROUP must be a non-empty array");
+				err;
+			}
+		});
+
 		it("should return a valid query for a valid input", () => {
 			try {
 				const result = reader.parseQuery({

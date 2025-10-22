@@ -602,7 +602,7 @@ describe("QueryValidator", function () {
 			}
 		});
 
-		it("should validate an IS query with asterisks", async function () {
+		it("should validate an IS query with asterisks", function () {
 			const query = reader.parseQuery({
 				WHERE: {
 					IS: {
@@ -616,8 +616,75 @@ describe("QueryValidator", function () {
 			try {
 				validator.validateQuery(query, ["sections"]);
 			} catch (err) {
-				expect.fail("Should have thrown");
+				expect.fail("Should not have thrown");
 				err;
+			}
+		});
+
+		it("should validate a simple TRANSFORMATION query", function () {
+			const query = reader.parseQuery({
+				WHERE: {
+					IS: {
+						sections_dept: "cpsc",
+					},
+				},
+				OPTIONS: {
+					COLUMNS: ["sections_dept"],
+				},
+				TRANSFORMATIONS: {
+					GROUP: ["sections_dept"],
+					APPLY: [],
+				},
+			});
+			try {
+				validator.validateQuery(query, ["sections"]);
+			} catch (err) {
+				expect.fail("Should not have thrown");
+				err;
+			}
+		});
+
+		it("should reject query with GROUP not in COLUMNS", function () {
+			const query = reader.parseQuery({
+				WHERE: {
+					IS: {
+						sections_dept: "cpsc",
+					},
+				},
+				OPTIONS: {
+					COLUMNS: ["sections_dept"],
+				},
+				TRANSFORMATIONS: {
+					GROUP: ["sections_dept", "sections_avg"],
+					APPLY: [],
+				},
+			});
+			try {
+				validator.validateQuery(query, ["sections"]);
+			} catch (err) {
+				expect(err).to.be.instanceOf(InsightError);
+			}
+		});
+
+		it("should reject query with COLUMNS not in GROUP", function () {
+			const query = reader.parseQuery({
+				WHERE: {
+					IS: {
+						sections_dept: "cpsc",
+					},
+				},
+				OPTIONS: {
+					COLUMNS: ["sections_dept", "sections_avg"],
+				},
+				TRANSFORMATIONS: {
+					GROUP: ["sections_dept"],
+					APPLY: [],
+				},
+			});
+			try {
+				validator.validateQuery(query, ["sections"]);
+			} catch (err) {
+				expect(err).to.be.instanceOf(InsightError);
 			}
 		});
 	});

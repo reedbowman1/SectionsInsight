@@ -1,5 +1,15 @@
 import { InsightError } from "../controller/IInsightFacade";
-import { Query, Body, Filter, LogicComparison, MComparison, SComparison, Negation, Options } from "./QueryTypes";
+import {
+	Query,
+	Body,
+	Filter,
+	LogicComparison,
+	MComparison,
+	SComparison,
+	Negation,
+	Options,
+	Transformations,
+} from "./QueryTypes";
 export class JSONReader {
 	public parseQuery(raw: unknown): Query {
 		if (typeof raw !== "object" || raw === null) {
@@ -15,7 +25,7 @@ export class JSONReader {
 		}
 
 		// Check for extra keys
-		const allowedKeys = ["WHERE", "OPTIONS"];
+		const allowedKeys = ["WHERE", "OPTIONS", "TRANSFORMATIONS"];
 		const queryKeys = Object.keys(obj);
 		const hasExtraKeys = queryKeys.some((key) => !allowedKeys.includes(key));
 		if (hasExtraKeys) {
@@ -26,8 +36,39 @@ export class JSONReader {
 		}
 		const body: Body = { where: this.parseFilter(obj.WHERE) };
 		const options: Options = this.parseOptions(obj.OPTIONS);
+		if ("TRANSFORMATIONS" in obj) {
+			const transformations: Transformations = this.parseTransformations(obj.TRANSFORMATIONS);
+			return { body, options, transformations };
+		}
 
 		return { body, options };
+	}
+
+	private parseTransformations(raw: any): Transformations {
+		if (!raw || typeof raw !== "object" || Array.isArray(raw)) {
+			throw new InsightError("TRANSFORMATIONS not well typed");
+		}
+		if (!("GROUP" in raw)) throw new InsightError("TRANSFORMATIONS missing GROUP");
+		if (!("APPLY" in raw)) throw new InsightError("TRANSFORMATIONS missing APPLY");
+		return { group: this.parseGroup(raw.GROUP), apply: this.parseApply(raw.APPLY) };
+	}
+
+	private parseApply(APPLY: any): any[] {
+		if (!Array.isArray(APPLY)) {
+			throw new InsightError("APPLY must be an array");
+		}
+		if (APPLY.length > 0) {
+			throw new InsightError("APPLY rules not yet implemented");
+		}
+		// Further validation can be added here for APPLY rules
+		return APPLY; // TODO: implement APPLY rule parsing
+	}
+
+	private parseGroup(GROUP: any): string[] {
+		if (!Array.isArray(GROUP) || GROUP.length < 1) {
+			throw new InsightError("GROUP must be a non-empty array");
+		}
+		return GROUP as string[];
 	}
 
 	public parseFilter(raw: any): Filter {

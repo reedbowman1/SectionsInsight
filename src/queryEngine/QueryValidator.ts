@@ -1,5 +1,15 @@
 import { InsightError } from "../controller/IInsightFacade";
-import { Filter, LogicComparison, Query, MComparison, SComparison, Options, Negation } from "./QueryTypes";
+import {
+	Filter,
+	LogicComparison,
+	Query,
+	MComparison,
+	SComparison,
+	Options,
+	Negation,
+	Transformations,
+	ApplyRule,
+} from "./QueryTypes";
 
 export class QueryValidator {
 	private datasetIds: string[];
@@ -16,6 +26,29 @@ export class QueryValidator {
 		this.loadDatasetIds(ids);
 		this.validateOptions(query.options);
 		this.validateFilter(query.body.where);
+		if (query.transformations) {
+			this.validateTransformations(query.transformations, query.options.columns);
+		}
+		return;
+	}
+
+	private validateTransformations(transformations: Transformations, columns: string[]): void {
+		const cols = new Set<string>(columns);
+		for (const item of transformations.group) {
+			if (!columns.includes(item)) {
+				throw new InsightError("Keys in COLUMNS must be in GROUP or APPLY when TRANSFORMATIONS is present");
+			} else {
+				cols.delete(item);
+			}
+		}
+		this.validateApplyRules(transformations.apply, cols);
+		if (cols.size > 0) {
+			throw new InsightError("Keys in COLUMNS must be in GROUP or APPLY when TRANSFORMATIONS is present");
+		}
+		return;
+	}
+
+	private validateApplyRules(apply: ApplyRule[], cols: Set<string>): void {
 		return;
 	}
 
