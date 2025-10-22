@@ -472,12 +472,12 @@ describe("InsightFacade", function () {
 						AND: [
 							{
 								IS: {
-									sections_id: "310",
+									ubc_id: "310",
 								},
 							},
 							{
 								IS: {
-									sections_dept: "cpsc",
+									ubc_dept: "cpsc",
 								},
 							},
 						],
