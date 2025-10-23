@@ -7,12 +7,12 @@
 					"OR": [
 						{
 							"LT": {
-								"sections_avg": 60
+								"sections_avg": 70
 							}
 						},
 						{
 							"GT": {
-								"sections_pass": 100
+								"sections_pass": 50
 							}
 						}
 					]
@@ -25,7 +25,7 @@
 				{
 					"NOT": {
 						"IS": {
-							"sections_instructor": "v*"
+							"sections_instructor": "*v*"
 						}
 					}
 				},
@@ -33,36 +33,40 @@
 					"IS": {
 						"sections_dept": "cps*"
 					}
-				},
-				{
-					"NOT": {
-						"IS": {
-							"sections_instructor": "*v*"
-						}
-					}
 				}
 			]
 		},
 		"OPTIONS": {
-			"COLUMNS": ["sections_dept", "sections_id", "sections_avg", "sections_instructor", "sections_year"],
-			"ORDER": "sections_avg"
+			"COLUMNS": ["sections_id", "sections_instructor"]
+		},
+		"TRANSFORMATIONS": {
+			"GROUP": ["sections_id", "sections_instructor"],
+			"APPLY": []
 		}
 	},
 	"errorExpected": false,
 	"expected": [
-		{
-			"sections_dept": "cpsc",
-			"sections_id": "110",
-			"sections_avg": 76.59,
-			"sections_instructor": "eiselt, kurt",
-			"sections_year": 2010
-		},
-		{
-			"sections_dept": "cpsc",
-			"sections_id": "110",
-			"sections_avg": 78.85,
-			"sections_instructor": "carter, paul martin",
-			"sections_year": 2010
-		}
+		{ "sections_id": "110", "sections_instructor": "kiczales, gregor" },
+		{ "sections_id": "110", "sections_instructor": "eiselt, kurt" },
+		{ "sections_id": "110", "sections_instructor": "carter, paul martin" },
+		{ "sections_id": "210", "sections_instructor": "carter, paul martin" },
+		{ "sections_id": "213", "sections_instructor": "munzner, tamara" },
+		{ "sections_id": "213", "sections_instructor": "darwish, mohammad mostafa" },
+		{ "sections_id": "221", "sections_instructor": "hu, alan" },
+		{ "sections_id": "304", "sections_instructor": "tsiknis, georgios" },
+		{ "sections_id": "310", "sections_instructor": "allen, meghan" },
+		{ "sections_id": "310", "sections_instructor": "fritz, thomas" },
+		{ "sections_id": "312", "sections_instructor": "eiselt, kurt" },
+		{ "sections_id": "313", "sections_instructor": "warfield, andrew" },
+		{ "sections_id": "317", "sections_instructor": "acton, donald" },
+		{ "sections_id": "317", "sections_instructor": "hutchinson, norman" },
+		{ "sections_id": "322", "sections_instructor": "conati, cristina" },
+		{ "sections_id": "322", "sections_instructor": "hutter, frank" },
+		{ "sections_id": "340", "sections_instructor": "doucet, arnaud" },
+		{ "sections_id": "404", "sections_instructor": "knorr, edwin max" },
+		{ "sections_id": "410", "sections_instructor": "wohlstadter, eric" },
+		{ "sections_id": "415", "sections_instructor": "acton, donald" },
+		{ "sections_id": "425", "sections_instructor": "woodham, robert" },
+		{ "sections_id": "430", "sections_instructor": "luk, joseph" }
 	]
 }

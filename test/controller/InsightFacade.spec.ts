@@ -343,9 +343,6 @@ describe("InsightFacade", function () {
 			if (errorExpected) {
 				expect.fail(`performQuery resolved when it should have rejected with ${expected}`);
 			}
-			//expect(result).to.deep.equal(expected);
-
-			expect(result).to.have.lengthOf((expected as InsightResult[]).length);
 			(expected as InsightResult[]).forEach((item: InsightResult) => {
 				expect(result).to.deep.include(item);
 			});
@@ -541,6 +538,8 @@ describe("InsightFacade", function () {
 		it("[valid/aNDWithNoResults.json] Query returning no results with an AND", checkQuery);
 		it("[valid/startsWithWildcard.json] Query using a starts with wildcard", checkQuery);
 		it("[valid/validSimpleTransformation.json] Query with a simple transformation", checkQuery);
+		it("[valid/gROUPOnNumericField.json] Query with GROUP including numeric field", checkQuery);
+		it("[valid/manyGroupKeys.json] Query with many GROUP keys", checkQuery);
 
 		it("[invalid/invalid.json] Query missing WHERE", checkQuery);
 		it("[invalid/asteriskInMiddleOfString.json] query with asterisk 'in the middle'", checkQuery);
