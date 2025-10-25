@@ -1,6 +1,7 @@
 export interface Query {
 	body: Body;
 	options: Options;
+	transformations?: Transformations;
 }
 
 export interface Body {
@@ -45,6 +46,24 @@ export interface Negation extends BaseFilter {
 }
 
 export interface Options {
-	columns: string[]; // KEY_LIST
-	order?: string; // KEY
+	columns: string[]; // ANYKEY_LIST
+	order?: /*Sort |*/ string; // ANYKEY
 }
+
+// export interface Sort {
+// 	dir: "UP" | "DOWN";
+// 	keys: string[]; // ANYKEY_LIST
+// }
+
+export interface Transformations {
+	group: string[]; // ANYKEY_LIST
+	apply: ApplyRule[]; // APPLY_RULES
+}
+
+export interface ApplyRule {
+	applyKey: string; // APPLY_KEY
+	applyToken: ApplyToken;
+	field: string; // M_KEY
+}
+
+export type ApplyToken = "MAX" | "MIN" | "AVG" | "SUM" | "COUNT";

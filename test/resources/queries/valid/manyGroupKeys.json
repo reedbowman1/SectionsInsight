@@ -1,0 +1,489 @@
+{
+	"title": "many group keys",
+	"input": {
+		"WHERE": {
+			"AND": [
+				{
+					"IS": {
+						"sections_id": "100"
+					}
+				},
+				{
+					"EQ": {
+						"sections_year": 2009
+					}
+				}
+			]
+		},
+		"OPTIONS": {
+			"COLUMNS": [
+				"sections_avg",
+				"sections_instructor",
+				"sections_pass",
+				"sections_dept"
+			]
+		},
+		"TRANSFORMATIONS": {
+			"GROUP": [
+				"sections_avg",
+				"sections_dept",
+				"sections_pass",
+				"sections_instructor"
+			],
+			"APPLY": []
+		}
+	},
+	"errorExpected": false,
+	"expected": [
+		{
+			"sections_avg": 67.42,
+			"sections_instructor": "baker, donald leslie",
+			"sections_pass": 180,
+			"sections_dept": "asia"
+		},
+		{
+			"sections_avg": 70.79,
+			"sections_instructor": "",
+			"sections_pass": 62,
+			"sections_dept": "busi"
+		},
+		{
+			"sections_avg": 71,
+			"sections_instructor": "",
+			"sections_pass": 56,
+			"sections_dept": "busi"
+		},
+		{
+			"sections_avg": 62.92,
+			"sections_instructor": "",
+			"sections_pass": 52,
+			"sections_dept": "busi"
+		},
+		{
+			"sections_avg": 75.68,
+			"sections_instructor": "brown, judy",
+			"sections_pass": 28,
+			"sections_dept": "engl"
+		},
+		{
+			"sections_avg": 74.79,
+			"sections_instructor": "james, suzanne",
+			"sections_pass": 28,
+			"sections_dept": "engl"
+		},
+		{
+			"sections_avg": 72.5,
+			"sections_instructor": "nelson-mcdermott, catherine",
+			"sections_pass": 26,
+			"sections_dept": "engl"
+		},
+		{
+			"sections_avg": 67.81,
+			"sections_instructor": "hart, r alexander",
+			"sections_pass": 25,
+			"sections_dept": "engl"
+		},
+		{
+			"sections_avg": 73.74,
+			"sections_instructor": "baxter, gisele marie",
+			"sections_pass": 22,
+			"sections_dept": "engl"
+		},
+		{
+			"sections_avg": 70.05,
+			"sections_instructor": "fox, lorcan francis",
+			"sections_pass": 20,
+			"sections_dept": "engl"
+		},
+		{
+			"sections_avg": 74.15,
+			"sections_instructor": "martineau, joel",
+			"sections_pass": 20,
+			"sections_dept": "engl"
+		},
+		{
+			"sections_avg": 74.25,
+			"sections_instructor": "deer, glenn",
+			"sections_pass": 23,
+			"sections_dept": "engl"
+		},
+		{
+			"sections_avg": 71.57,
+			"sections_instructor": "robinson, leni",
+			"sections_pass": 21,
+			"sections_dept": "engl"
+		},
+		{
+			"sections_avg": 76.06,
+			"sections_instructor": "rosenblum, shelly",
+			"sections_pass": 17,
+			"sections_dept": "engl"
+		},
+		{
+			"sections_avg": 75.44,
+			"sections_instructor": "burgess, diane",
+			"sections_pass": 74,
+			"sections_dept": "fist"
+		},
+		{
+			"sections_avg": 72.35,
+			"sections_instructor": "harris, mark",
+			"sections_pass": 79,
+			"sections_dept": "fist"
+		},
+		{
+			"sections_avg": 68.43,
+			"sections_instructor": "harris, mark",
+			"sections_pass": 48,
+			"sections_dept": "fist"
+		},
+		{
+			"sections_avg": 82.29,
+			"sections_instructor": "maslenikau, ihar",
+			"sections_pass": 27,
+			"sections_dept": "germ"
+		},
+		{
+			"sections_avg": 82.04,
+			"sections_instructor": "klibadze, dali;struch, gela",
+			"sections_pass": 23,
+			"sections_dept": "germ"
+		},
+		{
+			"sections_avg": 75.21,
+			"sections_instructor": "hempen, daniela",
+			"sections_pass": 27,
+			"sections_dept": "germ"
+		},
+		{
+			"sections_avg": 81.27,
+			"sections_instructor": "jones, lydia;struch, gela",
+			"sections_pass": 30,
+			"sections_dept": "germ"
+		},
+		{
+			"sections_avg": 78.11,
+			"sections_instructor": "faller, florian",
+			"sections_pass": 26,
+			"sections_dept": "germ"
+		},
+		{
+			"sections_avg": 82.71,
+			"sections_instructor": "faller, florian",
+			"sections_pass": 28,
+			"sections_dept": "germ"
+		},
+		{
+			"sections_avg": 75.55,
+			"sections_instructor": "o'brien, adelheid",
+			"sections_pass": 26,
+			"sections_dept": "germ"
+		},
+		{
+			"sections_avg": 83.59,
+			"sections_instructor": "struch, gela",
+			"sections_pass": 28,
+			"sections_dept": "germ"
+		},
+		{
+			"sections_avg": 77.7,
+			"sections_instructor": "struch, gela",
+			"sections_pass": 30,
+			"sections_dept": "germ"
+		},
+		{
+			"sections_avg": 84.33,
+			"sections_instructor": "redlich, jeremy;struch, gela",
+			"sections_pass": 27,
+			"sections_dept": "germ"
+		},
+		{
+			"sections_avg": 73.78,
+			"sections_instructor": "baer, ursula;struch, gela",
+			"sections_pass": 17,
+			"sections_dept": "germ"
+		},
+		{
+			"sections_avg": 77.17,
+			"sections_instructor": "lamberti, stefanie",
+			"sections_pass": 21,
+			"sections_dept": "germ"
+		},
+		{
+			"sections_avg": 80,
+			"sections_instructor": "faller, florian",
+			"sections_pass": 27,
+			"sections_dept": "germ"
+		},
+		{
+			"sections_avg": 76.46,
+			"sections_instructor": "o'brien, adelheid",
+			"sections_pass": 23,
+			"sections_dept": "germ"
+		},
+		{
+			"sections_avg": 81.31,
+			"sections_instructor": "maslenikau, ihar",
+			"sections_pass": 26,
+			"sections_dept": "germ"
+		},
+		{
+			"sections_avg": 77.35,
+			"sections_instructor": "toor, gorsharn",
+			"sections_pass": 19,
+			"sections_dept": "germ"
+		},
+		{
+			"sections_avg": 86.8,
+			"sections_instructor": "maslenikau, ihar",
+			"sections_pass": 25,
+			"sections_dept": "germ"
+		},
+		{
+			"sections_avg": 83.63,
+			"sections_instructor": "toor, gorsharn",
+			"sections_pass": 19,
+			"sections_dept": "germ"
+		},
+		{
+			"sections_avg": 74.56,
+			"sections_instructor": "hempen, daniela",
+			"sections_pass": 15,
+			"sections_dept": "germ"
+		},
+		{
+			"sections_avg": 81.86,
+			"sections_instructor": "faller, florian",
+			"sections_pass": 28,
+			"sections_dept": "germ"
+		},
+		{
+			"sections_avg": 83.55,
+			"sections_instructor": "toor, gorsharn",
+			"sections_pass": 11,
+			"sections_dept": "germ"
+		},
+		{
+			"sections_avg": 65.36,
+			"sections_instructor": "watai, fumiko",
+			"sections_pass": 18,
+			"sections_dept": "japn"
+		},
+		{
+			"sections_avg": 71.16,
+			"sections_instructor": "watai, fumiko",
+			"sections_pass": 20,
+			"sections_dept": "japn"
+		},
+		{
+			"sections_avg": 79.65,
+			"sections_instructor": "nakata, masahiko",
+			"sections_pass": 26,
+			"sections_dept": "japn"
+		},
+		{
+			"sections_avg": 80.39,
+			"sections_instructor": "nakata, masahiko",
+			"sections_pass": 23,
+			"sections_dept": "japn"
+		},
+		{
+			"sections_avg": 69.92,
+			"sections_instructor": "koizumi, keiko",
+			"sections_pass": 23,
+			"sections_dept": "japn"
+		},
+		{
+			"sections_avg": 62.18,
+			"sections_instructor": "koizumi, keiko",
+			"sections_pass": 17,
+			"sections_dept": "japn"
+		},
+		{
+			"sections_avg": 72.61,
+			"sections_instructor": "itoh, ikuko",
+			"sections_pass": 21,
+			"sections_dept": "japn"
+		},
+		{
+			"sections_avg": 67,
+			"sections_instructor": "nakata, masahiko",
+			"sections_pass": 21,
+			"sections_dept": "japn"
+		},
+		{
+			"sections_avg": 68.15,
+			"sections_instructor": "fan, belen",
+			"sections_pass": 24,
+			"sections_dept": "japn"
+		},
+		{
+			"sections_avg": 66,
+			"sections_instructor": "itoh, ikuko",
+			"sections_pass": 20,
+			"sections_dept": "japn"
+		},
+		{
+			"sections_avg": 80.74,
+			"sections_instructor": "nakata, masahiko",
+			"sections_pass": 23,
+			"sections_dept": "japn"
+		},
+		{
+			"sections_avg": 73.59,
+			"sections_instructor": "nakata, masahiko",
+			"sections_pass": 25,
+			"sections_dept": "japn"
+		},
+		{
+			"sections_avg": 75.46,
+			"sections_instructor": "ode, maki",
+			"sections_pass": 24,
+			"sections_dept": "japn"
+		},
+		{
+			"sections_avg": 72.19,
+			"sections_instructor": "nakata, masahiko",
+			"sections_pass": 17,
+			"sections_dept": "japn"
+		},
+		{
+			"sections_avg": 0,
+			"sections_instructor": "",
+			"sections_pass": 0,
+			"sections_dept": "lfs"
+		},
+		{
+			"sections_avg": 75.6,
+			"sections_instructor": "fadden, lorna",
+			"sections_pass": 52,
+			"sections_dept": "ling"
+		},
+		{
+			"sections_avg": 74.49,
+			"sections_instructor": "matthewson, lisa",
+			"sections_pass": 239,
+			"sections_dept": "ling"
+		},
+		{
+			"sections_avg": 72.24,
+			"sections_instructor": "gick, bryan",
+			"sections_pass": 220,
+			"sections_dept": "ling"
+		},
+		{
+			"sections_avg": 71.35,
+			"sections_instructor": "kirby, susannah",
+			"sections_pass": 182,
+			"sections_dept": "ling"
+		},
+		{
+			"sections_avg": 73,
+			"sections_instructor": "de zeeuw, frank",
+			"sections_pass": 50,
+			"sections_dept": "math"
+		},
+		{
+			"sections_avg": 71.18,
+			"sections_instructor": "morin, matthew",
+			"sections_pass": 70,
+			"sections_dept": "math"
+		},
+		{
+			"sections_avg": 71.35,
+			"sections_instructor": "nagata, k wayne",
+			"sections_pass": 194,
+			"sections_dept": "math"
+		},
+		{
+			"sections_avg": 70.25,
+			"sections_instructor": "gustafson, stephen james",
+			"sections_pass": 110,
+			"sections_dept": "math"
+		},
+		{
+			"sections_avg": 70.58,
+			"sections_instructor": "yilmaz, ozgur",
+			"sections_pass": 195,
+			"sections_dept": "math"
+		},
+		{
+			"sections_avg": 70.64,
+			"sections_instructor": "bennoun, steve",
+			"sections_pass": 53,
+			"sections_dept": "math"
+		},
+		{
+			"sections_avg": 66.2,
+			"sections_instructor": "chipeniuk, karsten",
+			"sections_pass": 48,
+			"sections_dept": "math"
+		},
+		{
+			"sections_avg": 75.37,
+			"sections_instructor": "magyar, akos",
+			"sections_pass": 204,
+			"sections_dept": "math"
+		},
+		{
+			"sections_avg": 78.89,
+			"sections_instructor": "masson, robert",
+			"sections_pass": 140,
+			"sections_dept": "math"
+		},
+		{
+			"sections_avg": 67.94,
+			"sections_instructor": "pritchard, robert",
+			"sections_pass": 64,
+			"sections_dept": "musc"
+		},
+		{
+			"sections_avg": 72.55,
+			"sections_instructor": "murray, bradley",
+			"sections_pass": 118,
+			"sections_dept": "phil"
+		},
+		{
+			"sections_avg": 70.06,
+			"sections_instructor": "margolis, eric",
+			"sections_pass": 133,
+			"sections_dept": "phil"
+		},
+		{
+			"sections_avg": 75.85,
+			"sections_instructor": "carolan, james;rieger, georg",
+			"sections_pass": 254,
+			"sections_dept": "phys"
+		},
+		{
+			"sections_avg": 77.78,
+			"sections_instructor": "carolan, james;rieger, georg;zhou, fei",
+			"sections_pass": 224,
+			"sections_dept": "phys"
+		},
+		{
+			"sections_avg": 75.07,
+			"sections_instructor": "carolan, james;rieger, georg;tchvialeva, lioudmila",
+			"sections_pass": 256,
+			"sections_dept": "phys"
+		},
+		{
+			"sections_avg": 72.11,
+			"sections_instructor": "erickson, chris",
+			"sections_pass": 135,
+			"sections_dept": "poli"
+		},
+		{
+			"sections_avg": 74.37,
+			"sections_instructor": "baum, bruce",
+			"sections_pass": 138,
+			"sections_dept": "poli"
+		},
+		{
+			"sections_avg": 75.33,
+			"sections_instructor": "arneil, barbara",
+			"sections_pass": 142,
+			"sections_dept": "poli"
+		}
+	]
+}
