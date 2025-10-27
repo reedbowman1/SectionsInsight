@@ -560,5 +560,14 @@ describe("InsightFacade", function () {
 		it("[invalid/invalidORObject.json] Query with invalid OR object", checkQuery);
 		it("[invalid/multipleKeysInGT.json] Query with multiple keys in GT", checkQuery);
 		it("[invalid/noKeysInNOT.json] Query with no keys in NOT", checkQuery);
+		it("[invalid/columnsNotInTransformations.json] Query with COLUMNS not present in APPLY or GROUP", checkQuery);
+		it("[invalid/invalidApplyRuleTargetKey.json] Query invalid APPLYRULE KEY", checkQuery);
+		it("[invalid/invalidApplyKeyString.json] Query with underscore in Apply Key", checkQuery);
+		it("[invalid/emptyApplyKey.json] Query with empty Apply Key", checkQuery);
+		it("[invalid/invalidTransformationOperator.json] Query with invalid transformation operator", checkQuery);
+		it("[invalid/invalidApplyTargetKey.json] Query with invalid apply rule target key", checkQuery);
+		it("[invalid/invalidApplyTargetDataset.json] Query with invalid apply rule target key dataset", checkQuery);
+		it("[invalid/invalidApplyKeyType.json] Query with invalid apply key target for AVG", checkQuery);
+		it("[invalid/invalidKeyInColumns.json] Query with invalid key in COLUMNS", checkQuery);
 	});
 });

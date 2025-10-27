@@ -9,6 +9,7 @@ import {
 	Negation,
 	Options,
 	Transformations,
+	ApplyRule,
 } from "./QueryTypes";
 export class JSONReader {
 	public parseQuery(raw: unknown): Query {
@@ -53,15 +54,34 @@ export class JSONReader {
 		return { group: this.parseGroup(raw.GROUP), apply: this.parseApply(raw.APPLY) };
 	}
 
-	private parseApply(APPLY: any): any[] {
+	private parseApply(APPLY: any): ApplyRule[] {
 		if (!Array.isArray(APPLY)) {
 			throw new InsightError("APPLY must be an array");
 		}
-		if (APPLY.length > 0) {
-			throw new InsightError("APPLY rules not yet implemented");
+		return (APPLY as any[]).map((filter) => this.parseApplyRule(filter));
+	}
+
+	private parseApplyRule(rule: any): ApplyRule {
+		// rule must be an object with exactly one key: the new apply key
+		if (typeof rule !== "object" || rule === null) {
+			throw new InsightError("Invalid APPLY rule");
 		}
-		// Further validation can be added here for APPLY rules
-		return APPLY; // TODO: implement APPLY rule parsing
+		const keys = Object.keys(rule);
+		if (keys.length !== 1) throw new InsightError("Invalid query string");
+		const k = keys[0];
+
+		const inner = rule[k];
+		if (typeof inner !== "object") {
+			throw new InsightError("APPLY rule value must be an object");
+		}
+		const innerKeys = Object.keys(inner);
+		if (innerKeys.length !== 1) throw new InsightError("Invalid APPLY operation");
+
+		const op = innerKeys[0];
+		const key = inner[op];
+
+		// return a simple ApplyRule object (cast to ApplyRule to satisfy types)
+		return { applyKey: k, applyToken: op, field: key } as ApplyRule;
 	}
 
 	private parseGroup(GROUP: any): string[] {
