@@ -13,9 +13,11 @@ import {
 
 export class QueryValidator {
 	private datasetIds: string[];
+	private validApplyKeys: Set<string>;
 
 	public constructor() {
 		this.datasetIds = [];
+		this.validApplyKeys = new Set<string>();
 	}
 
 	public loadDatasetIds(ids: string[]): void {
@@ -23,37 +25,61 @@ export class QueryValidator {
 	}
 
 	public validateQuery(query: Query, ids: string[]): void {
+		this.validApplyKeys.clear();
 		this.loadDatasetIds(ids);
-		this.validateOptions(query.options);
 		this.validateFilter(query.body.where);
 		if (query.transformations) {
 			this.validateTransformations(query.transformations, query.options.columns);
 		}
+		this.validateOptions(query.options);
 		return;
 	}
 
 	private validateTransformations(transformations: Transformations, columns: string[]): void {
-		const cols = new Set<string>(columns);
-		for (const item of transformations.group) {
-			if (!columns.includes(item)) {
-				throw new InsightError("Keys in COLUMNS must be in GROUP or APPLY when TRANSFORMATIONS is present");
-			} else {
-				cols.delete(item);
-			}
+		for (const rule of transformations.apply) {
+			this.validateApplyRule(rule);
 		}
-		this.validateApplyRules(transformations.apply, cols);
-		if (cols.size > 0) {
-			throw new InsightError("Keys in COLUMNS must be in GROUP or APPLY when TRANSFORMATIONS is present");
+
+		for (const key of columns) {
+			if (!transformations.group.includes(key)) {
+				let included = 0;
+				for (const applyRule of transformations.apply) {
+					if (key === applyRule.applyKey) {
+						included = 1;
+						break;
+					}
+				}
+				if (!included)
+					throw new InsightError("Keys in COLUMNS must be in GROUP or APPLY when TRANSFORMATIONS is present");
+			}
 		}
 		return;
 	}
 
-	private validateApplyRules(apply: ApplyRule[], cols: Set<string>): void {
+	private validateApplyRule(rule: ApplyRule): void {
+		if (typeof rule.applyKey !== "string" || rule.applyKey.length === 0 || rule.applyKey.includes("_")) {
+			throw new InsightError("Invalid query string");
+		}
+		const allowed = ["MAX", "MIN", "AVG", "SUM", "COUNT"];
+		if (!allowed.includes(rule.applyToken)) {
+			throw new InsightError("Invalid transformation operator");
+		}
+
+		if (typeof rule.field !== "string") {
+			throw new InsightError("Invalid apply rule target key");
+		}
+		this.validateKeyId(rule.field);
+		if (rule.applyToken !== "COUNT") {
+			const mField = this.parseKey(rule.field)[1];
+			if (mField !== "avg" && mField !== "pass" && mField !== "fail" && mField !== "audit" && mField !== "year") {
+				throw new InsightError("Invalid key type in " + rule.applyToken);
+			}
+		}
+		this.validApplyKeys.add(rule.applyKey);
 		return;
 	}
 
 	public validateOptions(options: Options): void {
-		const validKeys = ["dept", "id", "instructor", "title", "uuid", "avg", "pass", "fail", "audit", "year"];
 		if (options.order && !options.columns.includes(options.order)) {
 			throw new InsightError("ORDER key must be in COLUMNS");
 			//return false;
@@ -64,7 +90,16 @@ export class QueryValidator {
 			//return false;
 		}
 		options.columns.map((key: string) => {
+			if (!key.includes("_")) {
+				if (this.validApplyKeys.has(key)) {
+					return;
+				} else {
+					throw new InsightError("Invalid key: " + key + " in COLUMNS");
+				}
+			}
+			this.validateKeyId(key);
 			const keyField = this.parseKey(key).at(1);
+			const validKeys = ["dept", "id", "instructor", "title", "uuid", "avg", "pass", "fail", "audit", "year"];
 			if (typeof keyField !== "string" || !validKeys.includes(keyField)) {
 				throw new InsightError("Invalid key: " + key + " in COLUMNS");
 			}
@@ -115,22 +150,18 @@ export class QueryValidator {
 
 	private validateSComparison(sFilter: SComparison): void {
 		if (sFilter.op !== "IS") {
-			//console.log("invalid op");
 			throw new InsightError("Invalid query string");
 		}
 		if (typeof sFilter.input !== "string") {
 			throw new InsightError("Invalid value type in IS, should be string");
 		}
 		if (this.getSInputString(sFilter.input).includes("*")) {
-			//console.log("invalid input string");
 			throw new InsightError("Asterisks (*) can only be the first or last characters of input strings");
 		}
 		const sField = this.parseKey(sFilter.key).at(1);
 		if (sField !== "dept" && sField !== "id" && sField !== "instructor" && sField !== "title" && sField !== "uuid") {
-			//console.log("invalid key");
 			throw new InsightError("Invalid key " + sFilter.key + " in IS");
 		}
-		//console.log("validating key id for ", sFilter.key);
 		this.validateKeyId(sFilter.key);
 		return;
 	}

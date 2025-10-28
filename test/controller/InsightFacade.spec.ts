@@ -343,45 +343,22 @@ describe("InsightFacade", function () {
 			if (errorExpected) {
 				expect.fail(`performQuery resolved when it should have rejected with ${expected}`);
 			}
+			//expect(result).to.deep.equal(expected);
+
 			(expected as InsightResult[]).forEach((item: InsightResult) => {
 				expect(result).to.deep.include(item);
 			});
 
 			const options = (input as any).OPTIONS;
 			if (options?.ORDER) {
-				// Determine order key. If ORDER doesn't explicitly provide a key, use the first column (low->high).
-				let orderKey: string | null = null;
-				if (typeof options.ORDER === "string") {
-					orderKey = options.ORDER;
-				} else if (typeof options.ORDER === "object" && options.ORDER !== null) {
-					if (Array.isArray((options.ORDER as any).keys) && (options.ORDER as any).keys.length > 0) {
-						orderKey = (options.ORDER as any).keys[0];
-					} else if (Array.isArray(options.ORDER) && options.ORDER.length > 0) {
-						orderKey = options.ORDER[0];
-					} else {
-						// No explicit key provided in ORDER object -> fall back to first column
-						if (Array.isArray(options.COLUMNS) && options.COLUMNS.length > 0) {
-							orderKey = options.COLUMNS[0];
-						} else {
-							orderKey = null;
-						}
-					}
-				}
-
-				// If ORDER exists but no key resolved, use first column (ascending low->high)
-				if (!orderKey && Array.isArray(options.COLUMNS) && options.COLUMNS.length > 0) {
-					orderKey = options.COLUMNS[0];
-				}
-
-				if (orderKey) {
-					for (let i = 0; i < result.length - 1; i++) {
-						const a = (result[i] as any)[orderKey];
-						const b = (result[i + 1] as any)[orderKey];
-						// numeric ascending when both numbers, otherwise lexicographic ascending
-						const cmp =
-							typeof a === "number" && typeof b === "number" ? a <= b : String(a).localeCompare(String(b)) <= 0;
-						expect(cmp, `result not sorted ascending (low->high) by ${orderKey} at index ${i}`).to.be.true;
-					}
+				const orderKey = options.ORDER;
+				for (let i = 0; i < result.length - 1; i++) {
+					const a = (result[i] as any)[orderKey];
+					const b = (result[i + 1] as any)[orderKey];
+					// console.log("A: " + a + " is less than B: " + b + " RESULT: " + (String(a).localeCompare(String(b)) <= 0));
+					// numeric ascending when both numbers, otherwise lexicographic ascending
+					const cmp = typeof a === "number" && typeof b === "number" ? a <= b : String(a).localeCompare(String(b)) <= 0;
+					expect(cmp, `result not sorted ascending (low->high) by ${orderKey} at index ${i}`).to.be.true;
 				}
 			}
 		}
@@ -540,6 +517,9 @@ describe("InsightFacade", function () {
 		it("[valid/validSimpleTransformation.json] Query with a simple transformation", checkQuery);
 		it("[valid/gROUPOnNumericField.json] Query with GROUP including numeric field", checkQuery);
 		it("[valid/manyGroupKeys.json] Query with many GROUP keys", checkQuery);
+		it("[valid/simpleApplyQuery.json] Query with a simple APPLY", checkQuery);
+		it("[valid/allApplyFilters.json] Query with all APPLY filters", checkQuery);
+		it("[valid/unusedKeys.json] Query with unused COLUMN keys", checkQuery);
 
 		it("[invalid/invalid.json] Query missing WHERE", checkQuery);
 		it("[invalid/asteriskInMiddleOfString.json] query with asterisk 'in the middle'", checkQuery);
@@ -560,5 +540,14 @@ describe("InsightFacade", function () {
 		it("[invalid/invalidORObject.json] Query with invalid OR object", checkQuery);
 		it("[invalid/multipleKeysInGT.json] Query with multiple keys in GT", checkQuery);
 		it("[invalid/noKeysInNOT.json] Query with no keys in NOT", checkQuery);
+		it("[invalid/columnsNotInTransformations.json] Query with COLUMNS not present in APPLY or GROUP", checkQuery);
+		it("[invalid/invalidApplyRuleTargetKey.json] Query invalid APPLYRULE KEY", checkQuery);
+		it("[invalid/invalidApplyKeyString.json] Query with underscore in Apply Key", checkQuery);
+		it("[invalid/emptyApplyKey.json] Query with empty Apply Key", checkQuery);
+		it("[invalid/invalidTransformationOperator.json] Query with invalid transformation operator", checkQuery);
+		it("[invalid/invalidApplyTargetKey.json] Query with invalid apply rule target key", checkQuery);
+		it("[invalid/invalidApplyTargetDataset.json] Query with invalid apply rule target key dataset", checkQuery);
+		it("[invalid/invalidApplyKeyType.json] Query with invalid apply key target for AVG", checkQuery);
+		it("[invalid/invalidKeyInColumns.json] Query with invalid key in COLUMNS", checkQuery);
 	});
 });

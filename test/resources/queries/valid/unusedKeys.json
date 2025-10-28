@@ -1,0 +1,266 @@
+{
+	"title": "unused keys",
+	"input": {
+		"WHERE": {
+			"GT": {
+				"sections_avg": 97
+			}
+		},
+		"OPTIONS": {
+			"COLUMNS": [
+				"sections_uuid",
+				"sections_title",
+				"sections_audit"
+			],
+			"ORDER": "sections_uuid"
+		}
+	},
+	"errorExpected": false,
+	"expected": [
+		{
+			"sections_uuid": "10235",
+			"sections_title": "multimedia sys",
+			"sections_audit": 0
+		},
+		{
+			"sections_uuid": "10236",
+			"sections_title": "multimedia sys",
+			"sections_audit": 0
+		},
+		{
+			"sections_uuid": "15343",
+			"sections_title": "cl pro prim care",
+			"sections_audit": 0
+		},
+		{
+			"sections_uuid": "15344",
+			"sections_title": "cl pro prim care",
+			"sections_audit": 0
+		},
+		{
+			"sections_uuid": "26777",
+			"sections_title": "career planning",
+			"sections_audit": 0
+		},
+		{
+			"sections_uuid": "28943",
+			"sections_title": "educ stds autism",
+			"sections_audit": 0
+		},
+		{
+			"sections_uuid": "29255",
+			"sections_title": "educ stds autism",
+			"sections_audit": 0
+		},
+		{
+			"sections_uuid": "29256",
+			"sections_title": "educ stds autism",
+			"sections_audit": 0
+		},
+		{
+			"sections_uuid": "32014",
+			"sections_title": "diff geometry i",
+			"sections_audit": 1
+		},
+		{
+			"sections_uuid": "32015",
+			"sections_title": "diff geometry i",
+			"sections_audit": 1
+		},
+		{
+			"sections_uuid": "3228",
+			"sections_title": "sem in autism",
+			"sections_audit": 0
+		},
+		{
+			"sections_uuid": "33779",
+			"sections_title": "assess lrn diffi",
+			"sections_audit": 0
+		},
+		{
+			"sections_uuid": "33780",
+			"sections_title": "assess lrn diffi",
+			"sections_audit": 0
+		},
+		{
+			"sections_uuid": "33781",
+			"sections_title": "assess lrn diffi",
+			"sections_audit": 0
+		},
+		{
+			"sections_uuid": "35870",
+			"sections_title": "assess lrn diffi",
+			"sections_audit": 0
+		},
+		{
+			"sections_uuid": "35871",
+			"sections_title": "assess lrn diffi",
+			"sections_audit": 0
+		},
+		{
+			"sections_uuid": "44816",
+			"sections_title": "educ stds autism",
+			"sections_audit": 0
+		},
+		{
+			"sections_uuid": "44817",
+			"sections_title": "educ stds autism",
+			"sections_audit": 0
+		},
+		{
+			"sections_uuid": "46405",
+			"sections_title": "thesis",
+			"sections_audit": 0
+		},
+		{
+			"sections_uuid": "46412",
+			"sections_title": "thesis",
+			"sections_audit": 0
+		},
+		{
+			"sections_uuid": "49677",
+			"sections_title": "dev el sk df&hrd",
+			"sections_audit": 0
+		},
+		{
+			"sections_uuid": "49678",
+			"sections_title": "dev el sk df&hrd",
+			"sections_audit": 0
+		},
+		{
+			"sections_uuid": "50495",
+			"sections_title": "res mthd in educ",
+			"sections_audit": 0
+		},
+		{
+			"sections_uuid": "5373",
+			"sections_title": "algb topology i",
+			"sections_audit": 0
+		},
+		{
+			"sections_uuid": "5374",
+			"sections_title": "algb topology i",
+			"sections_audit": 0
+		},
+		{
+			"sections_uuid": "6320",
+			"sections_title": "educ stds autism",
+			"sections_audit": 0
+		},
+		{
+			"sections_uuid": "65069",
+			"sections_title": "work int health",
+			"sections_audit": 0
+		},
+		{
+			"sections_uuid": "65070",
+			"sections_title": "work int health",
+			"sections_audit": 0
+		},
+		{
+			"sections_uuid": "73165",
+			"sections_title": "algb geometry i",
+			"sections_audit": 0
+		},
+		{
+			"sections_uuid": "73166",
+			"sections_title": "algb geometry i",
+			"sections_audit": 0
+		},
+		{
+			"sections_uuid": "73173",
+			"sections_title": "harmonic anal i",
+			"sections_audit": 0
+		},
+		{
+			"sections_uuid": "73174",
+			"sections_title": "harmonic anal i",
+			"sections_audit": 0
+		},
+		{
+			"sections_uuid": "73638",
+			"sections_title": "cl pro prim care",
+			"sections_audit": 0
+		},
+		{
+			"sections_uuid": "73639",
+			"sections_title": "cl pro prim care",
+			"sections_audit": 0
+		},
+		{
+			"sections_uuid": "73665",
+			"sections_title": "fam nrs pract",
+			"sections_audit": 0
+		},
+		{
+			"sections_uuid": "73666",
+			"sections_title": "fam nrs pract",
+			"sections_audit": 0
+		},
+		{
+			"sections_uuid": "76309",
+			"sections_title": "acad assess schl",
+			"sections_audit": 0
+		},
+		{
+			"sections_uuid": "76311",
+			"sections_title": "acad assess schl",
+			"sections_audit": 0
+		},
+		{
+			"sections_uuid": "86962",
+			"sections_title": "cor des ed res",
+			"sections_audit": 0
+		},
+		{
+			"sections_uuid": "86963",
+			"sections_title": "cor des ed res",
+			"sections_audit": 0
+		},
+		{
+			"sections_uuid": "86966",
+			"sections_title": "coll&uni teachng",
+			"sections_audit": 0
+		},
+		{
+			"sections_uuid": "87779",
+			"sections_title": "career planning",
+			"sections_audit": 0
+		},
+		{
+			"sections_uuid": "87780",
+			"sections_title": "career planning",
+			"sections_audit": 0
+		},
+		{
+			"sections_uuid": "88151",
+			"sections_title": "fam nrs pract",
+			"sections_audit": 0
+		},
+		{
+			"sections_uuid": "88152",
+			"sections_title": "fam nrs pract",
+			"sections_audit": 0
+		},
+		{
+			"sections_uuid": "96250",
+			"sections_title": "fam nrs pract",
+			"sections_audit": 0
+		},
+		{
+			"sections_uuid": "96251",
+			"sections_title": "fam nrs pract",
+			"sections_audit": 0
+		},
+		{
+			"sections_uuid": "96261",
+			"sections_title": "eth&profl issues",
+			"sections_audit": 0
+		},
+		{
+			"sections_uuid": "96262",
+			"sections_title": "eth&profl issues",
+			"sections_audit": 0
+		}
+	]
+}

@@ -1,6 +1,5 @@
 import { Section } from "../model/Section";
 import {
-	ApplyRule,
 	Filter,
 	LogicComparison,
 	MComparison,
@@ -11,6 +10,7 @@ import {
 	Transformations,
 } from "./QueryTypes";
 import { InsightError, InsightResult, ResultTooLargeError } from "../controller/IInsightFacade";
+import { TransformEngine } from "./TransformEngine";
 
 export class QueryEngine {
 	private dataset: Section[];
@@ -25,12 +25,14 @@ export class QueryEngine {
 	}
 	public performQuery(query: Query, set: Section[]): InsightResult[] {
 		this.setDataset(set);
-		let results = this.performQueryFilter(query.body.where);
-		if (results.length > QueryEngine.MAX_RESULT_LENGTH) throw new ResultTooLargeError();
+		const sections = this.performQueryFilter(query.body.where);
+		if (sections.length > QueryEngine.MAX_RESULT_LENGTH) throw new ResultTooLargeError();
+		let results: InsightResult[];
 		if (query.transformations) {
-			results = this.performTransformations(results, query.transformations as Transformations);
-		}
-		return this.sortResults(results, query.options);
+			const transformer = new TransformEngine();
+			results = transformer.performTransformations(sections, query.transformations as Transformations);
+		} else results = this.generateResults(sections, query.options.columns);
+		return this.sortResults(query.options, results);
 	}
 
 	public performQueryFilter(filter: Filter): Section[] {
@@ -59,7 +61,7 @@ export class QueryEngine {
 		const input = filter.input;
 		const field = filter.key.split("_").at(1) as string;
 		for (const section of this.dataset) {
-			const value = this.getSectionSField(section, field);
+			const value = QueryEngine.getSectionSField(section, field);
 			if (this.matchSInput(value, input)) {
 				sections.push(section);
 			}
@@ -113,7 +115,7 @@ export class QueryEngine {
 		const sections: Section[] = [];
 		const input = filter.input;
 		for (const section of this.dataset) {
-			if (this.getSectionMField(section, filter.key.split("_").at(1) as string) < input) {
+			if (QueryEngine.getSectionMField(section, filter.key.split("_").at(1) as string) < input) {
 				sections.push(section);
 			}
 		}
@@ -124,7 +126,7 @@ export class QueryEngine {
 		const sections: Section[] = [];
 		const input = filter.input;
 		for (const section of this.dataset) {
-			if (this.getSectionMField(section, filter.key.split("_").at(1) as string) === input) {
+			if (QueryEngine.getSectionMField(section, filter.key.split("_").at(1) as string) === input) {
 				sections.push(section);
 			}
 		}
@@ -135,7 +137,7 @@ export class QueryEngine {
 		const sections: Section[] = [];
 		const input = filter.input;
 		for (const section of this.dataset) {
-			if (this.getSectionMField(section, filter.key.split("_").at(1) as string) > input) {
+			if (QueryEngine.getSectionMField(section, filter.key.split("_").at(1) as string) > input) {
 				sections.push(section);
 			}
 		}
@@ -188,7 +190,7 @@ export class QueryEngine {
 		return results;
 	}
 
-	public getSectionSField(section: Section, attribute: string): string {
+	public static getSectionSField(section: Section, attribute: string): string {
 		switch (attribute) {
 			case "dept":
 				return section.dept;
@@ -205,7 +207,7 @@ export class QueryEngine {
 		}
 	}
 
-	public getSectionMField(section: Section, attribute: string): number {
+	public static getSectionMField(section: Section, attribute: string): number {
 		switch (attribute) {
 			case "avg":
 				return section.avg;
@@ -222,92 +224,37 @@ export class QueryEngine {
 		}
 	}
 
-	public sortResults(sections: Section[], options: Options): InsightResult[] {
+	public generateResults(sections: Section[], columns: string[]): InsightResult[] {
 		const results: InsightResult[] = [];
 
 		for (const section of sections) {
 			const result: InsightResult = {};
-			for (const column of options.columns) {
+			for (const column of columns) {
 				const [dataset, field] = column.split("_");
 				dataset;
 				if (["dept", "id", "instructor", "title", "uuid"].includes(field)) {
-					result[column] = this.getSectionSField(section, field);
+					result[column] = QueryEngine.getSectionSField(section, field);
 				} else if (["avg", "pass", "fail", "audit", "year"].includes(field)) {
-					result[column] = this.getSectionMField(section, field);
+					result[column] = QueryEngine.getSectionMField(section, field);
 				}
 			}
 			results.push(result);
 		}
 
-		// If order is specified, sort the results
+		return results;
+	}
+
+	private sortResults(options: Options, results: InsightResult[]): InsightResult[] {
 		if (options.order) {
 			results.sort((a, b) => {
 				const aVal = a[options.order as string];
 				const bVal = b[options.order as string];
-
 				if (typeof aVal === "string" && typeof bVal === "string") {
 					return aVal.localeCompare(bVal);
 				}
 				return Number(aVal) - Number(bVal);
 			});
 		}
-
 		return results;
-	}
-
-	private performTransformations(results: Section[], trans: Transformations): Section[] {
-		return this.performApply(trans.apply, this.performGroup(results, trans.group));
-	}
-	private performApply(apply: ApplyRule[], groups: Section[][]): Section[] {
-		const out: Section[] = [];
-		// empty APPLY -> produce one "row" per group with group-key fields set
-		if (!apply || apply.length === 0) {
-			for (const group of groups) {
-				const first = group[0];
-				// create a lightweight Section using values from the first element
-				const rep = {
-					dept: first.dept,
-					id: first.id,
-					instructor: first.instructor,
-					title: first.title,
-					uuid: first.uuid,
-					avg: first.avg,
-					pass: first.pass,
-					fail: first.fail,
-					audit: first.audit,
-					year: first.year,
-				} as Section;
-				out.push(rep);
-			}
-			return out;
-		}
-
-		// TODO: implement APPLY rule processing (aggregations) that will produce a row per group
-		throw new InsightError("APPLY rules not yet implemented");
-	}
-	private performGroup(results: Section[], group: string[]): Section[][] {
-		const map = new Map<string, Section[]>();
-
-		for (const sec of results) {
-			const parts: string[] = group.map((g) => {
-				const p = g.split("_");
-				if (p.length !== 2) throw new InsightError("Invalid GROUP key: " + g);
-				const field = p[1];
-				// prefer string field, fallback to numeric field converted to string
-				try {
-					return this.getSectionSField(sec, field);
-				} catch {
-					return String(this.getSectionMField(sec, field));
-				}
-			});
-
-			const compound = parts.join("||");
-			if (!map.has(compound)) {
-				map.set(compound, []);
-			}
-			map.get(compound)!.push(sec);
-		}
-
-		return Array.from(map.values());
 	}
 }

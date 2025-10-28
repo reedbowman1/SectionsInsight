@@ -1,0 +1,2352 @@
+{
+	"title": "all apply filters",
+	"input": {
+		"WHERE": {
+			"IS": {
+				"sections_dept": "biol"
+			}
+		},
+		"OPTIONS": {
+			"COLUMNS": ["sections_instructor", "avgMin", "failAvg", "yearMax", "passSum", "idCount"],
+			"ORDER": "failAvg"
+		},
+		"TRANSFORMATIONS": {
+			"GROUP": ["sections_instructor"],
+			"APPLY": [
+				{
+					"avgMin": {
+						"MIN": "sections_avg"
+					}
+				},
+				{
+					"failAvg": {
+						"AVG": "sections_fail"
+					}
+				},
+				{
+					"passSum": {
+						"SUM": "sections_pass"
+					}
+				},
+				{
+					"yearMax": {
+						"MAX": "sections_year"
+					}
+				},
+				{
+					"idCount": {
+						"COUNT": "sections_id"
+					}
+				}
+			]
+		}
+	},
+	"errorExpected": false,
+	"expected": [
+		{
+			"sections_instructor": "keeling, patrick john",
+			"avgMin": 72.14,
+			"failAvg": 0,
+			"yearMax": 2014,
+			"passSum": 82,
+			"idCount": 1
+		},
+		{
+			"sections_instructor": "norman, lynn;o'neill, angela",
+			"avgMin": 76.66,
+			"failAvg": 0,
+			"yearMax": 2012,
+			"passSum": 61,
+			"idCount": 1
+		},
+		{
+			"sections_instructor": "cooke, james;singh, santokh",
+			"avgMin": 78.05,
+			"failAvg": 0,
+			"yearMax": 2014,
+			"passSum": 55,
+			"idCount": 1
+		},
+		{
+			"sections_instructor": "banet, amanda;singh, santokh",
+			"avgMin": 78,
+			"failAvg": 0,
+			"yearMax": 2013,
+			"passSum": 56,
+			"idCount": 1
+		},
+		{
+			"sections_instructor": "li, yue-xian",
+			"avgMin": 79.22,
+			"failAvg": 0,
+			"yearMax": 2011,
+			"passSum": 66,
+			"idCount": 1
+		},
+		{
+			"sections_instructor": "berbee, mary",
+			"avgMin": 72.65,
+			"failAvg": 0,
+			"yearMax": 2016,
+			"passSum": 236,
+			"idCount": 1
+		},
+		{
+			"sections_instructor": "dee, jaclyn;tsui, clement kin ming",
+			"avgMin": 82.86,
+			"failAvg": 0,
+			"yearMax": 2011,
+			"passSum": 21,
+			"idCount": 1
+		},
+		{
+			"sections_instructor": "ellis, shona margaret;ganders, fred r",
+			"avgMin": 78.38,
+			"failAvg": 0,
+			"yearMax": 2007,
+			"passSum": 39,
+			"idCount": 1
+		},
+		{
+			"sections_instructor": "cronk, quentin charles;ellis, shona margaret",
+			"avgMin": 75.95,
+			"failAvg": 0,
+			"yearMax": 2011,
+			"passSum": 38,
+			"idCount": 1
+		},
+		{
+			"sections_instructor": "gooding, rebecca",
+			"avgMin": 84.57,
+			"failAvg": 0,
+			"yearMax": 2011,
+			"passSum": 21,
+			"idCount": 1
+		},
+		{
+			"sections_instructor": "tetzlaff, wolfram",
+			"avgMin": 72.09,
+			"failAvg": 0,
+			"yearMax": 2007,
+			"passSum": 85,
+			"idCount": 1
+		},
+		{
+			"sections_instructor": "weir, laura",
+			"avgMin": 77,
+			"failAvg": 0,
+			"yearMax": 2013,
+			"passSum": 42,
+			"idCount": 1
+		},
+		{
+			"sections_instructor": "warner, adam",
+			"avgMin": 76.88,
+			"failAvg": 0,
+			"yearMax": 2010,
+			"passSum": 32,
+			"idCount": 1
+		},
+		{
+			"sections_instructor": "chen, liane;young, robin",
+			"avgMin": 82.26,
+			"failAvg": 0,
+			"yearMax": 2015,
+			"passSum": 66,
+			"idCount": 1
+		},
+		{
+			"sections_instructor": "ellis, shona margaret;zeiler, kathryn",
+			"avgMin": 75.65,
+			"failAvg": 0,
+			"yearMax": 2014,
+			"passSum": 26,
+			"idCount": 1
+		},
+		{
+			"sections_instructor": "cassidy, alice",
+			"avgMin": 83.83,
+			"failAvg": 0,
+			"yearMax": 2011,
+			"passSum": 35,
+			"idCount": 1
+		},
+		{
+			"sections_instructor": "davies, julian;kion, tracy",
+			"avgMin": 75.32,
+			"failAvg": 0,
+			"yearMax": 2015,
+			"passSum": 49,
+			"idCount": 1
+		},
+		{
+			"sections_instructor": "ganders, fred r;gosline, john",
+			"avgMin": 85.75,
+			"failAvg": 0,
+			"yearMax": 2007,
+			"passSum": 8,
+			"idCount": 1
+		},
+		{
+			"sections_instructor": "milsom, william;tortell, philippe",
+			"avgMin": 79.09,
+			"failAvg": 0,
+			"yearMax": 2011,
+			"passSum": 11,
+			"idCount": 1
+		},
+		{
+			"sections_instructor": "douglas, carl;schulte, patricia",
+			"avgMin": 90.48,
+			"failAvg": 0,
+			"yearMax": 2014,
+			"passSum": 55,
+			"idCount": 1
+		},
+		{
+			"sections_instructor": "harley, christopher;whitton, jeannette",
+			"avgMin": 82.07,
+			"failAvg": 0,
+			"yearMax": 2010,
+			"passSum": 14,
+			"idCount": 1
+		},
+		{
+			"sections_instructor": "schulte, patricia;suttle, curtis",
+			"avgMin": 89.1,
+			"failAvg": 0,
+			"yearMax": 2015,
+			"passSum": 31,
+			"idCount": 1
+		},
+		{
+			"sections_instructor": "goheen, jacob;martone, patrick",
+			"avgMin": 85.92,
+			"failAvg": 0,
+			"yearMax": 2009,
+			"passSum": 13,
+			"idCount": 1
+		},
+		{
+			"sections_instructor": "chowrira, gangamma;jolliffe, peter a;mansfield, shawn;singh, santokh",
+			"avgMin": 73.54,
+			"failAvg": 0,
+			"yearMax": 2007,
+			"passSum": 35,
+			"idCount": 1
+		},
+		{
+			"sections_instructor": "kunst, ljerka;mansfield, shawn;singh, santokh",
+			"avgMin": 70.21,
+			"failAvg": 0,
+			"yearMax": 2011,
+			"passSum": 33,
+			"idCount": 1
+		},
+		{
+			"sections_instructor": "gardner, manuela",
+			"avgMin": 72.11,
+			"failAvg": 0,
+			"yearMax": 2009,
+			"passSum": 102,
+			"idCount": 2
+		},
+		{
+			"sections_instructor": "o'neill, angela;schulte, patricia",
+			"avgMin": 76.89,
+			"failAvg": 0,
+			"yearMax": 2009,
+			"passSum": 205,
+			"idCount": 1
+		},
+		{
+			"sections_instructor": "verhille, christine",
+			"avgMin": 82,
+			"failAvg": 0,
+			"yearMax": 2012,
+			"passSum": 5,
+			"idCount": 1
+		},
+		{
+			"sections_instructor": "trzcinski, mark",
+			"avgMin": 86.1,
+			"failAvg": 0,
+			"yearMax": 2016,
+			"passSum": 39,
+			"idCount": 1
+		},
+		{
+			"sections_instructor": "seneviratne, buddhakoralalage",
+			"avgMin": 79.67,
+			"failAvg": 0,
+			"yearMax": 2009,
+			"passSum": 18,
+			"idCount": 1
+		},
+		{
+			"sections_instructor": "angert, amy;bradfield, gary",
+			"avgMin": 75.12,
+			"failAvg": 0,
+			"yearMax": 2015,
+			"passSum": 63,
+			"idCount": 1
+		},
+		{
+			"sections_instructor": "crutsinger, gregory",
+			"avgMin": 84.48,
+			"failAvg": 0,
+			"yearMax": 2012,
+			"passSum": 21,
+			"idCount": 1
+		},
+		{
+			"sections_instructor": "tseng, michelle",
+			"avgMin": 85.13,
+			"failAvg": 0,
+			"yearMax": 2015,
+			"passSum": 39,
+			"idCount": 1
+		},
+		{
+			"sections_instructor": "taylor, eric",
+			"avgMin": 79.04,
+			"failAvg": 0,
+			"yearMax": 2015,
+			"passSum": 264,
+			"idCount": 2
+		},
+		{
+			"sections_instructor": "jankowski, jill;taylor, eric",
+			"avgMin": 79.02,
+			"failAvg": 0,
+			"yearMax": 2012,
+			"passSum": 57,
+			"idCount": 1
+		},
+		{
+			"sections_instructor": "hodgins, kay",
+			"avgMin": 82.38,
+			"failAvg": 0,
+			"yearMax": 2010,
+			"passSum": 13,
+			"idCount": 1
+		},
+		{
+			"sections_instructor": "gow, jennifer louise",
+			"avgMin": 75.83,
+			"failAvg": 0,
+			"yearMax": 2007,
+			"passSum": 18,
+			"idCount": 1
+		},
+		{
+			"sections_instructor": "schluter, dolph",
+			"avgMin": 74.72,
+			"failAvg": 0,
+			"yearMax": 2014,
+			"passSum": 167,
+			"idCount": 2
+		},
+		{
+			"sections_instructor": "vincent, amanda",
+			"avgMin": 79.4,
+			"failAvg": 0,
+			"yearMax": 2015,
+			"passSum": 70,
+			"idCount": 1
+		},
+		{
+			"sections_instructor": "ellis, brian;kronstad, james;li, xin",
+			"avgMin": 74.63,
+			"failAvg": 0,
+			"yearMax": 2007,
+			"passSum": 27,
+			"idCount": 1
+		},
+		{
+			"sections_instructor": "kronstad, james",
+			"avgMin": 77.3,
+			"failAvg": 0,
+			"yearMax": 2016,
+			"passSum": 74,
+			"idCount": 1
+		},
+		{
+			"sections_instructor": "gosline, john;shadwick, robert edward",
+			"avgMin": 79.5,
+			"failAvg": 0,
+			"yearMax": 2007,
+			"passSum": 10,
+			"idCount": 1
+		},
+		{
+			"sections_instructor": "heath, joel",
+			"avgMin": 76.86,
+			"failAvg": 0,
+			"yearMax": 2010,
+			"passSum": 35,
+			"idCount": 1
+		},
+		{
+			"sections_instructor": "wasteneys, geoff",
+			"avgMin": 83.5,
+			"failAvg": 0,
+			"yearMax": 2015,
+			"passSum": 51,
+			"idCount": 2
+		},
+		{
+			"sections_instructor": "ritland, kermit",
+			"avgMin": 76.09,
+			"failAvg": 0,
+			"yearMax": 2011,
+			"passSum": 38,
+			"idCount": 1
+		},
+		{
+			"sections_instructor": "adams, keith;lee, jae-hyeok",
+			"avgMin": 75.75,
+			"failAvg": 0,
+			"yearMax": 2014,
+			"passSum": 24,
+			"idCount": 1
+		},
+		{
+			"sections_instructor": "chowrira, gangamma;lund, steven",
+			"avgMin": 77.2,
+			"failAvg": 0,
+			"yearMax": 2010,
+			"passSum": 25,
+			"idCount": 1
+		},
+		{
+			"sections_instructor": "lee, jae-hyeok",
+			"avgMin": 82.21,
+			"failAvg": 0,
+			"yearMax": 2015,
+			"passSum": 33,
+			"idCount": 1
+		},
+		{
+			"sections_instructor": "lund, steven",
+			"avgMin": 73.93,
+			"failAvg": 0,
+			"yearMax": 2009,
+			"passSum": 28,
+			"idCount": 1
+		},
+		{
+			"sections_instructor": "ng, david",
+			"avgMin": 84.4,
+			"failAvg": 0,
+			"yearMax": 2016,
+			"passSum": 75,
+			"idCount": 1
+		},
+		{
+			"sections_instructor": "fox, joanne alison",
+			"avgMin": 84.43,
+			"failAvg": 0,
+			"yearMax": 2010,
+			"passSum": 7,
+			"idCount": 1
+		},
+		{
+			"sections_instructor": "oser, scott",
+			"avgMin": 77.75,
+			"failAvg": 0,
+			"yearMax": 2015,
+			"passSum": 44,
+			"idCount": 1
+		},
+		{
+			"sections_instructor": "matsuuchi, linda",
+			"avgMin": 81.29,
+			"failAvg": 0,
+			"yearMax": 2007,
+			"passSum": 50,
+			"idCount": 2
+		},
+		{
+			"sections_instructor": "pante, nelly",
+			"avgMin": 74.75,
+			"failAvg": 0,
+			"yearMax": 2016,
+			"passSum": 154,
+			"idCount": 1
+		},
+		{
+			"sections_instructor": "abraham, ninan",
+			"avgMin": 78.69,
+			"failAvg": 0,
+			"yearMax": 2016,
+			"passSum": 75,
+			"idCount": 2
+		},
+		{
+			"sections_instructor": "graves, marcia;pante, nelly",
+			"avgMin": 75.45,
+			"failAvg": 0,
+			"yearMax": 2009,
+			"passSum": 22,
+			"idCount": 1
+		},
+		{
+			"sections_instructor": "berger, james;tortell, philippe",
+			"avgMin": 81.33,
+			"failAvg": 0,
+			"yearMax": 2009,
+			"passSum": 22,
+			"idCount": 1
+		},
+		{
+			"sections_instructor": "taylor, eric;tortell, philippe",
+			"avgMin": 81.93,
+			"failAvg": 0,
+			"yearMax": 2012,
+			"passSum": 28,
+			"idCount": 1
+		},
+		{
+			"sections_instructor": "moerman, donald;samuels, anne lacey",
+			"avgMin": 85.41,
+			"failAvg": 0,
+			"yearMax": 2014,
+			"passSum": 32,
+			"idCount": 1
+		},
+		{
+			"sections_instructor": "taylor, eric;zeiler, kathryn",
+			"avgMin": 84,
+			"failAvg": 0,
+			"yearMax": 2010,
+			"passSum": 17,
+			"idCount": 1
+		},
+		{
+			"sections_instructor": "samuels, anne lacey;taylor, eric",
+			"avgMin": 85.44,
+			"failAvg": 0,
+			"yearMax": 2015,
+			"passSum": 48,
+			"idCount": 1
+		},
+		{
+			"sections_instructor": "blake, robert wm;ganders, fred r",
+			"avgMin": 89.3,
+			"failAvg": 0,
+			"yearMax": 2010,
+			"passSum": 40,
+			"idCount": 1
+		},
+		{
+			"sections_instructor": "dhillon, rashpal singh",
+			"avgMin": 83.62,
+			"failAvg": 0,
+			"yearMax": 2012,
+			"passSum": 13,
+			"idCount": 1
+		},
+		{
+			"sections_instructor": "farrell, anthony",
+			"avgMin": 81.75,
+			"failAvg": 0,
+			"yearMax": 2009,
+			"passSum": 16,
+			"idCount": 1
+		},
+		{
+			"sections_instructor": "auld, vanessa",
+			"avgMin": 77.9,
+			"failAvg": 0,
+			"yearMax": 2014,
+			"passSum": 222,
+			"idCount": 3
+		},
+		{
+			"sections_instructor": "hulme, oliver",
+			"avgMin": 77.97,
+			"failAvg": 0,
+			"yearMax": 2010,
+			"passSum": 93,
+			"idCount": 1
+		},
+		{
+			"sections_instructor": "gaudet, andrew;ramer, leanne",
+			"avgMin": 79.27,
+			"failAvg": 0,
+			"yearMax": 2007,
+			"passSum": 83,
+			"idCount": 1
+		},
+		{
+			"sections_instructor": "gaudet, andrew",
+			"avgMin": 77.95,
+			"failAvg": 0,
+			"yearMax": 2010,
+			"passSum": 44,
+			"idCount": 1
+		},
+		{
+			"sections_instructor": "gaudet, andrew;ramer, matthew",
+			"avgMin": 82.12,
+			"failAvg": 0,
+			"yearMax": 2009,
+			"passSum": 41,
+			"idCount": 1
+		},
+		{
+			"sections_instructor": "altshuler, douglas;gordon, michael",
+			"avgMin": 78.95,
+			"failAvg": 0,
+			"yearMax": 2015,
+			"passSum": 56,
+			"idCount": 1
+		},
+		{
+			"sections_instructor": "bohlmann, jorg",
+			"avgMin": 85.93,
+			"failAvg": 0,
+			"yearMax": 2015,
+			"passSum": 216,
+			"idCount": 1
+		},
+		{
+			"sections_instructor": "viveiros, ryan",
+			"avgMin": 74.61,
+			"failAvg": 0,
+			"yearMax": 2012,
+			"passSum": 51,
+			"idCount": 1
+		},
+		{
+			"sections_instructor": "moerman, donald",
+			"avgMin": 74.62,
+			"failAvg": 0,
+			"yearMax": 2009,
+			"passSum": 24,
+			"idCount": 1
+		},
+		{
+			"sections_instructor": "mizumoto, kota",
+			"avgMin": 92.36,
+			"failAvg": 0,
+			"yearMax": 2015,
+			"passSum": 11,
+			"idCount": 1
+		},
+		{
+			"sections_instructor": "otto, sarah;whitlock, michael",
+			"avgMin": 84.38,
+			"failAvg": 0,
+			"yearMax": 2007,
+			"passSum": 8,
+			"idCount": 1
+		},
+		{
+			"sections_instructor": "berger, james;rosenberg, ellen",
+			"avgMin": 82.43,
+			"failAvg": 0,
+			"yearMax": 2007,
+			"passSum": 7,
+			"idCount": 1
+		},
+		{
+			"sections_instructor": "chowrira, gangamma;nomme, kathy margaret;samuels, anne lacey",
+			"avgMin": 83.89,
+			"failAvg": 0,
+			"yearMax": 2011,
+			"passSum": 9,
+			"idCount": 1
+		},
+		{
+			"sections_instructor": "chowrira, gangamma;samuels, anne lacey",
+			"avgMin": 88.83,
+			"failAvg": 0,
+			"yearMax": 2015,
+			"passSum": 6,
+			"idCount": 1
+		},
+		{
+			"sections_instructor": "berger, james;nomme, kathy margaret;samuels, anne lacey",
+			"avgMin": 84,
+			"failAvg": 0,
+			"yearMax": 2013,
+			"passSum": 8,
+			"idCount": 1
+		},
+		{
+			"sections_instructor": "birol, gulnur;rosenberg, ellen;samuels, anne lacey",
+			"avgMin": 86,
+			"failAvg": 0,
+			"yearMax": 2009,
+			"passSum": 9,
+			"idCount": 1
+		},
+		{
+			"sections_instructor": "akhtar, yasmin",
+			"avgMin": 71.96,
+			"failAvg": 0.11,
+			"yearMax": 2015,
+			"passSum": 576,
+			"idCount": 2
+		},
+		{
+			"sections_instructor": "harley, christopher",
+			"avgMin": 78.23,
+			"failAvg": 0.13,
+			"yearMax": 2015,
+			"passSum": 216,
+			"idCount": 2
+		},
+		{
+			"sections_instructor": "keeling, naomi",
+			"avgMin": 79.69,
+			"failAvg": 0.14,
+			"yearMax": 2016,
+			"passSum": 206,
+			"idCount": 1
+		},
+		{
+			"sections_instructor": "aviles, leticia",
+			"avgMin": 78.28,
+			"failAvg": 0.17,
+			"yearMax": 2015,
+			"passSum": 317,
+			"idCount": 1
+		},
+		{
+			"sections_instructor": "adams, keith",
+			"avgMin": 75.55,
+			"failAvg": 0.18,
+			"yearMax": 2015,
+			"passSum": 288,
+			"idCount": 2
+		},
+		{
+			"sections_instructor": "close, david",
+			"avgMin": 76.33,
+			"failAvg": 0.2,
+			"yearMax": 2013,
+			"passSum": 351,
+			"idCount": 1
+		},
+		{
+			"sections_instructor": "ramer, matthew",
+			"avgMin": 75.6,
+			"failAvg": 0.2,
+			"yearMax": 2016,
+			"passSum": 225,
+			"idCount": 1
+		},
+		{
+			"sections_instructor": "davies, julian",
+			"avgMin": 73.46,
+			"failAvg": 0.25,
+			"yearMax": 2013,
+			"passSum": 96,
+			"idCount": 1
+		},
+		{
+			"sections_instructor": "shadwick, robert edward",
+			"avgMin": 79.08,
+			"failAvg": 0.25,
+			"yearMax": 2015,
+			"passSum": 78,
+			"idCount": 1
+		},
+		{
+			"sections_instructor": "martone, patrick",
+			"avgMin": 73.04,
+			"failAvg": 0.33,
+			"yearMax": 2015,
+			"passSum": 134,
+			"idCount": 1
+		},
+		{
+			"sections_instructor": "jankowski, jill",
+			"avgMin": 81.67,
+			"failAvg": 0.33,
+			"yearMax": 2015,
+			"passSum": 195,
+			"idCount": 1
+		},
+		{
+			"sections_instructor": "vellend, mark",
+			"avgMin": 74.83,
+			"failAvg": 0.33,
+			"yearMax": 2010,
+			"passSum": 153,
+			"idCount": 1
+		},
+		{
+			"sections_instructor": "brauner, colin",
+			"avgMin": 72.87,
+			"failAvg": 0.33,
+			"yearMax": 2016,
+			"passSum": 665,
+			"idCount": 2
+		},
+		{
+			"sections_instructor": "gordon, michael",
+			"avgMin": 74.85,
+			"failAvg": 0.33,
+			"yearMax": 2016,
+			"passSum": 551,
+			"idCount": 1
+		},
+		{
+			"sections_instructor": "ellis, shona margaret",
+			"avgMin": 70.68,
+			"failAvg": 0.38,
+			"yearMax": 2015,
+			"passSum": 576,
+			"idCount": 5
+		},
+		{
+			"sections_instructor": "leander, brian",
+			"avgMin": 75.69,
+			"failAvg": 0.4,
+			"yearMax": 2016,
+			"passSum": 396,
+			"idCount": 2
+		},
+		{
+			"sections_instructor": "otto, sarah",
+			"avgMin": 79.79,
+			"failAvg": 0.43,
+			"yearMax": 2015,
+			"passSum": 259,
+			"idCount": 1
+		},
+		{
+			"sections_instructor": "pauly, daniel",
+			"avgMin": 76.32,
+			"failAvg": 0.44,
+			"yearMax": 2015,
+			"passSum": 190,
+			"idCount": 2
+		},
+		{
+			"sections_instructor": "bradfield, gary;crutsinger, gregory;goodey, wayne",
+			"avgMin": 74.23,
+			"failAvg": 0.5,
+			"yearMax": 2011,
+			"passSum": 169,
+			"idCount": 1
+		},
+		{
+			"sections_instructor": "cronk, quentin charles",
+			"avgMin": 76.25,
+			"failAvg": 0.5,
+			"yearMax": 2015,
+			"passSum": 189,
+			"idCount": 2
+		},
+		{
+			"sections_instructor": "bystriansky, jason",
+			"avgMin": 78.4,
+			"failAvg": 0.5,
+			"yearMax": 2010,
+			"passSum": 63,
+			"idCount": 2
+		},
+		{
+			"sections_instructor": "hammill, edd",
+			"avgMin": 77.64,
+			"failAvg": 0.5,
+			"yearMax": 2011,
+			"passSum": 31,
+			"idCount": 1
+		},
+		{
+			"sections_instructor": "rieseberg, loren",
+			"avgMin": 74.64,
+			"failAvg": 0.5,
+			"yearMax": 2015,
+			"passSum": 72,
+			"idCount": 1
+		},
+		{
+			"sections_instructor": "maddison, wayne",
+			"avgMin": 81.06,
+			"failAvg": 0.5,
+			"yearMax": 2014,
+			"passSum": 127,
+			"idCount": 1
+		},
+		{
+			"sections_instructor": "kronstad, james;li, xin",
+			"avgMin": 80.12,
+			"failAvg": 0.5,
+			"yearMax": 2011,
+			"passSum": 39,
+			"idCount": 1
+		},
+		{
+			"sections_instructor": "brink, deidre l.",
+			"avgMin": 86.12,
+			"failAvg": 0.5,
+			"yearMax": 2010,
+			"passSum": 83,
+			"idCount": 2
+		},
+		{
+			"sections_instructor": "rodela, tamara",
+			"avgMin": 76.6,
+			"failAvg": 0.5,
+			"yearMax": 2015,
+			"passSum": 87,
+			"idCount": 1
+		},
+		{
+			"sections_instructor": "steeves, john",
+			"avgMin": 74.57,
+			"failAvg": 0.5,
+			"yearMax": 2015,
+			"passSum": 426,
+			"idCount": 1
+		},
+		{
+			"sections_instructor": "li, xin",
+			"avgMin": 74.07,
+			"failAvg": 0.6,
+			"yearMax": 2015,
+			"passSum": 99,
+			"idCount": 2
+		},
+		{
+			"sections_instructor": "brock, hugh",
+			"avgMin": 68.7,
+			"failAvg": 0.67,
+			"yearMax": 2011,
+			"passSum": 229,
+			"idCount": 2
+		},
+		{
+			"sections_instructor": "chen, liane;hinze, ehleen",
+			"avgMin": 79.5,
+			"failAvg": 0.67,
+			"yearMax": 2015,
+			"passSum": 199,
+			"idCount": 1
+		},
+		{
+			"sections_instructor": "lacombe, agnes",
+			"avgMin": 73.09,
+			"failAvg": 0.68,
+			"yearMax": 2015,
+			"passSum": 1897,
+			"idCount": 2
+		},
+		{
+			"sections_instructor": "richards, jeffrey",
+			"avgMin": 74.72,
+			"failAvg": 0.71,
+			"yearMax": 2015,
+			"passSum": 323,
+			"idCount": 2
+		},
+		{
+			"sections_instructor": "pollock, carol;sun, chin",
+			"avgMin": 69.48,
+			"failAvg": 0.95,
+			"yearMax": 2012,
+			"passSum": 6045,
+			"idCount": 1
+		},
+		{
+			"sections_instructor": "bole, gregory michael;pollock, carol",
+			"avgMin": 73.65,
+			"failAvg": 1,
+			"yearMax": 2007,
+			"passSum": 181,
+			"idCount": 1
+		},
+		{
+			"sections_instructor": "bole, gregory michael;pollock, carol;sun, chin",
+			"avgMin": 72.83,
+			"failAvg": 1,
+			"yearMax": 2009,
+			"passSum": 70,
+			"idCount": 1
+		},
+		{
+			"sections_instructor": "keeling, patrick john;saldarriaga, juan",
+			"avgMin": 73.64,
+			"failAvg": 1,
+			"yearMax": 2015,
+			"passSum": 46,
+			"idCount": 1
+		},
+		{
+			"sections_instructor": "fung, charissa;moussavi, maryam;norman, lynn",
+			"avgMin": 75.82,
+			"failAvg": 1,
+			"yearMax": 2011,
+			"passSum": 100,
+			"idCount": 1
+		},
+		{
+			"sections_instructor": "angert, amy;bradfield, gary;goodey, wayne;o'connor, mary",
+			"avgMin": 71,
+			"failAvg": 1,
+			"yearMax": 2014,
+			"passSum": 118,
+			"idCount": 1
+		},
+		{
+			"sections_instructor": "stopps, gregory j",
+			"avgMin": 70.83,
+			"failAvg": 1,
+			"yearMax": 2011,
+			"passSum": 39,
+			"idCount": 1
+		},
+		{
+			"sections_instructor": "roskams, angela jane",
+			"avgMin": 74.78,
+			"failAvg": 1,
+			"yearMax": 2013,
+			"passSum": 225,
+			"idCount": 2
+		},
+		{
+			"sections_instructor": "beck, samantha;tetzlaff, wolfram",
+			"avgMin": 75.75,
+			"failAvg": 1,
+			"yearMax": 2009,
+			"passSum": 72,
+			"idCount": 1
+		},
+		{
+			"sections_instructor": "bole, gregory michael;draghi, jeremy",
+			"avgMin": 72.68,
+			"failAvg": 1,
+			"yearMax": 2014,
+			"passSum": 211,
+			"idCount": 1
+		},
+		{
+			"sections_instructor": "davies, julian;sibley, jennifer",
+			"avgMin": 74.39,
+			"failAvg": 1,
+			"yearMax": 2009,
+			"passSum": 35,
+			"idCount": 1
+		},
+		{
+			"sections_instructor": "chen, jin-gui;singh, santokh;wasteneys, geoff",
+			"avgMin": 72.37,
+			"failAvg": 1,
+			"yearMax": 2007,
+			"passSum": 42,
+			"idCount": 1
+		},
+		{
+			"sections_instructor": "cooke, james;lacombe, agnes",
+			"avgMin": 74.98,
+			"failAvg": 1,
+			"yearMax": 2014,
+			"passSum": 138,
+			"idCount": 2
+		},
+		{
+			"sections_instructor": "hall, hardy",
+			"avgMin": 75.6,
+			"failAvg": 1,
+			"yearMax": 2010,
+			"passSum": 88,
+			"idCount": 1
+		},
+		{
+			"sections_instructor": "brauner, colin;bystriansky, jason",
+			"avgMin": 73.67,
+			"failAvg": 1,
+			"yearMax": 2009,
+			"passSum": 165,
+			"idCount": 1
+		},
+		{
+			"sections_instructor": "lavallee, susanne",
+			"avgMin": 82.85,
+			"failAvg": 1,
+			"yearMax": 2007,
+			"passSum": 19,
+			"idCount": 1
+		},
+		{
+			"sections_instructor": "mee, jonathan alan",
+			"avgMin": 78.26,
+			"failAvg": 1,
+			"yearMax": 2011,
+			"passSum": 108,
+			"idCount": 1
+		},
+		{
+			"sections_instructor": "brodie, jedediah",
+			"avgMin": 82.71,
+			"failAvg": 1,
+			"yearMax": 2012,
+			"passSum": 58,
+			"idCount": 1
+		},
+		{
+			"sections_instructor": "gonzalez torres, luis",
+			"avgMin": 79.13,
+			"failAvg": 1,
+			"yearMax": 2015,
+			"passSum": 45,
+			"idCount": 1
+		},
+		{
+			"sections_instructor": "lee, christopher",
+			"avgMin": 75.54,
+			"failAvg": 1,
+			"yearMax": 2015,
+			"passSum": 23,
+			"idCount": 1
+		},
+		{
+			"sections_instructor": "moreno geraldes, armando j",
+			"avgMin": 70.54,
+			"failAvg": 1,
+			"yearMax": 2012,
+			"passSum": 44,
+			"idCount": 1
+		},
+		{
+			"sections_instructor": "moreno geraldes, armando",
+			"avgMin": 73.53,
+			"failAvg": 1,
+			"yearMax": 2016,
+			"passSum": 29,
+			"idCount": 1
+		},
+		{
+			"sections_instructor": "cafferty, patrick;padash-barmchi, mojgan",
+			"avgMin": 78.95,
+			"failAvg": 1,
+			"yearMax": 2010,
+			"passSum": 36,
+			"idCount": 1
+		},
+		{
+			"sections_instructor": "cafferty, patrick;westendorf, kathryn ann",
+			"avgMin": 79.54,
+			"failAvg": 1,
+			"yearMax": 2009,
+			"passSum": 40,
+			"idCount": 1
+		},
+		{
+			"sections_instructor": "zeiler, kathryn",
+			"avgMin": 68.45,
+			"failAvg": 1.11,
+			"yearMax": 2015,
+			"passSum": 513,
+			"idCount": 2
+		},
+		{
+			"sections_instructor": "haughn, george;kunst, ljerka;li, xin",
+			"avgMin": 66.67,
+			"failAvg": 1.4,
+			"yearMax": 2012,
+			"passSum": 124,
+			"idCount": 1
+		},
+		{
+			"sections_instructor": "klenz, jennifer;mcdonnell, lisa",
+			"avgMin": 72.09,
+			"failAvg": 1.5,
+			"yearMax": 2014,
+			"passSum": 116,
+			"idCount": 1
+		},
+		{
+			"sections_instructor": "adams, keith;bole, gregory michael;whitton, jeannette",
+			"avgMin": 72.65,
+			"failAvg": 1.5,
+			"yearMax": 2012,
+			"passSum": 308,
+			"idCount": 1
+		},
+		{
+			"sections_instructor": "kunst, ljerka;mansfield, shawn",
+			"avgMin": 69.6,
+			"failAvg": 1.5,
+			"yearMax": 2010,
+			"passSum": 76,
+			"idCount": 1
+		},
+		{
+			"sections_instructor": "chen, jin-gui;wasteneys, geoff",
+			"avgMin": 73.51,
+			"failAvg": 1.5,
+			"yearMax": 2009,
+			"passSum": 222,
+			"idCount": 1
+		},
+		{
+			"sections_instructor": "berezowsky, craig m s",
+			"avgMin": 64.57,
+			"failAvg": 1.53,
+			"yearMax": 2016,
+			"passSum": 717,
+			"idCount": 2
+		},
+		{
+			"sections_instructor": "singh, santokh;wasteneys, geoff",
+			"avgMin": 69.5,
+			"failAvg": 1.67,
+			"yearMax": 2012,
+			"passSum": 93,
+			"idCount": 1
+		},
+		{
+			"sections_instructor": "klenz, jennifer",
+			"avgMin": 69.25,
+			"failAvg": 1.82,
+			"yearMax": 2015,
+			"passSum": 1059,
+			"idCount": 3
+		},
+		{
+			"sections_instructor": "whitlock, michael",
+			"avgMin": 75.92,
+			"failAvg": 1.82,
+			"yearMax": 2015,
+			"passSum": 1555,
+			"idCount": 3
+		},
+		{
+			"sections_instructor": "bradfield, gary;goodey, wayne;o'connor, mary",
+			"avgMin": 70.66,
+			"failAvg": 1.83,
+			"yearMax": 2015,
+			"passSum": 537,
+			"idCount": 1
+		},
+		{
+			"sections_instructor": "blake, robert wm",
+			"avgMin": 69.73,
+			"failAvg": 2,
+			"yearMax": 2011,
+			"passSum": 1367,
+			"idCount": 2
+		},
+		{
+			"sections_instructor": "kalas, pamela;nomme, kathy margaret;sun, chin",
+			"avgMin": 80.34,
+			"failAvg": 2,
+			"yearMax": 2015,
+			"passSum": 544,
+			"idCount": 1
+		},
+		{
+			"sections_instructor": "couch, brett;germano, bernardita;kalas, pamela;kopp, christopher;moussavi, maryam;nomme, kathy margaret;norman, lynn;sun, chin",
+			"avgMin": 81.42,
+			"failAvg": 2,
+			"yearMax": 2015,
+			"passSum": 833,
+			"idCount": 1
+		},
+		{
+			"sections_instructor": "chowrira, gangamma;taylor, jared",
+			"avgMin": 75.45,
+			"failAvg": 2,
+			"yearMax": 2007,
+			"passSum": 156,
+			"idCount": 1
+		},
+		{
+			"sections_instructor": "couch, brett;ellis, shona margaret;hawkes, michael",
+			"avgMin": 70.46,
+			"failAvg": 2,
+			"yearMax": 2011,
+			"passSum": 82,
+			"idCount": 1
+		},
+		{
+			"sections_instructor": "berbee, mary;couch, brett;hawkes, michael",
+			"avgMin": 71.31,
+			"failAvg": 2,
+			"yearMax": 2012,
+			"passSum": 87,
+			"idCount": 1
+		},
+		{
+			"sections_instructor": "goodey, wayne;hammill, edd",
+			"avgMin": 74.29,
+			"failAvg": 2,
+			"yearMax": 2011,
+			"passSum": 46,
+			"idCount": 1
+		},
+		{
+			"sections_instructor": "ally, dilara;whitton, jeannette",
+			"avgMin": 72.12,
+			"failAvg": 2,
+			"yearMax": 2007,
+			"passSum": 167,
+			"idCount": 1
+		},
+		{
+			"sections_instructor": "bole, gregory michael;weir, laura",
+			"avgMin": 73.17,
+			"failAvg": 2,
+			"yearMax": 2013,
+			"passSum": 263,
+			"idCount": 1
+		},
+		{
+			"sections_instructor": "sack, fred;singh, santokh",
+			"avgMin": 68.65,
+			"failAvg": 2,
+			"yearMax": 2010,
+			"passSum": 38,
+			"idCount": 1
+		},
+		{
+			"sections_instructor": "rosado rey, abel;singh, santokh",
+			"avgMin": 70.3,
+			"failAvg": 2,
+			"yearMax": 2015,
+			"passSum": 67,
+			"idCount": 1
+		},
+		{
+			"sections_instructor": "schulte, patricia",
+			"avgMin": 74.52,
+			"failAvg": 2,
+			"yearMax": 2007,
+			"passSum": 190,
+			"idCount": 1
+		},
+		{
+			"sections_instructor": "altshuler, douglas",
+			"avgMin": 76.49,
+			"failAvg": 2,
+			"yearMax": 2015,
+			"passSum": 811,
+			"idCount": 1
+		},
+		{
+			"sections_instructor": "hansen, malin",
+			"avgMin": 79.21,
+			"failAvg": 2,
+			"yearMax": 2013,
+			"passSum": 51,
+			"idCount": 1
+		},
+		{
+			"sections_instructor": "haughn, george;kunst, ljerka;zhang, yuelin",
+			"avgMin": 70.29,
+			"failAvg": 2,
+			"yearMax": 2015,
+			"passSum": 41,
+			"idCount": 1
+		},
+		{
+			"sections_instructor": "whitton, jeannette",
+			"avgMin": 68.43,
+			"failAvg": 2.33,
+			"yearMax": 2014,
+			"passSum": 259,
+			"idCount": 3
+		},
+		{
+			"sections_instructor": "irwin, darren",
+			"avgMin": 74.1,
+			"failAvg": 2.38,
+			"yearMax": 2016,
+			"passSum": 1069,
+			"idCount": 3
+		},
+		{
+			"sections_instructor": "pollock, carol",
+			"avgMin": 65.94,
+			"failAvg": 2.44,
+			"yearMax": 2016,
+			"passSum": 2657,
+			"idCount": 3
+		},
+		{
+			"sections_instructor": "moussavi, maryam",
+			"avgMin": 71.45,
+			"failAvg": 2.5,
+			"yearMax": 2016,
+			"passSum": 503,
+			"idCount": 2
+		},
+		{
+			"sections_instructor": "bole, gregory michael;whitton, jeannette",
+			"avgMin": 69.7,
+			"failAvg": 2.5,
+			"yearMax": 2015,
+			"passSum": 339,
+			"idCount": 1
+		},
+		{
+			"sections_instructor": "maddison, wayne;whitton, jeannette",
+			"avgMin": 73.61,
+			"failAvg": 2.5,
+			"yearMax": 2015,
+			"passSum": 167,
+			"idCount": 1
+		},
+		{
+			"sections_instructor": "brauner, colin;farrell, anthony",
+			"avgMin": 67.5,
+			"failAvg": 2.5,
+			"yearMax": 2012,
+			"passSum": 210,
+			"idCount": 2
+		},
+		{
+			"sections_instructor": "berger, james",
+			"avgMin": 61.68,
+			"failAvg": 2.71,
+			"yearMax": 2010,
+			"passSum": 126,
+			"idCount": 1
+		},
+		{
+			"sections_instructor": "kalas, pamela;klenz, jennifer",
+			"avgMin": 77.74,
+			"failAvg": 3,
+			"yearMax": 2012,
+			"passSum": 163,
+			"idCount": 2
+		},
+		{
+			"sections_instructor": "berbee, mary;couch, brett;de wreede, robert",
+			"avgMin": 68.87,
+			"failAvg": 3,
+			"yearMax": 2016,
+			"passSum": 186,
+			"idCount": 1
+		},
+		{
+			"sections_instructor": "de wreede, robert",
+			"avgMin": 68.57,
+			"failAvg": 3,
+			"yearMax": 2014,
+			"passSum": 168,
+			"idCount": 1
+		},
+		{
+			"sections_instructor": "matthews, philip",
+			"avgMin": 76.36,
+			"failAvg": 3,
+			"yearMax": 2015,
+			"passSum": 477,
+			"idCount": 1
+		},
+		{
+			"sections_instructor": "upadhyaya, mahesh",
+			"avgMin": 65.24,
+			"failAvg": 3.17,
+			"yearMax": 2015,
+			"passSum": 213,
+			"idCount": 1
+		},
+		{
+			"sections_instructor": "srivastava, diane",
+			"avgMin": 70.01,
+			"failAvg": 3.4,
+			"yearMax": 2015,
+			"passSum": 353,
+			"idCount": 2
+		},
+		{
+			"sections_instructor": "graves, marcia;zeiler, kathryn",
+			"avgMin": 77.61,
+			"failAvg": 3.5,
+			"yearMax": 2015,
+			"passSum": 348,
+			"idCount": 2
+		},
+		{
+			"sections_instructor": "mcintyre, gordon",
+			"avgMin": 70.48,
+			"failAvg": 3.5,
+			"yearMax": 2014,
+			"passSum": 397,
+			"idCount": 1
+		},
+		{
+			"sections_instructor": "de wreede, robert;martone, patrick",
+			"avgMin": 69.67,
+			"failAvg": 3.5,
+			"yearMax": 2011,
+			"passSum": 95,
+			"idCount": 1
+		},
+		{
+			"sections_instructor": "mansfield, shawn",
+			"avgMin": 66.91,
+			"failAvg": 3.5,
+			"yearMax": 2014,
+			"passSum": 101,
+			"idCount": 1
+		},
+		{
+			"sections_instructor": "singh, santokh",
+			"avgMin": 67.86,
+			"failAvg": 3.56,
+			"yearMax": 2015,
+			"passSum": 1011,
+			"idCount": 4
+		},
+		{
+			"sections_instructor": "savage, ken",
+			"avgMin": 56.42,
+			"failAvg": 3.83,
+			"yearMax": 2013,
+			"passSum": 1322,
+			"idCount": 5
+		},
+		{
+			"sections_instructor": "harris, robert",
+			"avgMin": 63,
+			"failAvg": 3.9,
+			"yearMax": 2015,
+			"passSum": 2096,
+			"idCount": 4
+		},
+		{
+			"sections_instructor": "norman, lynn",
+			"avgMin": 72.46,
+			"failAvg": 4,
+			"yearMax": 2011,
+			"passSum": 207,
+			"idCount": 1
+		},
+		{
+			"sections_instructor": "barker, megan",
+			"avgMin": 79.02,
+			"failAvg": 4,
+			"yearMax": 2015,
+			"passSum": 295,
+			"idCount": 1
+		},
+		{
+			"sections_instructor": "parfrey, laura",
+			"avgMin": 75.36,
+			"failAvg": 4,
+			"yearMax": 2014,
+			"passSum": 203,
+			"idCount": 1
+		},
+		{
+			"sections_instructor": "parfrey, laura;pollock, carol",
+			"avgMin": 71.96,
+			"failAvg": 4,
+			"yearMax": 2013,
+			"passSum": 207,
+			"idCount": 1
+		},
+		{
+			"sections_instructor": "berbee, mary;hawkes, michael",
+			"avgMin": 70.12,
+			"failAvg": 4,
+			"yearMax": 2013,
+			"passSum": 73,
+			"idCount": 1
+		},
+		{
+			"sections_instructor": "ellis, shona margaret;graham, sean",
+			"avgMin": 69.48,
+			"failAvg": 4,
+			"yearMax": 2015,
+			"passSum": 474,
+			"idCount": 1
+		},
+		{
+			"sections_instructor": "berezowsky, craig m s;redfield, rosemary",
+			"avgMin": 73.15,
+			"failAvg": 4,
+			"yearMax": 2014,
+			"passSum": 240,
+			"idCount": 1
+		},
+		{
+			"sections_instructor": "veen, thor",
+			"avgMin": 76.97,
+			"failAvg": 4,
+			"yearMax": 2015,
+			"passSum": 241,
+			"idCount": 2
+		},
+		{
+			"sections_instructor": "bradfield, gary;goodey, wayne",
+			"avgMin": 68.42,
+			"failAvg": 4,
+			"yearMax": 2009,
+			"passSum": 204,
+			"idCount": 1
+		},
+		{
+			"sections_instructor": "o'neill, angela",
+			"avgMin": 70.24,
+			"failAvg": 4.25,
+			"yearMax": 2015,
+			"passSum": 1399,
+			"idCount": 2
+		},
+		{
+			"sections_instructor": "farrell, anthony;rosen, david",
+			"avgMin": 67.55,
+			"failAvg": 4.25,
+			"yearMax": 2015,
+			"passSum": 665,
+			"idCount": 1
+		},
+		{
+			"sections_instructor": "jeffery, erica",
+			"avgMin": 77.67,
+			"failAvg": 4.5,
+			"yearMax": 2015,
+			"passSum": 425,
+			"idCount": 1
+		},
+		{
+			"sections_instructor": "lee, jae-hyeok;schulte, patricia",
+			"avgMin": 72.01,
+			"failAvg": 4.5,
+			"yearMax": 2012,
+			"passSum": 911,
+			"idCount": 1
+		},
+		{
+			"sections_instructor": "goodey, wayne",
+			"avgMin": 65.15,
+			"failAvg": 4.62,
+			"yearMax": 2015,
+			"passSum": 1220,
+			"idCount": 4
+		},
+		{
+			"sections_instructor": "mansfield, shawn;singh, santokh",
+			"avgMin": 64.71,
+			"failAvg": 4.67,
+			"yearMax": 2016,
+			"passSum": 149,
+			"idCount": 1
+		},
+		{
+			"sections_instructor": "barker, megan;hinze, ehleen",
+			"avgMin": 76.31,
+			"failAvg": 5,
+			"yearMax": 2014,
+			"passSum": 175,
+			"idCount": 1
+		},
+		{
+			"sections_instructor": "kopp, christopher",
+			"avgMin": 67.2,
+			"failAvg": 5,
+			"yearMax": 2015,
+			"passSum": 295,
+			"idCount": 2
+		},
+		{
+			"sections_instructor": "macfadyen, leah",
+			"avgMin": 55.96,
+			"failAvg": 5,
+			"yearMax": 2007,
+			"passSum": 21,
+			"idCount": 1
+		},
+		{
+			"sections_instructor": "richards, jeffrey;taylor, jared",
+			"avgMin": 72.02,
+			"failAvg": 5,
+			"yearMax": 2007,
+			"passSum": 182,
+			"idCount": 1
+		},
+		{
+			"sections_instructor": "ellis, shona margaret;graham, sean;sack, fred",
+			"avgMin": 70.76,
+			"failAvg": 5,
+			"yearMax": 2007,
+			"passSum": 161,
+			"idCount": 1
+		},
+		{
+			"sections_instructor": "bole, gregory michael;keeling, naomi;whitton, jeannette",
+			"avgMin": 69.47,
+			"failAvg": 5,
+			"yearMax": 2011,
+			"passSum": 389,
+			"idCount": 1
+		},
+		{
+			"sections_instructor": "keeling, naomi;whitton, jeannette",
+			"avgMin": 72.48,
+			"failAvg": 5,
+			"yearMax": 2013,
+			"passSum": 185,
+			"idCount": 1
+		},
+		{
+			"sections_instructor": "cooke, james",
+			"avgMin": 67.74,
+			"failAvg": 5.3,
+			"yearMax": 2014,
+			"passSum": 1679,
+			"idCount": 4
+		},
+		{
+			"sections_instructor": "moerman, donald;zhang, yuelin",
+			"avgMin": 69.63,
+			"failAvg": 5.5,
+			"yearMax": 2015,
+			"passSum": 286,
+			"idCount": 1
+		},
+		{
+			"sections_instructor": "bole, gregory michael;cooke, james",
+			"avgMin": 71.23,
+			"failAvg": 6,
+			"yearMax": 2012,
+			"passSum": 218,
+			"idCount": 1
+		},
+		{
+			"sections_instructor": "kotur, zorica",
+			"avgMin": 65.71,
+			"failAvg": 6,
+			"yearMax": 2010,
+			"passSum": 22,
+			"idCount": 1
+		},
+		{
+			"sections_instructor": "millen, sandra;tetzlaff, wolfram",
+			"avgMin": 73.83,
+			"failAvg": 6,
+			"yearMax": 2010,
+			"passSum": 294,
+			"idCount": 1
+		},
+		{
+			"sections_instructor": "o'neill, angela;sparmann, sarah",
+			"avgMin": 76.47,
+			"failAvg": 6,
+			"yearMax": 2012,
+			"passSum": 193,
+			"idCount": 1
+		},
+		{
+			"sections_instructor": "crutsinger, gregory;goodey, wayne;jankowski, jill",
+			"avgMin": 69.65,
+			"failAvg": 6,
+			"yearMax": 2014,
+			"passSum": 379,
+			"idCount": 1
+		},
+		{
+			"sections_instructor": "chowrira, gangamma",
+			"avgMin": 71.61,
+			"failAvg": 6.14,
+			"yearMax": 2015,
+			"passSum": 2495,
+			"idCount": 3
+		},
+		{
+			"sections_instructor": "brodie, jedediah;goodey, wayne;tseng, michelle",
+			"avgMin": 71.23,
+			"failAvg": 6.5,
+			"yearMax": 2015,
+			"passSum": 382,
+			"idCount": 1
+		},
+		{
+			"sections_instructor": "berezowsky, craig m s;klenz, jennifer;moerman, donald",
+			"avgMin": 70.73,
+			"failAvg": 6.5,
+			"yearMax": 2014,
+			"passSum": 300,
+			"idCount": 1
+		},
+		{
+			"sections_instructor": "schulte, patricia;tortell, philippe",
+			"avgMin": 74.57,
+			"failAvg": 6.57,
+			"yearMax": 2015,
+			"passSum": 1452,
+			"idCount": 2
+		},
+		{
+			"sections_instructor": "",
+			"avgMin": 59.67,
+			"failAvg": 6.88,
+			"yearMax": 2010,
+			"passSum": 137812,
+			"idCount": 91
+		},
+		{
+			"sections_instructor": "sun, chin",
+			"avgMin": 66.63,
+			"failAvg": 7,
+			"yearMax": 2011,
+			"passSum": 156,
+			"idCount": 1
+		},
+		{
+			"sections_instructor": "leander, celeste",
+			"avgMin": 67.15,
+			"failAvg": 7,
+			"yearMax": 2011,
+			"passSum": 557,
+			"idCount": 1
+		},
+		{
+			"sections_instructor": "pennell, matthew",
+			"avgMin": 77.61,
+			"failAvg": 7,
+			"yearMax": 2016,
+			"passSum": 231,
+			"idCount": 1
+		},
+		{
+			"sections_instructor": "haughn, george;klenz, jennifer",
+			"avgMin": 69.1,
+			"failAvg": 7.5,
+			"yearMax": 2012,
+			"passSum": 377,
+			"idCount": 1
+		},
+		{
+			"sections_instructor": "klenz, jennifer;moerman, donald",
+			"avgMin": 69.59,
+			"failAvg": 7.5,
+			"yearMax": 2012,
+			"passSum": 293,
+			"idCount": 1
+		},
+		{
+			"sections_instructor": "redfield, rosemary",
+			"avgMin": 61.71,
+			"failAvg": 7.71,
+			"yearMax": 2015,
+			"passSum": 463,
+			"idCount": 3
+		},
+		{
+			"sections_instructor": "adamson, martin",
+			"avgMin": 62.79,
+			"failAvg": 7.94,
+			"yearMax": 2015,
+			"passSum": 1347,
+			"idCount": 3
+		},
+		{
+			"sections_instructor": "kalas, pamela",
+			"avgMin": 66.2,
+			"failAvg": 8,
+			"yearMax": 2015,
+			"passSum": 1414,
+			"idCount": 2
+		},
+		{
+			"sections_instructor": "mcdonnell, lisa",
+			"avgMin": 77.19,
+			"failAvg": 8,
+			"yearMax": 2014,
+			"passSum": 220,
+			"idCount": 1
+		},
+		{
+			"sections_instructor": "millen, sandra;o'neill, angela",
+			"avgMin": 72.7,
+			"failAvg": 8,
+			"yearMax": 2009,
+			"passSum": 310,
+			"idCount": 1
+		},
+		{
+			"sections_instructor": "leander, brian;o'neill, angela",
+			"avgMin": 73.38,
+			"failAvg": 8,
+			"yearMax": 2015,
+			"passSum": 857,
+			"idCount": 1
+		},
+		{
+			"sections_instructor": "goodey, wayne;srivastava, diane",
+			"avgMin": 69.23,
+			"failAvg": 8,
+			"yearMax": 2012,
+			"passSum": 176,
+			"idCount": 1
+		},
+		{
+			"sections_instructor": "goodey, wayne;turkington, robert",
+			"avgMin": 66.47,
+			"failAvg": 8.75,
+			"yearMax": 2012,
+			"passSum": 591,
+			"idCount": 1
+		},
+		{
+			"sections_instructor": "bole, gregory michael",
+			"avgMin": 65.9,
+			"failAvg": 8.8,
+			"yearMax": 2015,
+			"passSum": 3362,
+			"idCount": 4
+		},
+		{
+			"sections_instructor": "bingle, wade;taylor, jared",
+			"avgMin": 75.14,
+			"failAvg": 9,
+			"yearMax": 2007,
+			"passSum": 412,
+			"idCount": 1
+		},
+		{
+			"sections_instructor": "berezowsky, craig m s;zhang, yuelin",
+			"avgMin": 66.05,
+			"failAvg": 9.33,
+			"yearMax": 2014,
+			"passSum": 890,
+			"idCount": 1
+		},
+		{
+			"sections_instructor": "shehadeh, jacqueline",
+			"avgMin": 67.61,
+			"failAvg": 9.33,
+			"yearMax": 2012,
+			"passSum": 282,
+			"idCount": 1
+		},
+		{
+			"sections_instructor": "bradfield, gary",
+			"avgMin": 66.7,
+			"failAvg": 9.5,
+			"yearMax": 2010,
+			"passSum": 227,
+			"idCount": 2
+		},
+		{
+			"sections_instructor": "o'neill, angela;tetzlaff, wolfram",
+			"avgMin": 73.53,
+			"failAvg": 9.5,
+			"yearMax": 2012,
+			"passSum": 576,
+			"idCount": 1
+		},
+		{
+			"sections_instructor": "brodie, jedediah;goodey, wayne;hansen, malin;jankowski, jill",
+			"avgMin": 74.23,
+			"failAvg": 9.5,
+			"yearMax": 2013,
+			"passSum": 342,
+			"idCount": 1
+		},
+		{
+			"sections_instructor": "nomme, kathy margaret;pollock, carol;sun, chin",
+			"avgMin": 70.44,
+			"failAvg": 9.75,
+			"yearMax": 2014,
+			"passSum": 2819,
+			"idCount": 1
+		},
+		{
+			"sections_instructor": "graves, marcia",
+			"avgMin": 69.46,
+			"failAvg": 9.8,
+			"yearMax": 2016,
+			"passSum": 1302,
+			"idCount": 2
+		},
+		{
+			"sections_instructor": "hawkes, michael",
+			"avgMin": 61.47,
+			"failAvg": 9.85,
+			"yearMax": 2013,
+			"passSum": 2431,
+			"idCount": 3
+		},
+		{
+			"sections_instructor": "klenz, jennifer;sun, chin",
+			"avgMin": 67.31,
+			"failAvg": 10,
+			"yearMax": 2010,
+			"passSum": 375,
+			"idCount": 1
+		},
+		{
+			"sections_instructor": "gaynor, erin;oliver, david",
+			"avgMin": 70.93,
+			"failAvg": 10,
+			"yearMax": 2010,
+			"passSum": 242,
+			"idCount": 1
+		},
+		{
+			"sections_instructor": "kalas, pamela;leander, celeste",
+			"avgMin": 73.47,
+			"failAvg": 10,
+			"yearMax": 2012,
+			"passSum": 215,
+			"idCount": 1
+		},
+		{
+			"sections_instructor": "ellis, shona margaret;graham, sean;samuels, anne lacey",
+			"avgMin": 68.77,
+			"failAvg": 10,
+			"yearMax": 2009,
+			"passSum": 138,
+			"idCount": 1
+		},
+		{
+			"sections_instructor": "conte, gina",
+			"avgMin": 75.34,
+			"failAvg": 10,
+			"yearMax": 2015,
+			"passSum": 261,
+			"idCount": 1
+		},
+		{
+			"sections_instructor": "jetter, reinhard;richards, jeffrey",
+			"avgMin": 71.01,
+			"failAvg": 10.5,
+			"yearMax": 2015,
+			"passSum": 1495,
+			"idCount": 1
+		},
+		{
+			"sections_instructor": "leander, brian;millen, sandra",
+			"avgMin": 67.88,
+			"failAvg": 10.5,
+			"yearMax": 2009,
+			"passSum": 392,
+			"idCount": 1
+		},
+		{
+			"sections_instructor": "couch, brett",
+			"avgMin": 59.45,
+			"failAvg": 10.63,
+			"yearMax": 2015,
+			"passSum": 1238,
+			"idCount": 1
+		},
+		{
+			"sections_instructor": "klenz, jennifer;nomme, kathy margaret",
+			"avgMin": 66.17,
+			"failAvg": 10.75,
+			"yearMax": 2009,
+			"passSum": 749,
+			"idCount": 1
+		},
+		{
+			"sections_instructor": "berezowsky, craig m s;klenz, jennifer",
+			"avgMin": 67.94,
+			"failAvg": 10.75,
+			"yearMax": 2015,
+			"passSum": 658,
+			"idCount": 1
+		},
+		{
+			"sections_instructor": "millen, sandra;milsom, william",
+			"avgMin": 72.97,
+			"failAvg": 11,
+			"yearMax": 2007,
+			"passSum": 282,
+			"idCount": 1
+		},
+		{
+			"sections_instructor": "berezowsky, craig m s;mizumoto, kota",
+			"avgMin": 69.54,
+			"failAvg": 11,
+			"yearMax": 2016,
+			"passSum": 318,
+			"idCount": 1
+		},
+		{
+			"sections_instructor": "marin, michael",
+			"avgMin": 73.39,
+			"failAvg": 11,
+			"yearMax": 2007,
+			"passSum": 220,
+			"idCount": 1
+		},
+		{
+			"sections_instructor": "farrell, anthony;meir, jessica",
+			"avgMin": 70.66,
+			"failAvg": 11,
+			"yearMax": 2010,
+			"passSum": 203,
+			"idCount": 1
+		},
+		{
+			"sections_instructor": "berbee, mary;de wreede, robert;ellis, shona margaret",
+			"avgMin": 68.74,
+			"failAvg": 11.5,
+			"yearMax": 2010,
+			"passSum": 294,
+			"idCount": 1
+		},
+		{
+			"sections_instructor": "moerman, donald;redfield, rosemary",
+			"avgMin": 64.96,
+			"failAvg": 11.5,
+			"yearMax": 2011,
+			"passSum": 328,
+			"idCount": 1
+		},
+		{
+			"sections_instructor": "berezowsky, craig m s;moerman, donald",
+			"avgMin": 66.4,
+			"failAvg": 12,
+			"yearMax": 2013,
+			"passSum": 254,
+			"idCount": 1
+		},
+		{
+			"sections_instructor": "berezowsky, craig m s;haughn, george;klenz, jennifer",
+			"avgMin": 66.21,
+			"failAvg": 12.25,
+			"yearMax": 2015,
+			"passSum": 670,
+			"idCount": 1
+		},
+		{
+			"sections_instructor": "berezowsky, craig m s;brock, hugh;haughn, george",
+			"avgMin": 63.68,
+			"failAvg": 12.67,
+			"yearMax": 2011,
+			"passSum": 1138,
+			"idCount": 1
+		},
+		{
+			"sections_instructor": "berbee, mary;ellis, shona margaret;martone, patrick",
+			"avgMin": 66.05,
+			"failAvg": 13,
+			"yearMax": 2009,
+			"passSum": 138,
+			"idCount": 1
+		},
+		{
+			"sections_instructor": "smith, karen",
+			"avgMin": 69.78,
+			"failAvg": 13.82,
+			"yearMax": 2016,
+			"passSum": 3095,
+			"idCount": 1
+		},
+		{
+			"sections_instructor": "couch, brett;kalas, pamela",
+			"avgMin": 63.13,
+			"failAvg": 14,
+			"yearMax": 2012,
+			"passSum": 79,
+			"idCount": 1
+		},
+		{
+			"sections_instructor": "mazari-andersen, alicia",
+			"avgMin": 63.96,
+			"failAvg": 14.5,
+			"yearMax": 2011,
+			"passSum": 1178,
+			"idCount": 1
+		},
+		{
+			"sections_instructor": "jetter, reinhard;young, robin",
+			"avgMin": 72.46,
+			"failAvg": 14.5,
+			"yearMax": 2014,
+			"passSum": 519,
+			"idCount": 1
+		},
+		{
+			"sections_instructor": "gaynor, erin;kion, tracy",
+			"avgMin": 69.83,
+			"failAvg": 15,
+			"yearMax": 2007,
+			"passSum": 234,
+			"idCount": 1
+		},
+		{
+			"sections_instructor": "smith, karen;spiegelman, george b",
+			"avgMin": 70.75,
+			"failAvg": 15,
+			"yearMax": 2010,
+			"passSum": 457,
+			"idCount": 1
+		},
+		{
+			"sections_instructor": "spiegelman, george b;taylor, jared",
+			"avgMin": 75.23,
+			"failAvg": 15,
+			"yearMax": 2009,
+			"passSum": 273,
+			"idCount": 1
+		},
+		{
+			"sections_instructor": "ganders, fred r",
+			"avgMin": 67.68,
+			"failAvg": 15,
+			"yearMax": 2007,
+			"passSum": 198,
+			"idCount": 1
+		},
+		{
+			"sections_instructor": "hinze, ehleen",
+			"avgMin": 66.18,
+			"failAvg": 15.17,
+			"yearMax": 2015,
+			"passSum": 1540,
+			"idCount": 1
+		},
+		{
+			"sections_instructor": "taylor, jared",
+			"avgMin": 72.08,
+			"failAvg": 15.5,
+			"yearMax": 2011,
+			"passSum": 508,
+			"idCount": 1
+		},
+		{
+			"sections_instructor": "denroche, heather",
+			"avgMin": 76.2,
+			"failAvg": 16,
+			"yearMax": 2016,
+			"passSum": 259,
+			"idCount": 1
+		},
+		{
+			"sections_instructor": "nomme, kathy margaret",
+			"avgMin": 67.71,
+			"failAvg": 17,
+			"yearMax": 2009,
+			"passSum": 212,
+			"idCount": 1
+		},
+		{
+			"sections_instructor": "bingle, wade",
+			"avgMin": 65.45,
+			"failAvg": 17.8,
+			"yearMax": 2012,
+			"passSum": 1772,
+			"idCount": 2
+		},
+		{
+			"sections_instructor": "mcginnis, rosemary",
+			"avgMin": 68.28,
+			"failAvg": 19,
+			"yearMax": 2012,
+			"passSum": 459,
+			"idCount": 1
+		},
+		{
+			"sections_instructor": "douglas, carl",
+			"avgMin": 68.22,
+			"failAvg": 19.5,
+			"yearMax": 2014,
+			"passSum": 1102,
+			"idCount": 1
+		},
+		{
+			"sections_instructor": "benbasat, julyet",
+			"avgMin": 67.74,
+			"failAvg": 20.5,
+			"yearMax": 2011,
+			"passSum": 820,
+			"idCount": 1
+		},
+		{
+			"sections_instructor": "hinze, ehleen;kion, tracy",
+			"avgMin": 70.01,
+			"failAvg": 22,
+			"yearMax": 2010,
+			"passSum": 258,
+			"idCount": 1
+		},
+		{
+			"sections_instructor": "young, robin",
+			"avgMin": 67.47,
+			"failAvg": 22.75,
+			"yearMax": 2015,
+			"passSum": 4229,
+			"idCount": 2
+		},
+		{
+			"sections_instructor": "chen, liane",
+			"avgMin": 69.09,
+			"failAvg": 23.5,
+			"yearMax": 2014,
+			"passSum": 2447,
+			"idCount": 2
+		},
+		{
+			"sections_instructor": "gordon, joyce",
+			"avgMin": 71.1,
+			"failAvg": 24,
+			"yearMax": 2007,
+			"passSum": 251,
+			"idCount": 1
+		},
+		{ "sections_instructor": "tba", "avgMin": 66.52, "failAvg": 24, "yearMax": 2009, "passSum": 434, "idCount": 1 },
+		{
+			"sections_instructor": "spiegelman, george b",
+			"avgMin": 66.75,
+			"failAvg": 25,
+			"yearMax": 2010,
+			"passSum": 242,
+			"idCount": 1
+		},
+		{
+			"sections_instructor": "kion, tracy;smith, karen",
+			"avgMin": 69.56,
+			"failAvg": 29,
+			"yearMax": 2010,
+			"passSum": 243,
+			"idCount": 1
+		},
+		{
+			"sections_instructor": "kion, tracy;taylor, jared",
+			"avgMin": 68.25,
+			"failAvg": 34,
+			"yearMax": 2009,
+			"passSum": 238,
+			"idCount": 1
+		},
+		{
+			"sections_instructor": "gaynor, erin;tba",
+			"avgMin": 65.72,
+			"failAvg": 34,
+			"yearMax": 2009,
+			"passSum": 226,
+			"idCount": 1
+		},
+		{
+			"sections_instructor": "kion, tracy",
+			"avgMin": 61.32,
+			"failAvg": 37.33,
+			"yearMax": 2011,
+			"passSum": 637,
+			"idCount": 1
+		},
+		{
+			"sections_instructor": "beatty, thomas j.;berezowsky, craig m s;grigliatti, thomas;haughn, george",
+			"avgMin": 61.59,
+			"failAvg": 39,
+			"yearMax": 2007,
+			"passSum": 377,
+			"idCount": 1
+		},
+		{
+			"sections_instructor": "rosenberg, ellen",
+			"avgMin": 64.98,
+			"failAvg": 151,
+			"yearMax": 2009,
+			"passSum": 1941,
+			"idCount": 1
+		}
+	]
+}

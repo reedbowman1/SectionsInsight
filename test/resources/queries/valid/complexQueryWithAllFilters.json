@@ -18,9 +18,18 @@
 					]
 				},
 				{
-					"EQ": {
-						"sections_year": 2010
-					}
+					"OR": [
+						{
+							"EQ": {
+								"sections_year": 2010
+							}
+						},
+						{
+							"EQ": {
+								"sections_year": 2015
+							}
+						}
+					]
 				},
 				{
 					"NOT": {
@@ -37,36 +46,527 @@
 			]
 		},
 		"OPTIONS": {
-			"COLUMNS": ["sections_id", "sections_instructor"]
+			"COLUMNS": ["sections_id", "sections_instructor", "avgMin", "failAvg", "yearMax", "passSum", "uuidCount"],
+			"ORDER": "passSum"
 		},
 		"TRANSFORMATIONS": {
 			"GROUP": ["sections_id", "sections_instructor"],
-			"APPLY": []
+			"APPLY": [
+				{
+					"avgMin": {
+						"MIN": "sections_avg"
+					}
+				},
+				{
+					"failAvg": {
+						"AVG": "sections_fail"
+					}
+				},
+				{
+					"passSum": {
+						"SUM": "sections_pass"
+					}
+				},
+				{
+					"yearMax": {
+						"MAX": "sections_year"
+					}
+				},
+				{
+					"uuidCount": {
+						"COUNT": "sections_uuid"
+					}
+				}
+			]
 		}
 	},
 	"errorExpected": false,
 	"expected": [
-		{ "sections_id": "110", "sections_instructor": "kiczales, gregor" },
-		{ "sections_id": "110", "sections_instructor": "eiselt, kurt" },
-		{ "sections_id": "110", "sections_instructor": "carter, paul martin" },
-		{ "sections_id": "210", "sections_instructor": "carter, paul martin" },
-		{ "sections_id": "213", "sections_instructor": "munzner, tamara" },
-		{ "sections_id": "213", "sections_instructor": "darwish, mohammad mostafa" },
-		{ "sections_id": "221", "sections_instructor": "hu, alan" },
-		{ "sections_id": "304", "sections_instructor": "tsiknis, georgios" },
-		{ "sections_id": "310", "sections_instructor": "allen, meghan" },
-		{ "sections_id": "310", "sections_instructor": "fritz, thomas" },
-		{ "sections_id": "312", "sections_instructor": "eiselt, kurt" },
-		{ "sections_id": "313", "sections_instructor": "warfield, andrew" },
-		{ "sections_id": "317", "sections_instructor": "acton, donald" },
-		{ "sections_id": "317", "sections_instructor": "hutchinson, norman" },
-		{ "sections_id": "322", "sections_instructor": "conati, cristina" },
-		{ "sections_id": "322", "sections_instructor": "hutter, frank" },
-		{ "sections_id": "340", "sections_instructor": "doucet, arnaud" },
-		{ "sections_id": "404", "sections_instructor": "knorr, edwin max" },
-		{ "sections_id": "410", "sections_instructor": "wohlstadter, eric" },
-		{ "sections_id": "415", "sections_instructor": "acton, donald" },
-		{ "sections_id": "425", "sections_instructor": "woodham, robert" },
-		{ "sections_id": "430", "sections_instructor": "luk, joseph" }
+		{
+			"sections_id": "110",
+			"sections_instructor": "allen, meghan",
+			"avgMin": 69.24,
+			"failAvg": 6,
+			"yearMax": 2015,
+			"passSum": 23,
+			"uuidCount": 1
+		},
+		{
+			"sections_id": "340",
+			"sections_instructor": "doucet, arnaud",
+			"avgMin": 68.4,
+			"failAvg": 4,
+			"yearMax": 2010,
+			"passSum": 44,
+			"uuidCount": 1
+		},
+		{
+			"sections_id": "418",
+			"sections_instructor": "greenstreet, mark",
+			"avgMin": 86.04,
+			"failAvg": 0,
+			"yearMax": 2015,
+			"passSum": 51,
+			"uuidCount": 1
+		},
+		{
+			"sections_id": "444",
+			"sections_instructor": "dawson, jessica",
+			"avgMin": 77.43,
+			"failAvg": 0,
+			"yearMax": 2015,
+			"passSum": 51,
+			"uuidCount": 1
+		},
+		{
+			"sections_id": "540",
+			"sections_instructor": "schmidt, mark",
+			"avgMin": 90.53,
+			"failAvg": 0,
+			"yearMax": 2015,
+			"passSum": 59,
+			"uuidCount": 1
+		},
+		{
+			"sections_id": "425",
+			"sections_instructor": "woodham, robert",
+			"avgMin": 74.17,
+			"failAvg": 0,
+			"yearMax": 2010,
+			"passSum": 60,
+			"uuidCount": 1
+		},
+		{
+			"sections_id": "310",
+			"sections_instructor": "fritz, thomas",
+			"avgMin": 75.57,
+			"failAvg": 6,
+			"yearMax": 2010,
+			"passSum": 62,
+			"uuidCount": 1
+		},
+		{
+			"sections_id": "213",
+			"sections_instructor": "munzner, tamara",
+			"avgMin": 66.95,
+			"failAvg": 11,
+			"yearMax": 2010,
+			"passSum": 63,
+			"uuidCount": 1
+		},
+		{
+			"sections_id": "302",
+			"sections_instructor": "ascher, uri michael",
+			"avgMin": 79.29,
+			"failAvg": 2,
+			"yearMax": 2015,
+			"passSum": 64,
+			"uuidCount": 1
+		},
+		{
+			"sections_id": "303",
+			"sections_instructor": "gelbart, michael",
+			"avgMin": 74.23,
+			"failAvg": 1,
+			"yearMax": 2015,
+			"passSum": 64,
+			"uuidCount": 1
+		},
+		{
+			"sections_id": "317",
+			"sections_instructor": "hutchinson, norman",
+			"avgMin": 74.14,
+			"failAvg": 2,
+			"yearMax": 2010,
+			"passSum": 68,
+			"uuidCount": 1
+		},
+		{
+			"sections_id": "313",
+			"sections_instructor": "warfield, andrew",
+			"avgMin": 70.46,
+			"failAvg": 9,
+			"yearMax": 2010,
+			"passSum": 70,
+			"uuidCount": 1
+		},
+		{
+			"sections_id": "314",
+			"sections_instructor": "munzner, tamara",
+			"avgMin": 76.46,
+			"failAvg": 8,
+			"yearMax": 2015,
+			"passSum": 74,
+			"uuidCount": 1
+		},
+		{
+			"sections_id": "319",
+			"sections_instructor": "awad, ahmed",
+			"avgMin": 87.93,
+			"failAvg": 0,
+			"yearMax": 2015,
+			"passSum": 74,
+			"uuidCount": 1
+		},
+		{
+			"sections_id": "322",
+			"sections_instructor": "hutter, frank",
+			"avgMin": 73.79,
+			"failAvg": 3,
+			"yearMax": 2010,
+			"passSum": 74,
+			"uuidCount": 1
+		},
+		{
+			"sections_id": "312",
+			"sections_instructor": "eiselt, kurt",
+			"avgMin": 81.84,
+			"failAvg": 0,
+			"yearMax": 2010,
+			"passSum": 77,
+			"uuidCount": 1
+		},
+		{
+			"sections_id": "410",
+			"sections_instructor": "wohlstadter, eric",
+			"avgMin": 76.96,
+			"failAvg": 0,
+			"yearMax": 2010,
+			"passSum": 78,
+			"uuidCount": 1
+		},
+		{
+			"sections_id": "430",
+			"sections_instructor": "luk, joseph",
+			"avgMin": 79.43,
+			"failAvg": 0,
+			"yearMax": 2010,
+			"passSum": 79,
+			"uuidCount": 1
+		},
+		{
+			"sections_id": "213",
+			"sections_instructor": "darwish, mohammad mostafa",
+			"avgMin": 68.77,
+			"failAvg": 7,
+			"yearMax": 2010,
+			"passSum": 88,
+			"uuidCount": 1
+		},
+		{
+			"sections_id": "415",
+			"sections_instructor": "acton, donald",
+			"avgMin": 68.79,
+			"failAvg": 4.5,
+			"yearMax": 2015,
+			"passSum": 91,
+			"uuidCount": 2
+		},
+		{
+			"sections_id": "310",
+			"sections_instructor": "allen, meghan",
+			"avgMin": 80.32,
+			"failAvg": 1,
+			"yearMax": 2010,
+			"passSum": 92,
+			"uuidCount": 1
+		},
+		{
+			"sections_id": "344",
+			"sections_instructor": "maclean, karon",
+			"avgMin": 78.28,
+			"failAvg": 2,
+			"yearMax": 2015,
+			"passSum": 93,
+			"uuidCount": 1
+		},
+		{
+			"sections_id": "221",
+			"sections_instructor": "kotthoff, lars",
+			"avgMin": 72.53,
+			"failAvg": 18,
+			"yearMax": 2015,
+			"passSum": 97,
+			"uuidCount": 1
+		},
+		{
+			"sections_id": "110",
+			"sections_instructor": "aiello, william",
+			"avgMin": 71.14,
+			"failAvg": 25,
+			"yearMax": 2015,
+			"passSum": 104,
+			"uuidCount": 1
+		},
+		{
+			"sections_id": "430",
+			"sections_instructor": "dawson, jessica",
+			"avgMin": 79.13,
+			"failAvg": 1,
+			"yearMax": 2015,
+			"passSum": 104,
+			"uuidCount": 1
+		},
+		{
+			"sections_id": "311",
+			"sections_instructor": "dunfield, joshua",
+			"avgMin": 84.39,
+			"failAvg": 2,
+			"yearMax": 2015,
+			"passSum": 105,
+			"uuidCount": 1
+		},
+		{
+			"sections_id": "425",
+			"sections_instructor": "tung, frederick",
+			"avgMin": 73.95,
+			"failAvg": 1,
+			"yearMax": 2015,
+			"passSum": 112,
+			"uuidCount": 1
+		},
+		{
+			"sections_id": "110",
+			"sections_instructor": "carter, paul martin",
+			"avgMin": 78.85,
+			"failAvg": 11,
+			"yearMax": 2010,
+			"passSum": 116,
+			"uuidCount": 1
+		},
+		{
+			"sections_id": "410",
+			"sections_instructor": "holmes, reid",
+			"avgMin": 79,
+			"failAvg": 0,
+			"yearMax": 2015,
+			"passSum": 118,
+			"uuidCount": 1
+		},
+		{
+			"sections_id": "404",
+			"sections_instructor": "knorr, edwin max",
+			"avgMin": 70.96,
+			"failAvg": 4,
+			"yearMax": 2010,
+			"passSum": 126,
+			"uuidCount": 2
+		},
+		{
+			"sections_id": "213",
+			"sections_instructor": "",
+			"avgMin": 74.73,
+			"failAvg": 9,
+			"yearMax": 2015,
+			"passSum": 129,
+			"uuidCount": 1
+		},
+		{
+			"sections_id": "312",
+			"sections_instructor": "sagaii, sara mahboubeh",
+			"avgMin": 76.93,
+			"failAvg": 2,
+			"yearMax": 2015,
+			"passSum": 138,
+			"uuidCount": 1
+		},
+		{
+			"sections_id": "210",
+			"sections_instructor": "baniassad, elisa",
+			"avgMin": 74.17,
+			"failAvg": 12,
+			"yearMax": 2015,
+			"passSum": 141,
+			"uuidCount": 1
+		},
+		{
+			"sections_id": "121",
+			"sections_instructor": "gao, xi",
+			"avgMin": 72.03,
+			"failAvg": 13,
+			"yearMax": 2015,
+			"passSum": 145,
+			"uuidCount": 1
+		},
+		{
+			"sections_id": "340",
+			"sections_instructor": "schmidt, mark",
+			"avgMin": 80.29,
+			"failAvg": 1,
+			"yearMax": 2015,
+			"passSum": 146,
+			"uuidCount": 1
+		},
+		{
+			"sections_id": "121",
+			"sections_instructor": "tsiknis, georgios",
+			"avgMin": 82.63,
+			"failAvg": 5,
+			"yearMax": 2015,
+			"passSum": 147,
+			"uuidCount": 1
+		},
+		{
+			"sections_id": "313",
+			"sections_instructor": "acton, donald",
+			"avgMin": 71.72,
+			"failAvg": 9,
+			"yearMax": 2015,
+			"passSum": 150,
+			"uuidCount": 1
+		},
+		{
+			"sections_id": "301",
+			"sections_instructor": "tsiknis, georgios",
+			"avgMin": 82.99,
+			"failAvg": 0,
+			"yearMax": 2015,
+			"passSum": 151,
+			"uuidCount": 1
+		},
+		{
+			"sections_id": "110",
+			"sections_instructor": "berg, celina",
+			"avgMin": 75.06,
+			"failAvg": 22,
+			"yearMax": 2015,
+			"passSum": 154,
+			"uuidCount": 1
+		},
+		{
+			"sections_id": "110",
+			"sections_instructor": "little, james joseph",
+			"avgMin": 70.47,
+			"failAvg": 42,
+			"yearMax": 2015,
+			"passSum": 154,
+			"uuidCount": 1
+		},
+		{
+			"sections_id": "304",
+			"sections_instructor": "ng, raymond tak-yan",
+			"avgMin": 72.9,
+			"failAvg": 4,
+			"yearMax": 2015,
+			"passSum": 155,
+			"uuidCount": 1
+		},
+		{
+			"sections_id": "304",
+			"sections_instructor": "lakshmanan, laks",
+			"avgMin": 79.56,
+			"failAvg": 1,
+			"yearMax": 2015,
+			"passSum": 155,
+			"uuidCount": 1
+		},
+		{
+			"sections_id": "210",
+			"sections_instructor": "hutchinson, norman",
+			"avgMin": 70.7,
+			"failAvg": 15,
+			"yearMax": 2015,
+			"passSum": 156,
+			"uuidCount": 1
+		},
+		{
+			"sections_id": "110",
+			"sections_instructor": "eiselt, kurt",
+			"avgMin": 71.6,
+			"failAvg": 9,
+			"yearMax": 2010,
+			"passSum": 163,
+			"uuidCount": 2
+		},
+		{
+			"sections_id": "322",
+			"sections_instructor": "conati, cristina",
+			"avgMin": 70.96,
+			"failAvg": 7,
+			"yearMax": 2015,
+			"passSum": 178,
+			"uuidCount": 2
+		},
+		{
+			"sections_id": "304",
+			"sections_instructor": "tsiknis, georgios",
+			"avgMin": 74.29,
+			"failAvg": 1,
+			"yearMax": 2010,
+			"passSum": 179,
+			"uuidCount": 2
+		},
+		{
+			"sections_id": "404",
+			"sections_instructor": "tsiknis, georgios",
+			"avgMin": 80.77,
+			"failAvg": 0.5,
+			"yearMax": 2015,
+			"passSum": 184,
+			"uuidCount": 2
+		},
+		{
+			"sections_id": "213",
+			"sections_instructor": "feeley, michael",
+			"avgMin": 71.89,
+			"failAvg": 12.5,
+			"yearMax": 2015,
+			"passSum": 282,
+			"uuidCount": 2
+		},
+		{
+			"sections_id": "317",
+			"sections_instructor": "acton, donald",
+			"avgMin": 71.05,
+			"failAvg": 6.67,
+			"yearMax": 2015,
+			"passSum": 289,
+			"uuidCount": 3
+		},
+		{
+			"sections_id": "221",
+			"sections_instructor": "hu, alan",
+			"avgMin": 65.26,
+			"failAvg": 11.67,
+			"yearMax": 2015,
+			"passSum": 301,
+			"uuidCount": 3
+		},
+		{
+			"sections_id": "310",
+			"sections_instructor": "baniassad, elisa",
+			"avgMin": 77.13,
+			"failAvg": 1.5,
+			"yearMax": 2015,
+			"passSum": 347,
+			"uuidCount": 2
+		},
+		{
+			"sections_id": "320",
+			"sections_instructor": "manuch, jan",
+			"avgMin": 68.33,
+			"failAvg": 12.33,
+			"yearMax": 2015,
+			"passSum": 351,
+			"uuidCount": 3
+		},
+		{
+			"sections_id": "110",
+			"sections_instructor": "kiczales, gregor",
+			"avgMin": 70.75,
+			"failAvg": 18.5,
+			"yearMax": 2015,
+			"passSum": 401,
+			"uuidCount": 4
+		},
+		{
+			"sections_id": "210",
+			"sections_instructor": "carter, paul martin",
+			"avgMin": 68.57,
+			"failAvg": 15.75,
+			"yearMax": 2015,
+			"passSum": 401,
+			"uuidCount": 4
+		}
 	]
 }

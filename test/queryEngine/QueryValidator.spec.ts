@@ -644,6 +644,36 @@ describe("QueryValidator", function () {
 			}
 		});
 
+		it("should validate a simple APPLY query", function () {
+			const query = reader.parseQuery({
+				WHERE: {
+					IS: {
+						sections_dept: "cpsc",
+					},
+				},
+				OPTIONS: {
+					COLUMNS: ["sections_dept", "sections_id", "overallAvg"],
+					ORDER: "sections_id",
+				},
+				TRANSFORMATIONS: {
+					GROUP: ["sections_dept", "sections_id"],
+					APPLY: [
+						{
+							overallAvg: {
+								AVG: "sections_avg",
+							},
+						},
+					],
+				},
+			});
+			try {
+				validator.validateQuery(query, ["sections"]);
+			} catch (err) {
+				expect.fail("Should not have thrown: " + (err as InsightError).message);
+				err;
+			}
+		});
+
 		it("should reject query with GROUP not in COLUMNS", function () {
 			const query = reader.parseQuery({
 				WHERE: {

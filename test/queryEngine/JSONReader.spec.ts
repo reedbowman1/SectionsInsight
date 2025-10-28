@@ -141,6 +141,44 @@ describe("JSONReader", function () {
 			});
 		});
 
+		it("should return a valid query with simple APPLY", () => {
+			let result;
+			try {
+				result = reader.parseQuery({
+					WHERE: {
+						IS: {
+							sections_dept: "cpsc",
+						},
+					},
+					OPTIONS: {
+						COLUMNS: ["sections_dept", "overallAvg"],
+					},
+					TRANSFORMATIONS: {
+						GROUP: ["sections_dept"],
+						APPLY: [
+							{
+								overallAvg: {
+									AVG: "sections_avg",
+								},
+							},
+						],
+					},
+				});
+			} catch (err) {
+				expect.fail(typeof err + (err as Error).message);
+			}
+			expect(result.transformations).to.deep.equal({
+				group: ["sections_dept"],
+				apply: [
+					{
+						applyKey: "overallAvg",
+						applyToken: "AVG",
+						field: "sections_avg",
+					},
+				],
+			});
+		});
+
 		it("should reject a query with invalid TRANSFORMATIONS", () => {
 			try {
 				reader.parseQuery({
@@ -180,6 +218,63 @@ describe("JSONReader", function () {
 				expect.fail("Should have thrown an error");
 			} catch (err) {
 				expect((err as InsightError).message).to.deep.equal("APPLY must be an array");
+				err;
+			}
+		});
+
+		it("should reject a query with non-object ApplyRule", () => {
+			try {
+				reader.parseQuery({
+					WHERE: {
+						IS: {
+							sections_dept: "cps*",
+						},
+					},
+					OPTIONS: {
+						COLUMNS: ["sections_dept"],
+					},
+					TRANSFORMATIONS: {
+						GROUP: ["sections_dept"],
+						APPLY: [
+							{
+								overallAvg: {
+									AVG: "sections_avg",
+								},
+							},
+							"test",
+						],
+					},
+				});
+				expect.fail("Should have thrown an error");
+			} catch (err) {
+				expect((err as InsightError).message).to.deep.equal("Invalid APPLY rule");
+				err;
+			}
+		});
+
+		it("should reject a query with non-object ApplyRule value", () => {
+			try {
+				reader.parseQuery({
+					WHERE: {
+						IS: {
+							sections_dept: "cps*",
+						},
+					},
+					OPTIONS: {
+						COLUMNS: ["sections_dept"],
+					},
+					TRANSFORMATIONS: {
+						GROUP: ["sections_dept"],
+						APPLY: [
+							{
+								overallAvg: "sections_avg",
+							},
+						],
+					},
+				});
+				expect.fail("Should have thrown an error");
+			} catch (err) {
+				expect((err as InsightError).message).to.deep.equal("APPLY rule value must be an object");
 				err;
 			}
 		});
@@ -300,6 +395,17 @@ describe("JSONReader", function () {
 			} catch (err) {
 				expect.fail("Incorrectly threw an Error");
 				err;
+			}
+		});
+
+		it("should reject a query with a non-object WHERE", () => {
+			try {
+				reader.parseQuery({
+					WHERE: "test",
+				});
+				expect.fail("Should have thrown an error");
+			} catch (err) {
+				expect(err).to.be.instanceOf(InsightError);
 			}
 		});
 	});
