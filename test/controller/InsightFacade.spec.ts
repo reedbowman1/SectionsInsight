@@ -351,7 +351,7 @@ describe("InsightFacade", function () {
 
 			const options = (input as any).OPTIONS;
 			if (options?.ORDER) {
-				let orderKey = options.ORDER;
+				const orderKey = options.ORDER;
 				for (let i = 0; i < result.length - 1; i++) {
 					const a = (result[i] as any)[orderKey];
 					const b = (result[i + 1] as any)[orderKey];
