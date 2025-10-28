@@ -11,6 +11,7 @@ import {
 	Transformations,
 } from "./QueryTypes";
 import { InsightError, InsightResult, ResultTooLargeError } from "../controller/IInsightFacade";
+import Decimal from "decimal.js";
 
 export class QueryEngine {
 	private dataset: Section[];
@@ -25,12 +26,13 @@ export class QueryEngine {
 	}
 	public performQuery(query: Query, set: Section[]): InsightResult[] {
 		this.setDataset(set);
-		let results = this.performQueryFilter(query.body.where);
-		if (results.length > QueryEngine.MAX_RESULT_LENGTH) throw new ResultTooLargeError();
-		if (query.transformations) {
-			results = this.performTransformations(results, query.transformations as Transformations);
-		}
-		return this.sortResults(results, query.options);
+		let sections = this.performQueryFilter(query.body.where);
+		if (sections.length > QueryEngine.MAX_RESULT_LENGTH) throw new ResultTooLargeError();
+		let results: InsightResult[];
+		if (query.transformations)
+			results = this.performTransformations(sections, query.transformations as Transformations);
+		else results = this.generateResults(sections, query.options.columns);
+		return this.sortResults(query.options, results);
 	}
 
 	public performQueryFilter(filter: Filter): Section[] {
@@ -222,12 +224,12 @@ export class QueryEngine {
 		}
 	}
 
-	public sortResults(sections: Section[], options: Options): InsightResult[] {
+	public generateResults(sections: Section[], columns: string[]): InsightResult[] {
 		const results: InsightResult[] = [];
 
 		for (const section of sections) {
 			const result: InsightResult = {};
-			for (const column of options.columns) {
+			for (const column of columns) {
 				const [dataset, field] = column.split("_");
 				dataset;
 				if (["dept", "id", "instructor", "title", "uuid"].includes(field)) {
@@ -239,65 +241,92 @@ export class QueryEngine {
 			results.push(result);
 		}
 
-		// If order is specified, sort the results
-		if (options.order) {
-			results.sort((a, b) => {
-				const aVal = a[options.order as string];
-				const bVal = b[options.order as string];
-
-				if (typeof aVal === "string" && typeof bVal === "string") {
-					return aVal.localeCompare(bVal);
-				}
-				return Number(aVal) - Number(bVal);
-			});
-		}
-
 		return results;
 	}
 
-	private performTransformations(results: Section[], trans: Transformations): Section[] {
-		return this.performApply(trans.apply, this.performGroup(results, trans.group));
+	private performTransformations(sections: Section[], trans: Transformations): InsightResult[] {
+		let groups = this.performGroup(sections, trans.group);
+		return this.performApply(trans.apply, groups, trans.group);
 	}
-	private performApply(apply: ApplyRule[], groups: Section[][]): Section[] {
-		const out: Section[] = [];
-		// empty APPLY -> produce one "row" per group with group-key fields set
-		if (!apply || apply.length === 0) {
-			for (const group of groups) {
-				const first = group[0];
-				// create a lightweight Section using values from the first element
-				const rep = {
-					dept: first.dept,
-					id: first.id,
-					instructor: first.instructor,
-					title: first.title,
-					uuid: first.uuid,
-					avg: first.avg,
-					pass: first.pass,
-					fail: first.fail,
-					audit: first.audit,
-					year: first.year,
-				} as Section;
-				out.push(rep);
+
+	private performApply(apply: ApplyRule[], groups: InsightResult[][], groupKeys: string[]): InsightResult[] {
+		const out: InsightResult[] = [];
+
+		for (const group of groups) {
+			const first = group[0];
+			console.log(first);
+			const row: any = {};
+
+			for (const g of groupKeys) {
+				row[g] = first[g];
 			}
-			return out;
+
+			if (apply.length === 0) {
+				out.push(row as InsightResult);
+				continue;
+			}
+
+			for (const rule of apply) {
+				const token = rule.applyToken;
+
+				if (token === "COUNT") {
+					const values = group.map((s) => s[rule.field]);
+					const unique = new Set<string>(values.map((v) => String(v)));
+					row[rule.applyKey] = unique.size;
+					continue;
+				}
+
+				const values = group.map((s) => {
+					console.log("type of " + rule.field + " is " + typeof s[rule.field] + " - " + s[rule.field]);
+					return s[rule.field] as number;
+				});
+
+				switch (token) {
+					case "MAX": {
+						row[rule.applyKey] = Math.max(...values);
+						break;
+					}
+					case "MIN": {
+						row[rule.applyKey] = Math.min(...values);
+						break;
+					}
+					case "SUM": {
+						const sum = values.reduce((acc, v) => acc + v, 0);
+						// round to 2 decimals
+						row[rule.applyKey] = Number(sum.toFixed(2));
+						break;
+					}
+					case "AVG": {
+						const sum = values.reduce((acc, v) => Decimal.add(acc, new Decimal(v)), new Decimal(0));
+						const avg = values.length === 0 ? 0 : sum.toNumber() / values.length;
+						// round to 2 decimals
+						// if (row["sections_id"] === "501") {
+						// 	group.map((v, i) => console.log(v.avg));
+						// }
+						// console.log("Average:" + avg);
+						row[rule.applyKey] = Number(avg.toFixed(2));
+						break;
+					}
+				}
+			}
+			out.push(row as InsightResult);
 		}
-
-		// TODO: implement APPLY rule processing (aggregations) that will produce a row per group
-		throw new InsightError("APPLY rules not yet implemented");
+		return out;
 	}
-	private performGroup(results: Section[], group: string[]): Section[][] {
-		const map = new Map<string, Section[]>();
+	private performGroup(sections: Section[], group: string[]): InsightResult[][] {
+		const map = new Map<string, InsightResult[]>();
+		const prefix = group[0].split("_")[0];
 
-		for (const sec of results) {
+		for (const section of sections) {
 			const parts: string[] = group.map((g) => {
 				const p = g.split("_");
 				if (p.length !== 2) throw new InsightError("Invalid GROUP key: " + g);
 				const field = p[1];
 				// prefer string field, fallback to numeric field converted to string
 				try {
-					return this.getSectionSField(sec, field);
+					return String(this.getSectionMField(section, field));
 				} catch {
-					return String(this.getSectionMField(sec, field));
+					return this.getSectionSField(section, field);
 				}
 			});
 
@@ -305,9 +334,36 @@ export class QueryEngine {
 			if (!map.has(compound)) {
 				map.set(compound, []);
 			}
-			map.get(compound)!.push(sec);
+
+			const result: InsightResult = {};
+			result[`${prefix}_dept`] = section.dept;
+			result[`${prefix}_id`] = section.id;
+			result[`${prefix}_avg`] = section.avg;
+			result[`${prefix}_instructor`] = section.instructor;
+			result[`${prefix}_title`] = section.title;
+			result[`${prefix}_pass`] = section.pass;
+			result[`${prefix}_fail`] = section.fail;
+			result[`${prefix}_audit`] = section.audit;
+			result[`${prefix}_uuid`] = section.uuid;
+			result[`${prefix}_year`] = section.year;
+
+			map.get(compound)!.push(result as InsightResult);
 		}
 
 		return Array.from(map.values());
+	}
+
+	private sortResults(options: Options, results: InsightResult[]) {
+		if (options.order) {
+			results.sort((a, b) => {
+				const aVal = a[options.order as string];
+				const bVal = b[options.order as string];
+				if (typeof aVal === "string" && typeof bVal === "string") {
+					return aVal.localeCompare(bVal);
+				}
+				return Number(aVal) - Number(bVal);
+			});
+		}
+		return results;
 	}
 }

@@ -176,7 +176,7 @@ export default class InsightFacade implements IInsightFacade {
 		try {
 			query = this.reader.parseQuery(raw);
 		} catch (err) {
-			if (err instanceof InsightError) {
+			if (!(err instanceof InsightError)) {
 				throw new InsightError("Invalid query string");
 			}
 			throw err;
