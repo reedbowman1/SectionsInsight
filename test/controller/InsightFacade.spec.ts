@@ -547,7 +547,7 @@ describe("InsightFacade", function () {
 		it("[invalid/invalidTransformationOperator.json] Query with invalid transformation operator", checkQuery);
 		it("[invalid/invalidApplyTargetKey.json] Query with invalid apply rule target key", checkQuery);
 		it("[invalid/invalidApplyTargetDataset.json] Query with invalid apply rule target key dataset", checkQuery);
-		it("[invalid/invalidApplyKeyType.json] Query with invalid apply key target for AVG", checkQuery);
+		it("[invalid/invalidAPPLYKeyType.json] Query with invalid apply key target for AVG", checkQuery);
 		it("[invalid/invalidKeyInColumns.json] Query with invalid key in COLUMNS", checkQuery);
 	});
 });
