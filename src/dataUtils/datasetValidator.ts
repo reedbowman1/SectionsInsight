@@ -30,8 +30,8 @@ export class DatasetValidator {
 	}
 
 	public static validateKind(kind: InsightDatasetKind): void {
-		if (!(kind === InsightDatasetKind.Sections)) {
-			throw new InsightError("Only supports InsightDatasetKind Sections");
+		if (!(kind === InsightDatasetKind.Sections || kind === InsightDatasetKind.Rooms)) {
+			throw new InsightError("Kind must be either Sections or Rooms");
 		}
 	}
 }

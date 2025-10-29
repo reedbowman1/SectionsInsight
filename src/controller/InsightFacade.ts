@@ -7,8 +7,9 @@ import {
 	NotFoundError,
 } from "./IInsightFacade";
 import { Section } from "../model/Section";
-import { DatasetValidator } from "../dataUtils/datasetUtils";
-import { DatasetProcessor } from "../dataProcessor/datasetProcessor";
+import { Room } from "../model/Room";
+import { DatasetValidator } from "../dataUtils/datasetValidator";
+import { SectionsProcessor } from "../dataProcessor/sectionsProcessor";
 import path from "path";
 import fs from "fs-extra";
 import { QueryEngine } from "../queryEngine/QueryEngine";
@@ -25,7 +26,7 @@ export default class InsightFacade implements IInsightFacade {
 	private datasets: Map<string, Section[]>;
 	private metadata: Map<string, { kind: InsightDatasetKind }>;
 	private dataDir: string;
-	private processor: DatasetProcessor;
+	private processor: SectionsProcessor;
 	private initialized: boolean = false;
 	private reader: JSONReader;
 	private validator: QueryValidator;
@@ -34,7 +35,7 @@ export default class InsightFacade implements IInsightFacade {
 	constructor() {
 		this.datasets = new Map();
 		this.metadata = new Map();
-		this.processor = new DatasetProcessor();
+		this.processor = new SectionsProcessor();
 		this.engine = new QueryEngine();
 		this.dataDir = path.join(__dirname, "..", "..", "data");
 		this.reader = new JSONReader();
@@ -64,7 +65,7 @@ export default class InsightFacade implements IInsightFacade {
 		// Call processZipContent function from DatasetProcessor Class
 		const sections = await this.processor.processZipContent(content);
 
-		// Sotring files to memeory in map
+		// Storing files to memory in map
 		this.datasets.set(id, sections);
 		this.metadata.set(id, { kind });
 
@@ -82,7 +83,7 @@ export default class InsightFacade implements IInsightFacade {
 		const metaPath = path.join(this.dataDir, `${id}.meta.json`);
 
 		try {
-			// Write both files in parallel - both must complete
+			// Write both files in parallel, both must complete
 			await Promise.all([fs.writeJSON(dataPath, sections), fs.writeJSON(metaPath, { kind })]);
 		} catch (error) {
 			// If either write fails, clean up both
@@ -204,13 +205,13 @@ export default class InsightFacade implements IInsightFacade {
 
 		const result: InsightDataset[] = [];
 
-		for (const [id, sections] of this.datasets.entries()) {
+		for (const [id, data] of this.datasets.entries()) {
 			const meta = this.metadata.get(id);
 			if (meta) {
 				result.push({
 					id,
 					kind: meta.kind,
-					numRows: sections.length,
+					numRows: data.length,
 				});
 			}
 		}

@@ -2,7 +2,7 @@ import { InsightError } from "../controller/IInsightFacade";
 import { Section } from "../model/Section";
 import JSZip from "jszip";
 
-export class DatasetProcessor {
+export class SectionsProcessor {
 	/* Function processZipContent that calls on other helper methods to process
        and parse course sections.
        1. Encode Base64 String into Binary 
@@ -79,11 +79,11 @@ export class DatasetProcessor {
 		if (this.hasRequiredFields(courseData)) {
 			let year: number;
 			if (courseData.Section === "overall") {
-				year = DatasetProcessor.OVERALL_SECTION_YEAR;
+				year = SectionsProcessor.OVERALL_SECTION_YEAR;
 			} else if ("Year" in courseData) {
 				year = Number(courseData.Year);
 			} else {
-				year = DatasetProcessor.OVERALL_SECTION_YEAR;
+				year = SectionsProcessor.OVERALL_SECTION_YEAR;
 			}
 
 			return {
