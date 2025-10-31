@@ -1,4 +1,4 @@
-import { InsightError } from "../controller/IInsightFacade";
+import { InsightDatasetKind, InsightError } from "../controller/IInsightFacade";
 import {
 	Filter,
 	LogicComparison,
@@ -12,27 +12,30 @@ import {
 } from "./QueryTypes";
 
 export class QueryValidator {
-	private datasetIds: string[];
+	private datasets: Map<string, { kind: InsightDatasetKind }>;
 	private validApplyKeys: Set<string>;
+	private referencedDataset: string;
 
 	public constructor() {
-		this.datasetIds = [];
+		this.referencedDataset = "";
+		this.datasets = new Map();
 		this.validApplyKeys = new Set<string>();
 	}
 
-	public loadDatasetIds(ids: string[]): void {
-		this.datasetIds = ids;
+	public loadDatasets(data: Map<string, { kind: InsightDatasetKind }>): void {
+		this.datasets = data;
 	}
 
-	public validateQuery(query: Query, ids: string[]): void {
+	public validateQuery(query: Query, data: Map<string, { kind: InsightDatasetKind }>): string {
+		this.referencedDataset = "";
 		this.validApplyKeys.clear();
-		this.loadDatasetIds(ids);
+		this.loadDatasets(data);
 		this.validateFilter(query.body.where);
 		if (query.transformations) {
 			this.validateTransformations(query.transformations, query.options.columns);
 		}
 		this.validateOptions(query.options);
-		return;
+		return this.referencedDataset;
 	}
 
 	private validateTransformations(transformations: Transformations, columns: string[]): void {
@@ -68,13 +71,8 @@ export class QueryValidator {
 		if (typeof rule.field !== "string") {
 			throw new InsightError("Invalid apply rule target key");
 		}
-		this.validateKeyId(rule.field);
-		if (rule.applyToken !== "COUNT") {
-			const mField = this.parseKey(rule.field)[1];
-			if (mField !== "avg" && mField !== "pass" && mField !== "fail" && mField !== "audit" && mField !== "year") {
-				throw new InsightError("Invalid key type in " + rule.applyToken);
-			}
-		}
+
+		this.validateKey(rule.field, rule.applyToken);
 		this.validApplyKeys.add(rule.applyKey);
 		return;
 	}
@@ -85,6 +83,11 @@ export class QueryValidator {
 			//return false;
 		}
 
+		this.validateColumns(options);
+		return;
+	}
+
+	private validateColumns(options: Options): void {
 		if (options.columns.length === 0) {
 			throw new InsightError("COLUMNS must be a non-empty array");
 			//return false;
@@ -97,13 +100,7 @@ export class QueryValidator {
 					throw new InsightError("Invalid key: " + key + " in COLUMNS");
 				}
 			}
-			this.validateKeyId(key);
-			const keyField = this.parseKey(key).at(1);
-			const validKeys = ["dept", "id", "instructor", "title", "uuid", "avg", "pass", "fail", "audit", "year"];
-			if (typeof keyField !== "string" || !validKeys.includes(keyField)) {
-				throw new InsightError("Invalid key: " + key + " in COLUMNS");
-			}
-			this.validateKeyId(key);
+			this.validateKey(key, "COLUMNS");
 		});
 		return;
 	}
@@ -141,11 +138,8 @@ export class QueryValidator {
 		if (typeof mFilter.input !== "number") {
 			throw new InsightError("Invalid value type in " + mFilter.op + ", should be number");
 		}
-		const mField = this.parseKey(mFilter.key).at(1);
-		if (mField !== "avg" && mField !== "pass" && mField !== "fail" && mField !== "audit" && mField !== "year") {
-			throw new InsightError("Invalid key " + mFilter.key + " in " + mFilter.op);
-		}
-		this.validateKeyId(mFilter.key);
+		this.validateKey(mFilter.key, mFilter.op);
+		return;
 	}
 
 	private validateSComparison(sFilter: SComparison): void {
@@ -158,20 +152,8 @@ export class QueryValidator {
 		if (this.getSInputString(sFilter.input).includes("*")) {
 			throw new InsightError("Asterisks (*) can only be the first or last characters of input strings");
 		}
-		const sField = this.parseKey(sFilter.key).at(1);
-		if (sField !== "dept" && sField !== "id" && sField !== "instructor" && sField !== "title" && sField !== "uuid") {
-			throw new InsightError("Invalid key " + sFilter.key + " in IS");
-		}
-		this.validateKeyId(sFilter.key);
+		this.validateKey(sFilter.key, sFilter.op);
 		return;
-	}
-
-	public parseKey(key: string): string[] {
-		const parts = key.split("_");
-		if (parts.length !== 2) {
-			return [];
-		}
-		return parts;
 	}
 
 	public getSInputString(input: string): string {
@@ -194,9 +176,53 @@ export class QueryValidator {
 		return input;
 	}
 
-	public validateKeyId(key: string): void {
-		const id = this.parseKey(key).at(0);
-		if (!id) throw new InsightError("Referenced dataset cannot be an empty string");
-		if (!this.datasetIds.includes(id)) throw new InsightError('Referenced dataset "' + id + '" not added yet');
+	private validateKey(key: string, token: string) {
+		if (key === "") throw new InsightError("Referenced dataset cannot be an empty string");
+		const parts = key.split("_");
+		if (parts.length !== 2) {
+			throw new InsightError("Invalid key: " + key + " in " + token);
+		}
+		const id = String(parts.at(0));
+		this.validateKeyId(id);
+		const field = parts.at(1);
+		if (!field) throw new InsightError("Invalid key: " + key + " in " + token);
+		this.validateKeyField(field as string, token, this.datasets.get(id)?.kind as InsightDatasetKind);
+		return;
+	}
+
+	private validateKeyField(field: string, token: string, kind: InsightDatasetKind): void {
+		let validSFields: string[];
+		let validMFields: string[];
+		switch (kind) {
+			case InsightDatasetKind.Sections:
+				validMFields = ["avg", "pass", "fail", "audit", "year"];
+				validSFields = ["dept", "id", "instructor", "title", "uuid"];
+				break;
+			case InsightDatasetKind.Rooms:
+				validMFields = ["lat", "lon", "seats"];
+				validSFields = ["fullname", "shortname", "number", "name", "address", "type", "furniture", "href"];
+				break;
+		}
+		if (token === "COUNT" || token === "COLUMNS") {
+			if (!validMFields.includes(field) && !validSFields.includes(field))
+				throw new InsightError("Invalid key: " + field + " in " + token);
+			return;
+		}
+		if (token === "IS") {
+			if (!validSFields.includes(field)) throw new InsightError("Invalid key: " + field + " in " + token);
+			return;
+		}
+		if (!validMFields.includes(field)) throw new InsightError("Invalid key: " + field + " in " + token);
+		return;
+	}
+
+	public validateKeyId(id: string): void {
+		if (this.referencedDataset !== "") {
+			if (id !== this.referencedDataset) throw new InsightError('Referenced dataset "' + id + '" not added yet');
+			return;
+		}
+		if (!this.datasets.has(id)) throw new InsightError('Referenced dataset "' + id + '" not added yet');
+		this.referencedDataset = id;
+		return;
 	}
 }

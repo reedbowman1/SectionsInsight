@@ -12,10 +12,12 @@ import { DatasetValidator } from "../dataUtils/datasetValidator";
 import { SectionsProcessor } from "../dataProcessor/sectionsProcessor";
 import path from "path";
 import fs from "fs-extra";
-import { QueryEngine } from "../queryEngine/QueryEngine";
+import { BaseQueryEngine } from "../queryEngine/BaseQueryEngine";
 import { JSONReader } from "../queryEngine/JSONReader";
 import { Query } from "../queryEngine/QueryTypes";
 import { QueryValidator } from "../queryEngine/QueryValidator";
+import { SectionQueryEngine } from "../queryEngine/SectionQueryEngine";
+import { RoomQueryEngine } from "../queryEngine/RoomQueryEngine";
 /**
  * This is the main programmatic entry point for the project.
  * Method documentation is in IInsightFacade
@@ -23,20 +25,18 @@ import { QueryValidator } from "../queryEngine/QueryValidator";
  */
 
 export default class InsightFacade implements IInsightFacade {
-	private datasets: Map<string, Section[]>;
+	private datasets: Map<string, Section[] | Room[]>;
 	private metadata: Map<string, { kind: InsightDatasetKind }>;
 	private dataDir: string;
 	private processor: SectionsProcessor;
 	private initialized: boolean = false;
 	private reader: JSONReader;
 	private validator: QueryValidator;
-	private engine: QueryEngine;
 
 	constructor() {
 		this.datasets = new Map();
 		this.metadata = new Map();
 		this.processor = new SectionsProcessor();
-		this.engine = new QueryEngine();
 		this.dataDir = path.join(__dirname, "..", "..", "data");
 		this.reader = new JSONReader();
 		this.validator = new QueryValidator();
@@ -172,6 +172,7 @@ export default class InsightFacade implements IInsightFacade {
 	}
 
 	public async performQuery(raw: unknown): Promise<InsightResult[]> {
+		//const factory = new QueryEngineFactory();
 		await this.ensureInitialized();
 		let query: Query;
 		try {
@@ -182,22 +183,16 @@ export default class InsightFacade implements IInsightFacade {
 			}
 			throw err;
 		}
-		const currDatasets = await this.listDatasets();
-		const currIds = new Array<string>();
-		for (const item of currDatasets) {
-			currIds.push(item.id);
-		}
-		this.validator.validateQuery(query, currIds);
-		const retrieval = this.datasets.get(this.retrieveDatasetId(query));
-		if (!retrieval) throw new InsightError("Invalid Dataset Referenced");
-		return this.engine.performQuery(query, retrieval);
-	}
+		await this.listDatasets();
+		const datasetId = this.validator.validateQuery(query, this.metadata);
+		let engine: BaseQueryEngine<Room | Section>;
+		let kind = this.metadata.get(datasetId)?.kind!;
+		if (kind === InsightDatasetKind.Sections) {
+			engine = new SectionQueryEngine(this.datasets.get(datasetId) as Section[]);
+		} else engine = new RoomQueryEngine(this.datasets.get(datasetId) as Room[]);
 
-	private retrieveDatasetId(query: Query): string {
-		if (query.options.columns.at(0) === undefined) throw new InsightError();
-		const id = query.options.columns.at(0)?.split("_").at(0);
-		if (!id) throw new InsightError("Columns references nonexistent dataset");
-		else return id;
+		//engine = factory.createEngine(kind, this.datasets.get(datasetId)!);
+		return engine.performQuery(query);
 	}
 
 	public async listDatasets(): Promise<InsightDataset[]> {

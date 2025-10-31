@@ -1,12 +1,16 @@
 import Decimal from "decimal.js";
-import { InsightError, InsightResult } from "../controller/IInsightFacade";
+import { InsightDatasetKind, InsightError, InsightResult } from "../controller/IInsightFacade";
 import { Section } from "../model/Section";
 import { ApplyRule, Transformations } from "./QueryTypes";
-import { QueryEngine } from "./QueryEngine";
+import { Room } from "../model/Room";
+import { SectionQueryEngine } from "./SectionQueryEngine";
+import { RoomQueryEngine } from "./RoomQueryEngine";
 
-export class TransformEngine {
-	public performTransformations(sections: Section[], trans: Transformations): InsightResult[] {
-		const groups = this.performGroup(sections, trans.group);
+export class TransformEngine<T> {
+	public performTransformations(data: T[], trans: Transformations, kind: InsightDatasetKind): InsightResult[] {
+		let groups: InsightResult[][];
+		if (kind === InsightDatasetKind.Sections) groups = this.performSectionsGroup(data as Section[], trans.group);
+		else groups = this.performRoomsGroup(data as Room[], trans.group);
 		return this.performApply(trans.apply, groups, trans.group);
 	}
 
@@ -68,7 +72,7 @@ export class TransformEngine {
 		}
 		return out;
 	}
-	private performGroup(sections: Section[], group: string[]): InsightResult[][] {
+	private performSectionsGroup(sections: Section[], group: string[]): InsightResult[][] {
 		const map = new Map<string, InsightResult[]>();
 		const prefix = group[0].split("_")[0];
 
@@ -79,9 +83,9 @@ export class TransformEngine {
 				const field = p[1];
 				// prefer string field, fallback to numeric field converted to string
 				try {
-					return String(QueryEngine.getSectionMField(section, field));
+					return String(SectionQueryEngine.getSectionMField(section, field));
 				} catch {
-					return QueryEngine.getSectionSField(section, field);
+					return SectionQueryEngine.getSectionSField(section, field);
 				}
 			});
 
@@ -106,5 +110,81 @@ export class TransformEngine {
 		}
 
 		return Array.from(map.values());
+	}
+	private performRoomsGroup(rooms: Room[], group: string[]): InsightResult[][] {
+		const map = new Map<string, InsightResult[]>();
+		const prefix = group[0].split("_")[0];
+
+		for (const room of rooms) {
+			const parts: string[] = group.map((g) => {
+				const p = g.split("_");
+				if (p.length !== 2) throw new InsightError("Invalid GROUP key: " + g);
+				const field = p[1];
+				// prefer string field, fallback to numeric field converted to string
+				try {
+					return String(this.getRoomMField(room, field));
+				} catch {
+					return this.getRoomSField(room, field);
+				}
+			});
+
+			const compound = parts.join("||");
+			if (!map.has(compound)) {
+				map.set(compound, []);
+			}
+
+			const result: InsightResult = {};
+			result[`${prefix}_lat`] = room.lat;
+			result[`${prefix}_lon`] = room.lon;
+			result[`${prefix}_seats`] = room.seats;
+			result[`${prefix}_fullname`] = room.fullname;
+			result[`${prefix}_shortname`] = room.shortname;
+			result[`${prefix}_number`] = room.number;
+			result[`${prefix}_name`] = room.name;
+			result[`${prefix}_address`] = room.address;
+			result[`${prefix}_type`] = room.type;
+			result[`${prefix}_furniture`] = room.furniture;
+			result[`${prefix}_href`] = room.href;
+
+			map.get(compound)!.push(result as InsightResult);
+		}
+
+		return Array.from(map.values());
+	}
+
+	private getRoomMField(room: Room, attribute: string): number {
+		switch (attribute) {
+			case "lat":
+				return room.lat;
+			case "lon":
+				return room.lon;
+			case "seats":
+				return room.seats;
+			default:
+				throw new InsightError("Invalid room attribute");
+		}
+	}
+
+	private getRoomSField(room: Room, attribute: string): string {
+		switch (attribute) {
+			case "fullname":
+				return room.fullname;
+			case "shortname":
+				return room.shortname;
+			case "number":
+				return room.number;
+			case "name":
+				return room.name;
+			case "address":
+				return room.address;
+			case "type":
+				return room.type;
+			case "furniture":
+				return room.fullname;
+			case "href":
+				return room.href;
+			default:
+				throw new InsightError("Invalid room attribute");
+		}
 	}
 }
