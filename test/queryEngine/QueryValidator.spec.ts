@@ -11,6 +11,67 @@ describe("QueryValidator", function () {
 		validator = new QueryValidator();
 	});
 	describe("validateQuery", function () {
+		it("should accept a complex room query", function () {
+			const res = reader.parseQuery({
+				WHERE: {
+					AND: [
+						{
+							IS: {
+								rooms_furniture: "*Table*",
+							},
+						},
+						{
+							GT: {
+								rooms_seats: 50,
+							},
+						},
+						{
+							OR: [
+								{
+									IS: {
+										rooms_name: "*CH*",
+									},
+								},
+								{
+									GT: {
+										rooms_lat: 49.268,
+									},
+								},
+								{
+									EQ: {
+										rooms_lon: 100,
+									},
+								},
+							],
+						},
+					],
+				},
+				OPTIONS: {
+					COLUMNS: [
+						"rooms_name",
+						"rooms_address",
+						"rooms_seats",
+						"rooms_lat",
+						"rooms_fullname",
+						"rooms_shortname",
+						"rooms_lon",
+						"rooms_href",
+						"rooms_number",
+						"rooms_type",
+						"rooms_furniture",
+					],
+					ORDER: "rooms_seats",
+				},
+			});
+			try {
+				validator.validateQuery(
+					res,
+					new Map<string, { kind: InsightDatasetKind }>([["rooms", { kind: InsightDatasetKind.Rooms }]])
+				);
+			} catch {
+				expect.fail("Should not have thrown an error");
+			}
+		});
 		it("should reject empty columns and empty WHERE", function () {
 			const query = reader.parseQuery({
 				WHERE: {},

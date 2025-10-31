@@ -2,6 +2,7 @@ import { expect } from "chai";
 import { JSONReader } from "../../src/queryEngine/JSONReader";
 import { Room } from "../../src/model/Room";
 import { RoomQueryEngine } from "../../src/queryEngine/RoomQueryEngine";
+import { InsightDatasetKind } from "../../src/controller/IInsightFacade";
 
 describe("RoomQueryEngine", function () {
 	let roomEngine: RoomQueryEngine;
@@ -1667,6 +1668,587 @@ describe("RoomQueryEngine", function () {
 				}).body.where
 			);
 			expect(result).to.have.lengthOf(4);
+		});
+
+		it("should handle complex query with all filters", function () {
+			const filter = parser.parseQuery({
+				WHERE: {
+					AND: [
+						{
+							IS: {
+								rooms_furniture: "*Table*",
+							},
+						},
+						{
+							GT: {
+								rooms_seats: 50,
+							},
+						},
+						{
+							OR: [
+								{
+									IS: {
+										rooms_name: "*CH*",
+									},
+								},
+								{
+									GT: {
+										rooms_lat: 49.268,
+									},
+								},
+								{
+									EQ: {
+										rooms_lon: 100,
+									},
+								},
+							],
+						},
+					],
+				},
+				OPTIONS: {
+					COLUMNS: [
+						"rooms_name",
+						"rooms_address",
+						"rooms_seats",
+						"rooms_lat",
+						"rooms_fullname",
+						"rooms_shortname",
+						"rooms_lon",
+						"rooms_href",
+						"rooms_number",
+						"rooms_type",
+						"rooms_furniture",
+					],
+					ORDER: "rooms_seats",
+				},
+			}).body.where;
+			const res = roomEngine.performQueryFilter(filter);
+			const expected = {
+				result: [
+					{
+						name: "UCLL_103",
+						address: "6331 Crescent Road V6T 1Z1",
+						seats: 55,
+						lat: 49.26867,
+						fullname: "The Leon and Thea Koerner University Centre",
+						shortname: "UCLL",
+						lon: -123.25692,
+						href: "http://students.ubc.ca/campus/discover/buildings-and-classrooms/room/UCLL-103",
+						number: "103",
+						type: "Open Design General Purpose",
+						furniture: "Classroom-Fixed Tables/Movable Chairs",
+					},
+					{
+						name: "BUCH_B208",
+						address: "1866 Main Mall",
+						seats: 56,
+						lat: 49.26826,
+						fullname: "Buchanan",
+						shortname: "BUCH",
+						lon: -123.25468,
+						href: "http://students.ubc.ca/campus/discover/buildings-and-classrooms/room/BUCH-B208",
+						number: "B208",
+						type: "Case Style",
+						furniture: "Classroom-Fixed Tables/Moveable Chairs",
+					},
+					{
+						name: "CHBE_103",
+						address: "2360 East Mall V6T 1Z3",
+						seats: 60,
+						lat: 49.26228,
+						fullname: "Chemical and Biological Engineering Building",
+						shortname: "CHBE",
+						lon: -123.24718,
+						href: "http://students.ubc.ca/campus/discover/buildings-and-classrooms/room/CHBE-103",
+						number: "103",
+						type: "Open Design General Purpose",
+						furniture: "Classroom-Movable Tables & Chairs",
+					},
+					{
+						name: "BUCH_D217",
+						address: "1866 Main Mall",
+						seats: 65,
+						lat: 49.26826,
+						fullname: "Buchanan",
+						shortname: "BUCH",
+						lon: -123.25468,
+						href: "http://students.ubc.ca/campus/discover/buildings-and-classrooms/room/BUCH-D217",
+						number: "D217",
+						type: "Tiered Large Group",
+						furniture: "Classroom-Fixed Tables/Movable Chairs",
+					},
+					{
+						name: "BUCH_D218",
+						address: "1866 Main Mall",
+						seats: 65,
+						lat: 49.26826,
+						fullname: "Buchanan",
+						shortname: "BUCH",
+						lon: -123.25468,
+						href: "http://students.ubc.ca/campus/discover/buildings-and-classrooms/room/BUCH-D218",
+						number: "D218",
+						type: "Tiered Large Group",
+						furniture: "Classroom-Fixed Tables/Movable Chairs",
+					},
+					{
+						name: "BUCH_D219",
+						address: "1866 Main Mall",
+						seats: 65,
+						lat: 49.26826,
+						fullname: "Buchanan",
+						shortname: "BUCH",
+						lon: -123.25468,
+						href: "http://students.ubc.ca/campus/discover/buildings-and-classrooms/room/BUCH-D219",
+						number: "D219",
+						type: "Tiered Large Group",
+						furniture: "Classroom-Fixed Tables/Movable Chairs",
+					},
+					{
+						name: "BUCH_D222",
+						address: "1866 Main Mall",
+						seats: 65,
+						lat: 49.26826,
+						fullname: "Buchanan",
+						shortname: "BUCH",
+						lon: -123.25468,
+						href: "http://students.ubc.ca/campus/discover/buildings-and-classrooms/room/BUCH-D222",
+						number: "D222",
+						type: "Case Style",
+						furniture: "Classroom-Fixed Tables/Movable Chairs",
+					},
+					{
+						name: "BRKX_2365",
+						address: "1874 East Mall",
+						seats: 70,
+						lat: 49.26862,
+						fullname: "Brock Hall Annex",
+						shortname: "BRKX",
+						lon: -123.25237,
+						href: "http://students.ubc.ca/campus/discover/buildings-and-classrooms/room/BRKX-2365",
+						number: "2365",
+						type: "Tiered Large Group",
+						furniture: "Classroom-Fixed Tables/Movable Chairs",
+					},
+					{
+						name: "ORCH_3074",
+						address: "6363 Agronomy Road",
+						seats: 72,
+						lat: 49.26048,
+						fullname: "Orchard Commons",
+						shortname: "ORCH",
+						lon: -123.24944,
+						href: "http://students.ubc.ca/campus/discover/buildings-and-classrooms/room/ORCH-3074",
+						number: "3074",
+						type: "Open Design General Purpose",
+						furniture: "Classroom-Movable Tables & Chairs",
+					},
+					{
+						name: "BUCH_B213",
+						address: "1866 Main Mall",
+						seats: 78,
+						lat: 49.26826,
+						fullname: "Buchanan",
+						shortname: "BUCH",
+						lon: -123.25468,
+						href: "http://students.ubc.ca/campus/discover/buildings-and-classrooms/room/BUCH-B213",
+						number: "B213",
+						type: "Case Style",
+						furniture: "Classroom-Fixed Tables/Movable Chairs",
+					},
+					{
+						name: "BUCH_B215",
+						address: "1866 Main Mall",
+						seats: 78,
+						lat: 49.26826,
+						fullname: "Buchanan",
+						shortname: "BUCH",
+						lon: -123.25468,
+						href: "http://students.ubc.ca/campus/discover/buildings-and-classrooms/room/BUCH-B215",
+						number: "B215",
+						type: "Case Style",
+						furniture: "Classroom-Fixed Tables/Moveable Chairs",
+					},
+					{
+						name: "BUCH_B313",
+						address: "1866 Main Mall",
+						seats: 78,
+						lat: 49.26826,
+						fullname: "Buchanan",
+						shortname: "BUCH",
+						lon: -123.25468,
+						href: "http://students.ubc.ca/campus/discover/buildings-and-classrooms/room/BUCH-B313",
+						number: "B313",
+						type: "Tiered Large Group",
+						furniture: "Classroom-Fixed Tables/Moveable Chairs",
+					},
+					{
+						name: "BUCH_B315",
+						address: "1866 Main Mall",
+						seats: 78,
+						lat: 49.26826,
+						fullname: "Buchanan",
+						shortname: "BUCH",
+						lon: -123.25468,
+						href: "http://students.ubc.ca/campus/discover/buildings-and-classrooms/room/BUCH-B315",
+						number: "B315",
+						type: "Tiered Large Group",
+						furniture: "Classroom-Fixed Tables/Movable Chairs",
+					},
+					{
+						name: "ANSO_207",
+						address: "6303 North West Marine Drive",
+						seats: 90,
+						lat: 49.26958,
+						fullname: "Anthropology and Sociology",
+						shortname: "ANSO",
+						lon: -123.25741,
+						href: "http://students.ubc.ca/campus/discover/buildings-and-classrooms/room/ANSO-207",
+						number: "207",
+						type: "Open Design General Purpose",
+						furniture: "Classroom-Moveable Tablets",
+					},
+					{
+						name: "CHEM_C124",
+						address: "2036 Main Mall",
+						seats: 90,
+						lat: 49.2659,
+						fullname: "Chemistry",
+						shortname: "CHEM",
+						lon: -123.25308,
+						href: "http://students.ubc.ca/campus/discover/buildings-and-classrooms/room/CHEM-C124",
+						number: "C124",
+						type: "Tiered Large Group",
+						furniture: "Classroom-Fixed Tablets",
+					},
+					{
+						name: "CHEM_C126",
+						address: "2036 Main Mall",
+						seats: 90,
+						lat: 49.2659,
+						fullname: "Chemistry",
+						shortname: "CHEM",
+						lon: -123.25308,
+						href: "http://students.ubc.ca/campus/discover/buildings-and-classrooms/room/CHEM-C126",
+						number: "C126",
+						type: "Tiered Large Group",
+						furniture: "Classroom-Fixed Tablets",
+					},
+					{
+						name: "ALRD_105",
+						address: "1822 East Mall",
+						seats: 94,
+						lat: 49.2699,
+						fullname: "Allard Hall (LAW)",
+						shortname: "ALRD",
+						lon: -123.25318,
+						href: "http://students.ubc.ca/campus/discover/buildings-and-classrooms/room/ALRD-105",
+						number: "105",
+						type: "Case Style",
+						furniture: "Classroom-Fixed Tables/Movable Chairs",
+					},
+					{
+						name: "CHBE_102",
+						address: "2360 East Mall V6T 1Z3",
+						seats: 94,
+						lat: 49.26228,
+						fullname: "Chemical and Biological Engineering Building",
+						shortname: "CHBE",
+						lon: -123.24718,
+						href: "http://students.ubc.ca/campus/discover/buildings-and-classrooms/room/CHBE-102",
+						number: "102",
+						type: "Tiered Large Group",
+						furniture: "Classroom-Fixed Tables/Movable Chairs",
+					},
+					{
+						name: "IONA_301",
+						address: "6000 Iona Drive",
+						seats: 100,
+						lat: 49.27106,
+						fullname: "Iona Building",
+						shortname: "IONA",
+						lon: -123.25042,
+						href: "http://students.ubc.ca/campus/discover/buildings-and-classrooms/room/IONA-301",
+						number: "301",
+						type: "Case Style",
+						furniture: "Classroom-Fixed Tables/Movable Chairs",
+					},
+					{
+						name: "BUCH_A202",
+						address: "1866 Main Mall",
+						seats: 108,
+						lat: 49.26826,
+						fullname: "Buchanan",
+						shortname: "BUCH",
+						lon: -123.25468,
+						href: "http://students.ubc.ca/campus/discover/buildings-and-classrooms/room/BUCH-A202",
+						number: "A202",
+						type: "Case Style",
+						furniture: "Classroom-Fixed Tables/Fixed Chairs",
+					},
+					{
+						name: "BUCH_A203",
+						address: "1866 Main Mall",
+						seats: 108,
+						lat: 49.26826,
+						fullname: "Buchanan",
+						shortname: "BUCH",
+						lon: -123.25468,
+						href: "http://students.ubc.ca/campus/discover/buildings-and-classrooms/room/BUCH-A203",
+						number: "A203",
+						type: "Case Style",
+						furniture: "Classroom-Fixed Tables/Fixed Chairs",
+					},
+					{
+						name: "CHEM_D200",
+						address: "2036 Main Mall",
+						seats: 114,
+						lat: 49.2659,
+						fullname: "Chemistry",
+						shortname: "CHEM",
+						lon: -123.25308,
+						href: "http://students.ubc.ca/campus/discover/buildings-and-classrooms/room/CHEM-D200",
+						number: "D200",
+						type: "Tiered Large Group",
+						furniture: "Classroom-Fixed Tablets",
+					},
+					{
+						name: "CHEM_D300",
+						address: "2036 Main Mall",
+						seats: 114,
+						lat: 49.2659,
+						fullname: "Chemistry",
+						shortname: "CHEM",
+						lon: -123.25308,
+						href: "http://students.ubc.ca/campus/discover/buildings-and-classrooms/room/CHEM-D300",
+						number: "D300",
+						type: "Tiered Large Group",
+						furniture: "Classroom-Fixed Tablets",
+					},
+					{
+						name: "BUCH_A103",
+						address: "1866 Main Mall",
+						seats: 131,
+						lat: 49.26826,
+						fullname: "Buchanan",
+						shortname: "BUCH",
+						lon: -123.25468,
+						href: "http://students.ubc.ca/campus/discover/buildings-and-classrooms/room/BUCH-A103",
+						number: "A103",
+						type: "Tiered Large Group",
+						furniture: "Classroom-Fixed Tablets",
+					},
+					{
+						name: "BUCH_A102",
+						address: "1866 Main Mall",
+						seats: 150,
+						lat: 49.26826,
+						fullname: "Buchanan",
+						shortname: "BUCH",
+						lon: -123.25468,
+						href: "http://students.ubc.ca/campus/discover/buildings-and-classrooms/room/BUCH-A102",
+						number: "A102",
+						type: "Tiered Large Group",
+						furniture: "Classroom-Fixed Tablets",
+					},
+					{
+						name: "BUCH_A104",
+						address: "1866 Main Mall",
+						seats: 150,
+						lat: 49.26826,
+						fullname: "Buchanan",
+						shortname: "BUCH",
+						lon: -123.25468,
+						href: "http://students.ubc.ca/campus/discover/buildings-and-classrooms/room/BUCH-A104",
+						number: "A104",
+						type: "Tiered Large Group",
+						furniture: "Classroom-Fixed Tablets",
+					},
+					{
+						name: "BUCH_A201",
+						address: "1866 Main Mall",
+						seats: 181,
+						lat: 49.26826,
+						fullname: "Buchanan",
+						shortname: "BUCH",
+						lon: -123.25468,
+						href: "http://students.ubc.ca/campus/discover/buildings-and-classrooms/room/BUCH-A201",
+						number: "A201",
+						type: "Tiered Large Group",
+						furniture: "Classroom-Fixed Tablets",
+					},
+					{
+						name: "CHBE_101",
+						address: "2360 East Mall V6T 1Z3",
+						seats: 200,
+						lat: 49.26228,
+						fullname: "Chemical and Biological Engineering Building",
+						shortname: "CHBE",
+						lon: -123.24718,
+						href: "http://students.ubc.ca/campus/discover/buildings-and-classrooms/room/CHBE-101",
+						number: "101",
+						type: "Tiered Large Group",
+						furniture: "Classroom-Fixed Tables/Movable Chairs",
+					},
+					{
+						name: "CHEM_B250",
+						address: "2036 Main Mall",
+						seats: 240,
+						lat: 49.2659,
+						fullname: "Chemistry",
+						shortname: "CHEM",
+						lon: -123.25308,
+						href: "http://students.ubc.ca/campus/discover/buildings-and-classrooms/room/CHEM-B250",
+						number: "B250",
+						type: "Tiered Large Group",
+						furniture: "Classroom-Fixed Tablets",
+					},
+					{
+						name: "CHEM_B150",
+						address: "2036 Main Mall",
+						seats: 265,
+						lat: 49.2659,
+						fullname: "Chemistry",
+						shortname: "CHEM",
+						lon: -123.25308,
+						href: "http://students.ubc.ca/campus/discover/buildings-and-classrooms/room/CHEM-B150",
+						number: "B150",
+						type: "Tiered Large Group",
+						furniture: "Classroom-Fixed Tablets",
+					},
+					{
+						name: "BUCH_A101",
+						address: "1866 Main Mall",
+						seats: 275,
+						lat: 49.26826,
+						fullname: "Buchanan",
+						shortname: "BUCH",
+						lon: -123.25468,
+						href: "http://students.ubc.ca/campus/discover/buildings-and-classrooms/room/BUCH-A101",
+						number: "A101",
+						type: "Tiered Large Group",
+						furniture: "Classroom-Fixed Tablets",
+					},
+					{
+						name: "SRC_220A",
+						address: "6000 Student Union Blvd",
+						seats: 299,
+						lat: 49.2683,
+						fullname: "Student Recreation Centre",
+						shortname: "SRC",
+						lon: -123.24894,
+						href: "http://students.ubc.ca/campus/discover/buildings-and-classrooms/room/SRC-220A",
+						number: "220A",
+						type: "TBD",
+						furniture: "Classroom-Movable Tables & Chairs",
+					},
+					{
+						name: "SRC_220B",
+						address: "6000 Student Union Blvd",
+						seats: 299,
+						lat: 49.2683,
+						fullname: "Student Recreation Centre",
+						shortname: "SRC",
+						lon: -123.24894,
+						href: "http://students.ubc.ca/campus/discover/buildings-and-classrooms/room/SRC-220B",
+						number: "220B",
+						type: "TBD",
+						furniture: "Classroom-Movable Tables & Chairs",
+					},
+					{
+						name: "SRC_220C",
+						address: "6000 Student Union Blvd",
+						seats: 299,
+						lat: 49.2683,
+						fullname: "Student Recreation Centre",
+						shortname: "SRC",
+						lon: -123.24894,
+						href: "http://students.ubc.ca/campus/discover/buildings-and-classrooms/room/SRC-220C",
+						number: "220C",
+						type: "TBD",
+						furniture: "Classroom-Movable Tables & Chairs",
+					},
+				],
+			};
+			expect(res.length).to.deep.equal(expected.result.length);
+			expect(expected.result.every((r) => res.includes(r)));
+		});
+
+		it("EMPTY filter returns all rooms", function () {
+			const all = roomEngine.performQueryFilter(
+				parser.parseQuery({ WHERE: {}, OPTIONS: { COLUMNS: ["rooms_name"] } }).body.where
+			);
+			expect(all).to.have.lengthOf(dataset.length);
+		});
+		it("MComparison LT returns rooms with seats < 60", function () {
+			const filter = parser.parseQuery({
+				WHERE: { LT: { rooms_seats: 60 } },
+				OPTIONS: { COLUMNS: ["rooms_name", "rooms_seats"] },
+			}).body.where;
+			const res = roomEngine.performQueryFilter(filter);
+			expect(res.length).to.be.greaterThan(0);
+			expect(res.every((r) => r.seats < 60)).to.be.true;
+		});
+		it("MComparison EQ finds rooms with exactly 108 seats", function () {
+			const filter = parser.parseQuery({
+				WHERE: { EQ: { rooms_seats: 108 } },
+				OPTIONS: { COLUMNS: ["rooms_name", "rooms_seats"] },
+			}).body.where;
+			const res = roomEngine.performQueryFilter(filter);
+			expect(res.length).to.be.at.least(1);
+			expect(res.some((r) => r.name === "BUCH_A202")).to.be.true;
+			expect(res.every((r) => r.seats === 108)).to.be.true;
+		});
+		it("Logic OR returns union and deduplicates identical subresults", function () {
+			const filter = parser.parseQuery({
+				WHERE: {
+					OR: [
+						{ IS: { rooms_shortname: "BUCH" } },
+						{ IS: { rooms_shortname: "LSK" } },
+						{ IS: { rooms_shortname: "BUCH" } }, // duplicate intentionally
+					],
+				},
+				OPTIONS: { COLUMNS: ["rooms_shortname", "rooms_name"] },
+			}).body.where;
+			const res = roomEngine.performQueryFilter(filter);
+			const shortnames = new Set(res.map((r) => r.shortname));
+			expect(shortnames.has("BUCH")).to.be.true;
+			expect(shortnames.has("LSK")).to.be.true;
+			// ensure no duplicated room names in results
+			const names = res.map((r) => r.name);
+			expect(new Set(names).size).to.equal(names.length);
+		});
+		it("Negation (NOT) excludes matching rooms (BUCH)", function () {
+			const filter = parser.parseQuery({
+				WHERE: { NOT: { IS: { rooms_shortname: "BUCH" } } },
+				OPTIONS: { COLUMNS: ["rooms_shortname", "rooms_name"] },
+			}).body.where;
+			const res = roomEngine.performQueryFilter(filter);
+			expect(res.every((r) => r.shortname !== "BUCH")).to.be.true;
+			expect(res.length).to.be.lessThan(dataset.length);
+		});
+		it("SComparison wildcard prefix/suffix matching", function () {
+			const filter1 = parser.parseQuery({
+				WHERE: { IS: { rooms_name: "BUCH_*" } },
+				OPTIONS: { COLUMNS: ["rooms_name"] },
+			}).body.where;
+			const res1 = roomEngine.performQueryFilter(filter1);
+			expect(res1.length).to.be.greaterThan(0);
+			expect(res1.every((r) => r.name.startsWith("BUCH_"))).to.be.true;
+
+			const filter2 = parser.parseQuery({
+				WHERE: { IS: { rooms_address: "*Main Mall" } },
+				OPTIONS: { COLUMNS: ["rooms_address"] },
+			}).body.where;
+			const res2 = roomEngine.performQueryFilter(filter2);
+			expect(res2.length).to.be.greaterThan(0);
+			expect(res2.every((r) => r.address.endsWith("Main Mall"))).to.be.true;
+		});
+	});
+
+	describe("getKind", function () {
+		it("should return a valid Rooms kind", function () {
+			const result = roomEngine.getKind();
+			expect(result).to.deep.equal(InsightDatasetKind.Rooms);
 		});
 	});
 });

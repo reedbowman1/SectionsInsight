@@ -8,7 +8,7 @@ export class RoomQueryEngine extends BaseQueryEngine<Room> {
 		super(dataset);
 	}
 
-	protected getKind(): InsightDatasetKind {
+	public getKind(): InsightDatasetKind {
 		return InsightDatasetKind.Rooms;
 	}
 
