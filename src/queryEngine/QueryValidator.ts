@@ -176,7 +176,7 @@ export class QueryValidator {
 		return input;
 	}
 
-	private validateKey(key: string, token: string) {
+	private validateKey(key: string, token: string): void {
 		if (key === "") throw new InsightError("Referenced dataset cannot be an empty string");
 		const parts = key.split("_");
 		if (parts.length !== 2) {

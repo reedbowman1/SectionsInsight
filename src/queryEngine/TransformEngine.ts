@@ -4,7 +4,6 @@ import { Section } from "../model/Section";
 import { ApplyRule, Transformations } from "./QueryTypes";
 import { Room } from "../model/Room";
 import { SectionQueryEngine } from "./SectionQueryEngine";
-import { RoomQueryEngine } from "./RoomQueryEngine";
 
 export class TransformEngine<T> {
 	public performTransformations(data: T[], trans: Transformations, kind: InsightDatasetKind): InsightResult[] {
@@ -180,7 +179,7 @@ export class TransformEngine<T> {
 			case "type":
 				return room.type;
 			case "furniture":
-				return room.fullname;
+				return room.furniture;
 			case "href":
 				return room.href;
 			default:

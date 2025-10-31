@@ -186,7 +186,7 @@ export default class InsightFacade implements IInsightFacade {
 		await this.listDatasets();
 		const datasetId = this.validator.validateQuery(query, this.metadata);
 		let engine: BaseQueryEngine<Room | Section>;
-		let kind = this.metadata.get(datasetId)?.kind!;
+		const kind = this.metadata.get(datasetId)?.kind!;
 		if (kind === InsightDatasetKind.Sections) {
 			engine = new SectionQueryEngine(this.datasets.get(datasetId) as Section[]);
 		} else engine = new RoomQueryEngine(this.datasets.get(datasetId) as Room[]);

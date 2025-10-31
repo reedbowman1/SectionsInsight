@@ -1,6 +1,5 @@
 import { expect } from "chai";
 import { JSONReader } from "../../src/queryEngine/JSONReader";
-import { MComparison, SComparison } from "../../src/queryEngine/QueryTypes";
 import { Room } from "../../src/model/Room";
 import { RoomQueryEngine } from "../../src/queryEngine/RoomQueryEngine";
 
@@ -1667,7 +1666,6 @@ describe("RoomQueryEngine", function () {
 					},
 				}).body.where
 			);
-			console.log(result);
 			expect(result).to.have.lengthOf(4);
 		});
 	});

@@ -10,7 +10,7 @@ export abstract class BaseQueryEngine<T> {
 		this.dataset = dataset;
 	}
 
-	public setDataset(dataset: T[]) {
+	public setDataset(dataset: T[]): void {
 		this.dataset = dataset;
 	}
 
