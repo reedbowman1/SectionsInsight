@@ -239,11 +239,11 @@ describe("SectionQueryEngine", function () {
 		// });
 	});
 
-	describe("handleSComparison", function () {
+	describe("PerformQueryFilter", function () {
 		it("should return a valid list containing one section given a simple SComparison filter", function () {
 			let result;
 			try {
-				result = sectionEngine.handleSComparison({
+				result = sectionEngine.performQueryFilter({
 					type: "SCOMPARISON",
 					op: "IS",
 					key: "sections_dept",
@@ -280,9 +280,6 @@ describe("SectionQueryEngine", function () {
 				},
 			]);
 		});
-	});
-
-	describe("PerformQueryFilter", function () {
 		it("should return a valid list containing one section given a simple filter", function () {
 			let result;
 			try {
