@@ -33,6 +33,7 @@ export default class InsightFacade implements IInsightFacade {
 	private initialized: boolean = false;
 	private reader: JSONReader;
 	private validator: QueryValidator;
+	private factory: QueryEngineFactory;
 
 	constructor() {
 		this.datasets = new Map();
@@ -41,6 +42,7 @@ export default class InsightFacade implements IInsightFacade {
 		this.dataDir = path.join(__dirname, "..", "..", "data");
 		this.reader = new JSONReader();
 		this.validator = new QueryValidator();
+		this.factory = new QueryEngineFactory();
 	}
 
 	private async ensureInitialized(): Promise<void> {
@@ -173,7 +175,6 @@ export default class InsightFacade implements IInsightFacade {
 	}
 
 	public async performQuery(raw: unknown): Promise<InsightResult[]> {
-		const factory = new QueryEngineFactory();
 		await this.ensureInitialized();
 		let query: Query;
 		try {
@@ -192,7 +193,7 @@ export default class InsightFacade implements IInsightFacade {
 			engine = new SectionQueryEngine(this.datasets.get(datasetId) as Section[]);
 		} else engine = new RoomQueryEngine(this.datasets.get(datasetId) as Room[]);
 
-		engine = factory.createEngine(kind, this.datasets.get(datasetId)!);
+		engine = this.factory.createEngine(kind, this.datasets.get(datasetId)!);
 		return engine.performQuery(query);
 	}
 
