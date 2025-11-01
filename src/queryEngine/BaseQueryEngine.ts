@@ -1,10 +1,17 @@
-import { InsightDatasetKind, InsightResult, ResultTooLargeError } from "../controller/IInsightFacade";
-import { Filter, Options, Query } from "./QueryTypes";
+import { InsightDatasetKind, InsightError, InsightResult, ResultTooLargeError } from "../controller/IInsightFacade";
+import { Filter, LogicComparison, MComparison, Negation, Options, Query, SComparison } from "./QueryTypes";
 import { TransformEngine } from "./TransformEngine";
 
 export abstract class BaseQueryEngine<T> {
 	protected dataset: T[];
 	protected static readonly MAX_RESULT_LENGTH = 5000;
+
+	protected abstract getKind(): InsightDatasetKind;
+	protected abstract generateResults(items: T[], columns: string[]): InsightResult[];
+	protected abstract handleMComparisonLT(filter: MComparison): T[];
+	protected abstract handleMComparisonGT(filter: MComparison): T[];
+	protected abstract handleMComparisonEQ(filter: MComparison): T[];
+	protected abstract handleSComparison(filter: SComparison): T[];
 
 	constructor(dataset: T[]) {
 		this.dataset = dataset;
@@ -27,9 +34,23 @@ export abstract class BaseQueryEngine<T> {
 		return this.sortResults(query.options, results);
 	}
 
-	protected abstract getKind(): InsightDatasetKind;
-	protected abstract performQueryFilter(filter: Filter): T[];
-	protected abstract generateResults(items: T[], columns: string[]): InsightResult[];
+	public performQueryFilter(filter: Filter): T[] {
+		switch (filter.type) {
+			case "EMPTY":
+				const data: T[] = this.dataset;
+				return data;
+			case "LOGIC":
+				return this.handleLogicComparison(filter as LogicComparison);
+			case "MCOMPARISON":
+				return this.handleMComparison(filter as MComparison);
+			case "SCOMPARISON":
+				return this.handleSComparison(filter as SComparison);
+			case "NEGATION":
+				return this.handleNegation(filter as Negation);
+			default:
+				throw new InsightError("Invalid filter type");
+		}
+	}
 
 	private sortResults(options: Options, results: InsightResult[]): InsightResult[] {
 		if (options.order) {
@@ -42,6 +63,62 @@ export abstract class BaseQueryEngine<T> {
 				return Number(aVal) - Number(bVal);
 			});
 		}
+		return results;
+	}
+
+	protected handleMComparison(filter: MComparison): T[] {
+		switch (filter.op) {
+			case "LT":
+				return this.handleMComparisonLT(filter);
+			case "GT":
+				return this.handleMComparisonGT(filter);
+			case "EQ":
+				return this.handleMComparisonEQ(filter);
+		}
+	}
+
+	protected handleNegation(filter: Negation): T[] {
+		const allItems = this.performQueryFilter({
+			type: "EMPTY",
+			op: "EMPTY",
+		});
+		const negatedSet = new Set<T>(this.performQueryFilter(filter.filter));
+		return allItems.filter((item) => !negatedSet.has(item));
+	}
+
+	protected handleLogicComparison(filter: LogicComparison): T[] {
+		const filterList = filter.filterList;
+		let results: T[] = [];
+		if (filter.op === "AND") {
+			results = this.handleAnd(filterList);
+		} else if (filter.op === "OR") {
+			results = this.handleOr(filterList);
+		}
+		return results;
+	}
+
+	protected handleAnd(filterList: Filter[]): T[] {
+		const allResults: T[][] = filterList.map((subFilter) => this.performQueryFilter(subFilter));
+		return allResults.reduce((acc, curr) => acc.filter((item) => curr.includes(item)));
+	}
+
+	protected handleOr(filterList: Filter[]): T[] {
+		const results: T[] = [];
+		const allResults: T[][] = [];
+
+		for (const subFilter of filterList) {
+			const subResults = this.performQueryFilter(subFilter);
+			allResults.push(subResults);
+		}
+		const seen = new Set<T>();
+		allResults.forEach((arr) => {
+			arr.forEach((item) => {
+				if (!seen.has(item)) {
+					seen.add(item);
+					results.push(item);
+				}
+			});
+		});
 		return results;
 	}
 
