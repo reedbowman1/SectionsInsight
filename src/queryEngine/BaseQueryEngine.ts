@@ -17,10 +17,6 @@ export abstract class BaseQueryEngine<T> {
 		this.dataset = dataset;
 	}
 
-	public setDataset(dataset: T[]): void {
-		this.dataset = dataset;
-	}
-
 	public performQuery(query: Query): InsightResult[] {
 		const filtered = this.performQueryFilter(query.body.where);
 		if (filtered.length > BaseQueryEngine.MAX_RESULT_LENGTH) throw new ResultTooLargeError();
@@ -85,15 +81,7 @@ export abstract class BaseQueryEngine<T> {
 
 				const numA = Number(aVal);
 				const numB = Number(bVal);
-				const bothNumbers = !Number.isNaN(numA) && !Number.isNaN(numB);
-
-				if (bothNumbers) {
-					if (numA !== numB) return (numA - numB) * directionMultiplier;
-					continue;
-				}
-
-				const cmp = String(aVal).localeCompare(String(bVal));
-				if (cmp !== 0) return cmp * directionMultiplier;
+				if (numA !== numB) return (numA - numB) * directionMultiplier;
 			}
 			return 0;
 		});

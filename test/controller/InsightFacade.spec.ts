@@ -6,6 +6,7 @@ import {
 	NotFoundError,
 } from "../../src/controller/IInsightFacade";
 import InsightFacade from "../../src/controller/InsightFacade";
+import { Sort } from "../../src/queryEngine/QueryTypes";
 import { clearDisk, getContentFromArchives, loadTestQuery } from "../TestUtil";
 
 import { expect, use } from "chai";
@@ -25,10 +26,12 @@ describe("InsightFacade", function () {
 
 	// Declare datasets used in tests. You should add more datasets like this!
 	let sections: string;
+	//let rooms: string;
 
 	before(async function () {
 		// This block runs once and loads the datasets.
 		sections = await getContentFromArchives("pair.zip");
+		//rooms = await getContentFromArchives(xxx);
 
 		// Just in case there is anything hanging around from a previous run of the test suite
 		await clearDisk();
@@ -350,7 +353,9 @@ describe("InsightFacade", function () {
 			});
 
 			const options = (input as any).OPTIONS;
-			if (options?.ORDER) {
+			if (options?.ORDER?.dir) {
+				checkSorted(options.ORDER as Sort, result, 0);
+			} else if (options?.ORDER) {
 				const orderKey = options.ORDER;
 				for (let i = 0; i < result.length - 1; i++) {
 					const a = (result[i] as any)[orderKey];
@@ -363,12 +368,44 @@ describe("InsightFacade", function () {
 			}
 		}
 
+		function checkSorted(order: Sort, result: InsightResult[], keyIndex: number): void {
+			const orderKeys = order.keys;
+			for (let i = 0; i < result.length - 1; i++) {
+				let a = (result[i] as any)[orderKeys[keyIndex]];
+				let b = (result[i + 1] as any)[orderKeys[keyIndex]];
+				if (a === b && orderKeys[keyIndex + 1]) {
+					let equalResults: InsightResult[] = [];
+					while (
+						result[i + 1] &&
+						(result[i] as InsightResult)[orderKeys[keyIndex]] === (result[i + 1] as any)[orderKeys[keyIndex]]
+					) {
+						equalResults.push(result[i]);
+						i++;
+					}
+					equalResults.push(result[i]);
+					checkSorted(order, equalResults, keyIndex + 1);
+					a = (result[i] as any)[orderKeys[keyIndex]];
+					if (!result[i + 1]) continue;
+					b = (result[i + 1] as any)[orderKeys[keyIndex]];
+				}
+
+				if (order.dir === "UP") {
+					const cmp = typeof a === "number" && typeof b === "number" ? a <= b : String(a).localeCompare(String(b)) <= 0;
+					expect(cmp, `result not sorted ascending (low->high) by ${orderKeys[keyIndex]} at index ${i}`).to.be.true;
+				} else {
+					const cmp = typeof a === "number" && typeof b === "number" ? a >= b : String(a).localeCompare(String(b)) >= 0;
+					expect(cmp, `result not sorted ascending (high->low) by ${orderKeys[keyIndex]} at index ${i}`).to.be.true;
+				}
+			}
+		}
+
 		before(async function () {
 			facade = new InsightFacade();
 			// Add the datasets to InsightFacade once.
 			// Will *fail* if there is a problem reading ANY dataset.
 			const loadDatasetPromises: Promise<string[]>[] = [
 				facade.addDataset("sections", sections, InsightDatasetKind.Sections),
+				//facade.addDataset("rooms", rooms, InsightDatasetKind.Rooms),
 			];
 
 			try {
@@ -523,6 +560,7 @@ describe("InsightFacade", function () {
 		it("[valid/simpleSort.json] Query with a simple Sort", checkQuery);
 		it("[valid/complexSort.json] Query with a complex Sort", checkQuery);
 		//it("[valid/validRoomTest.json] Query with a simple Room type", checkQuery);
+		//it("[valid/complexRoomQuery.json] Query with a complex Room type", checkQuery);
 
 		it("[invalid/invalid.json] Query missing WHERE", checkQuery);
 		it("[invalid/asteriskInMiddleOfString.json] query with asterisk 'in the middle'", checkQuery);
