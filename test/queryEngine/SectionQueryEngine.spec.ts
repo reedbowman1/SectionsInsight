@@ -1,23 +1,11 @@
 import { expect } from "chai";
 import { JSONReader } from "../../src/queryEngine/JSONReader";
 import { MComparison, SComparison } from "../../src/queryEngine/QueryTypes";
-import { QueryEngine } from "../../src/queryEngine/QueryEngine";
+import { Section } from "../../src/model/Section";
+import { SectionQueryEngine } from "../../src/queryEngine/SectionQueryEngine";
 
-export interface Section {
-	dept: string;
-	id: string;
-	avg: number;
-	instructor: string;
-	title: string;
-	pass: number;
-	fail: number;
-	audit: number;
-	uuid: string;
-	year: number;
-}
-
-describe("QueryEngine", function () {
-	let engine: QueryEngine;
+describe("SectionQueryEngine", function () {
+	let sectionEngine: SectionQueryEngine;
 	let parser: JSONReader;
 	const dataset: Section[] = [
 		{
@@ -71,17 +59,17 @@ describe("QueryEngine", function () {
 	];
 
 	before(function () {
-		engine = new QueryEngine();
+		//engine = new QueryEngine();
 		parser = new JSONReader();
 	});
 
 	beforeEach(function () {
-		engine.setDataset(dataset);
+		sectionEngine = new SectionQueryEngine(dataset);
 	});
 
 	describe("performQuery", function () {
 		it("should accept a valid simple group", function () {
-			const result = engine.performQuery(
+			const result = sectionEngine.performQuery(
 				parser.parseQuery({
 					WHERE: {},
 					OPTIONS: {
@@ -92,14 +80,13 @@ describe("QueryEngine", function () {
 						GROUP: ["sections_dept"],
 						APPLY: [],
 					},
-				}),
-				dataset
+				})
 			);
 			expect(result).to.have.lengthOf(3);
 		});
 
 		it("should accept a valid simple group", function () {
-			const result = engine.performQuery(
+			const result = sectionEngine.performQuery(
 				parser.parseQuery({
 					WHERE: {},
 					OPTIONS: {
@@ -110,8 +97,7 @@ describe("QueryEngine", function () {
 						GROUP: ["sections_dept"],
 						APPLY: [],
 					},
-				}),
-				dataset
+				})
 			);
 			expect(result).to.have.lengthOf(3);
 		});
@@ -119,7 +105,7 @@ describe("QueryEngine", function () {
 
 	describe("performQueryFilter", function () {
 		it("should handle empty WHERE clause", function () {
-			const result = engine.performQueryFilter(
+			const result = sectionEngine.performQueryFilter(
 				parser.parseQuery({
 					WHERE: {},
 					OPTIONS: {
@@ -132,7 +118,7 @@ describe("QueryEngine", function () {
 		});
 
 		it("should handle simple IS comparison", function () {
-			const result = engine.performQueryFilter(
+			const result = sectionEngine.performQueryFilter(
 				parser.parseQuery({
 					WHERE: {
 						IS: {
@@ -149,7 +135,7 @@ describe("QueryEngine", function () {
 
 		it("should handle GT comparison", function () {
 			try {
-				const result = engine.performQueryFilter(
+				const result = sectionEngine.performQueryFilter(
 					parser.parseQuery({
 						WHERE: {
 							GT: {
@@ -169,7 +155,7 @@ describe("QueryEngine", function () {
 		});
 
 		it("should handle complex AND query", function () {
-			const result = engine.performQueryFilter(
+			const result = sectionEngine.performQueryFilter(
 				parser.parseQuery({
 					WHERE: {
 						AND: [
@@ -194,7 +180,7 @@ describe("QueryEngine", function () {
 		});
 
 		it("should handle NOT query", function () {
-			const result = engine.performQueryFilter(
+			const result = sectionEngine.performQueryFilter(
 				parser.parseQuery({
 					WHERE: {
 						NOT: {
@@ -212,7 +198,7 @@ describe("QueryEngine", function () {
 		});
 
 		it("should handle complex OR query", function () {
-			const result = engine.performQueryFilter(
+			const result = sectionEngine.performQueryFilter(
 				parser.parseQuery({
 					WHERE: {
 						OR: [
@@ -253,11 +239,11 @@ describe("QueryEngine", function () {
 		// });
 	});
 
-	describe("handleSComparison", function () {
+	describe("PerformQueryFilter", function () {
 		it("should return a valid list containing one section given a simple SComparison filter", function () {
 			let result;
 			try {
-				result = engine.handleSComparison({
+				result = sectionEngine.performQueryFilter({
 					type: "SCOMPARISON",
 					op: "IS",
 					key: "sections_dept",
@@ -294,13 +280,10 @@ describe("QueryEngine", function () {
 				},
 			]);
 		});
-	});
-
-	describe("PerformQueryFilter", function () {
 		it("should return a valid list containing one section given a simple filter", function () {
 			let result;
 			try {
-				result = engine.performQueryFilter({
+				result = sectionEngine.performQueryFilter({
 					type: "SCOMPARISON",
 					op: "IS",
 					key: "sections_dept",
@@ -340,7 +323,7 @@ describe("QueryEngine", function () {
 
 		it("should work with a simple GT filter", function () {
 			try {
-				const result = engine.performQueryFilter({
+				const result = sectionEngine.performQueryFilter({
 					type: "MCOMPARISON",
 					op: "GT",
 					key: "sections_avg",

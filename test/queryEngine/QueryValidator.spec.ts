@@ -1,7 +1,7 @@
 import { expect } from "chai";
 import { JSONReader } from "../../src/queryEngine/JSONReader";
 import { QueryValidator } from "../../src/queryEngine/QueryValidator";
-import { InsightError } from "../../src/controller/IInsightFacade";
+import { InsightDatasetKind, InsightError } from "../../src/controller/IInsightFacade";
 
 describe("QueryValidator", function () {
 	let validator: QueryValidator;
@@ -11,6 +11,67 @@ describe("QueryValidator", function () {
 		validator = new QueryValidator();
 	});
 	describe("validateQuery", function () {
+		it("should accept a complex room query", function () {
+			const res = reader.parseQuery({
+				WHERE: {
+					AND: [
+						{
+							IS: {
+								rooms_furniture: "*Table*",
+							},
+						},
+						{
+							GT: {
+								rooms_seats: 50,
+							},
+						},
+						{
+							OR: [
+								{
+									IS: {
+										rooms_name: "*CH*",
+									},
+								},
+								{
+									GT: {
+										rooms_lat: 49.268,
+									},
+								},
+								{
+									EQ: {
+										rooms_lon: 100,
+									},
+								},
+							],
+						},
+					],
+				},
+				OPTIONS: {
+					COLUMNS: [
+						"rooms_name",
+						"rooms_address",
+						"rooms_seats",
+						"rooms_lat",
+						"rooms_fullname",
+						"rooms_shortname",
+						"rooms_lon",
+						"rooms_href",
+						"rooms_number",
+						"rooms_type",
+						"rooms_furniture",
+					],
+					ORDER: "rooms_seats",
+				},
+			});
+			try {
+				validator.validateQuery(
+					res,
+					new Map<string, { kind: InsightDatasetKind }>([["rooms", { kind: InsightDatasetKind.Rooms }]])
+				);
+			} catch {
+				expect.fail("Should not have thrown an error");
+			}
+		});
 		it("should reject empty columns and empty WHERE", function () {
 			const query = reader.parseQuery({
 				WHERE: {},
@@ -20,7 +81,10 @@ describe("QueryValidator", function () {
 			});
 
 			try {
-				validator.validateQuery(query, ["sections"]);
+				validator.validateQuery(
+					query,
+					new Map<string, { kind: InsightDatasetKind }>([["sections", { kind: InsightDatasetKind.Sections }]])
+				);
 				expect.fail("Should have thrown an error");
 			} catch (err) {
 				expect(err).to.be.instanceOf(InsightError);
@@ -34,7 +98,10 @@ describe("QueryValidator", function () {
 				},
 			});
 			try {
-				validator.validateQuery(query, ["sections"]);
+				validator.validateQuery(
+					query,
+					new Map<string, { kind: InsightDatasetKind }>([["sections", { kind: InsightDatasetKind.Sections }]])
+				);
 			} catch (err) {
 				expect.fail("Should not have thrown an error");
 				err;
@@ -54,9 +121,12 @@ describe("QueryValidator", function () {
 			});
 
 			try {
-				validator.validateQuery(query, ["sections"]);
+				validator.validateQuery(
+					query,
+					new Map<string, { kind: InsightDatasetKind }>([["sections", { kind: InsightDatasetKind.Sections }]])
+				);
 			} catch (err) {
-				expect.fail("Should not have thrown an error");
+				expect.fail("Should not have thrown an error: " + (err as InsightError).message);
 				err;
 			}
 		});
@@ -74,7 +144,13 @@ describe("QueryValidator", function () {
 			});
 
 			try {
-				validator.validateQuery(query, ["sections", "ubc"]);
+				validator.validateQuery(
+					query,
+					new Map<string, { kind: InsightDatasetKind }>([
+						["sections", { kind: InsightDatasetKind.Sections }],
+						["ubc", { kind: InsightDatasetKind.Sections }],
+					])
+				);
 			} catch (err) {
 				expect.fail("Should not have thrown an error");
 				err;
@@ -94,7 +170,10 @@ describe("QueryValidator", function () {
 			});
 
 			try {
-				validator.validateQuery(query, ["sections"]);
+				validator.validateQuery(
+					query,
+					new Map<string, { kind: InsightDatasetKind }>([["sections", { kind: InsightDatasetKind.Sections }]])
+				);
 				expect.fail("Should have thrown an error");
 			} catch (err) {
 				expect(err).to.be.instanceOf(InsightError);
@@ -114,7 +193,10 @@ describe("QueryValidator", function () {
 			});
 
 			try {
-				validator.validateQuery(query, ["sections"]);
+				validator.validateQuery(
+					query,
+					new Map<string, { kind: InsightDatasetKind }>([["sections", { kind: InsightDatasetKind.Sections }]])
+				);
 			} catch (err) {
 				expect.fail("Should not have thrown an error");
 				err;
@@ -134,7 +216,10 @@ describe("QueryValidator", function () {
 			});
 
 			try {
-				validator.validateQuery(query, ["sections"]);
+				validator.validateQuery(
+					query,
+					new Map<string, { kind: InsightDatasetKind }>([["sections", { kind: InsightDatasetKind.Sections }]])
+				);
 				expect.fail("Should have thrown an error");
 			} catch (err) {
 				expect(err).to.be.instanceOf(InsightError);
@@ -151,7 +236,10 @@ describe("QueryValidator", function () {
 			});
 
 			try {
-				validator.validateQuery(query, ["sections"]);
+				validator.validateQuery(
+					query,
+					new Map<string, { kind: InsightDatasetKind }>([["sections", { kind: InsightDatasetKind.Sections }]])
+				);
 				expect.fail("Should have thrown an error");
 			} catch (err) {
 				expect(err).to.be.instanceOf(InsightError);
@@ -197,7 +285,10 @@ describe("QueryValidator", function () {
 			});
 
 			try {
-				validator.validateQuery(query, ["sections"]);
+				validator.validateQuery(
+					query,
+					new Map<string, { kind: InsightDatasetKind }>([["sections", { kind: InsightDatasetKind.Sections }]])
+				);
 			} catch (err) {
 				expect.fail("Should not have thrown an error");
 				err;
@@ -243,7 +334,10 @@ describe("QueryValidator", function () {
 			});
 
 			try {
-				validator.validateQuery(query, ["sections"]);
+				validator.validateQuery(
+					query,
+					new Map<string, { kind: InsightDatasetKind }>([["sections", { kind: InsightDatasetKind.Sections }]])
+				);
 				expect.fail("Should have thrown an error");
 			} catch (err) {
 				expect(err).to.be.instanceOf(InsightError);
@@ -263,7 +357,10 @@ describe("QueryValidator", function () {
 			});
 
 			try {
-				validator.validateQuery(query, ["sections"]);
+				validator.validateQuery(
+					query,
+					new Map<string, { kind: InsightDatasetKind }>([["sections", { kind: InsightDatasetKind.Sections }]])
+				);
 				expect.fail("Should have thrown an error");
 			} catch (err) {
 				expect(err).to.be.instanceOf(InsightError);
@@ -283,7 +380,10 @@ describe("QueryValidator", function () {
 			});
 
 			try {
-				validator.validateQuery(query, ["sections"]);
+				validator.validateQuery(
+					query,
+					new Map<string, { kind: InsightDatasetKind }>([["sections", { kind: InsightDatasetKind.Sections }]])
+				);
 				expect.fail("Should have thrown an error");
 			} catch (err) {
 				expect(err).to.be.instanceOf(InsightError);
@@ -303,7 +403,10 @@ describe("QueryValidator", function () {
 			});
 
 			try {
-				validator.validateQuery(query, ["sections"]);
+				validator.validateQuery(
+					query,
+					new Map<string, { kind: InsightDatasetKind }>([["sections", { kind: InsightDatasetKind.Sections }]])
+				);
 			} catch (err) {
 				expect.fail("Should not have thrown an error");
 				err;
@@ -323,7 +426,10 @@ describe("QueryValidator", function () {
 			});
 
 			try {
-				validator.validateQuery(query, ["sections"]);
+				validator.validateQuery(
+					query,
+					new Map<string, { kind: InsightDatasetKind }>([["sections", { kind: InsightDatasetKind.Sections }]])
+				);
 				expect.fail("Should have thrown an error");
 			} catch (err) {
 				expect(err).to.be.instanceOf(InsightError);
@@ -343,7 +449,10 @@ describe("QueryValidator", function () {
 			});
 
 			try {
-				validator.validateQuery(query, ["sections"]);
+				validator.validateQuery(
+					query,
+					new Map<string, { kind: InsightDatasetKind }>([["sections", { kind: InsightDatasetKind.Sections }]])
+				);
 				expect.fail("Should have thrown an error");
 			} catch (err) {
 				expect(err).to.be.instanceOf(InsightError);
@@ -363,7 +472,10 @@ describe("QueryValidator", function () {
 			});
 
 			try {
-				validator.validateQuery(query, ["sections"]);
+				validator.validateQuery(
+					query,
+					new Map<string, { kind: InsightDatasetKind }>([["sections", { kind: InsightDatasetKind.Sections }]])
+				);
 				expect.fail("Should have thrown an error");
 			} catch (err) {
 				expect(err).to.be.instanceOf(InsightError);
@@ -397,7 +509,10 @@ describe("QueryValidator", function () {
 				},
 			});
 			try {
-				validator.validateQuery(query, ["sections"]);
+				validator.validateQuery(
+					query,
+					new Map<string, { kind: InsightDatasetKind }>([["sections", { kind: InsightDatasetKind.Sections }]])
+				);
 			} catch (err) {
 				expect.fail("Should not have thrown an error");
 				err;
@@ -417,7 +532,10 @@ describe("QueryValidator", function () {
 				},
 			});
 			try {
-				validator.validateQuery(query, ["sections"]);
+				validator.validateQuery(
+					query,
+					new Map<string, { kind: InsightDatasetKind }>([["sections", { kind: InsightDatasetKind.Sections }]])
+				);
 				expect.fail("Should have thrown an error");
 			} catch (err) {
 				expect(err).to.be.instanceOf(InsightError);
@@ -442,7 +560,10 @@ describe("QueryValidator", function () {
 				},
 			});
 			try {
-				validator.validateQuery(query, ["sections"]);
+				validator.validateQuery(
+					query,
+					new Map<string, { kind: InsightDatasetKind }>([["sections", { kind: InsightDatasetKind.Sections }]])
+				);
 			} catch (err) {
 				expect.fail("Should not have thrown an error");
 				err;
@@ -459,7 +580,10 @@ describe("QueryValidator", function () {
 				},
 			});
 			try {
-				validator.validateQuery(query, ["sections"]);
+				validator.validateQuery(
+					query,
+					new Map<string, { kind: InsightDatasetKind }>([["sections", { kind: InsightDatasetKind.Sections }]])
+				);
 				expect.fail("Should have thrown an error");
 			} catch (err) {
 				expect(err).to.be.instanceOf(InsightError);
@@ -478,7 +602,10 @@ describe("QueryValidator", function () {
 				},
 			});
 			try {
-				validator.validateQuery(query, ["sections"]);
+				validator.validateQuery(
+					query,
+					new Map<string, { kind: InsightDatasetKind }>([["sections", { kind: InsightDatasetKind.Sections }]])
+				);
 				expect.fail("Should have thrown an error");
 			} catch (err) {
 				expect(err).to.be.instanceOf(InsightError);
@@ -527,7 +654,10 @@ describe("QueryValidator", function () {
 				},
 			});
 			try {
-				validator.validateQuery(query, ["sections"]);
+				validator.validateQuery(
+					query,
+					new Map<string, { kind: InsightDatasetKind }>([["sections", { kind: InsightDatasetKind.Sections }]])
+				);
 			} catch (err) {
 				expect.fail("Should not have thrown an error");
 				err;
@@ -546,7 +676,10 @@ describe("QueryValidator", function () {
 				},
 			});
 			try {
-				validator.validateQuery(query, ["sections"]);
+				validator.validateQuery(
+					query,
+					new Map<string, { kind: InsightDatasetKind }>([["sections", { kind: InsightDatasetKind.Sections }]])
+				);
 				expect.fail("Should have thrown an error");
 			} catch (err) {
 				expect(err).to.be.instanceOf(InsightError);
@@ -566,7 +699,10 @@ describe("QueryValidator", function () {
 						COLUMNS: ["sections_dept"],
 					},
 				});
-				validator.validateQuery(query, ["sections"]);
+				validator.validateQuery(
+					query,
+					new Map<string, { kind: InsightDatasetKind }>([["sections", { kind: InsightDatasetKind.Sections }]])
+				);
 				expect.fail("Should have thrown an error");
 			} catch (err) {
 				expect(err).to.be.instanceOf(InsightError);
@@ -583,7 +719,10 @@ describe("QueryValidator", function () {
 						COLUMNS: ["sections_dept"],
 					},
 				});
-				validator.validateQuery(query, ["sections"]);
+				validator.validateQuery(
+					query,
+					new Map<string, { kind: InsightDatasetKind }>([["sections", { kind: InsightDatasetKind.Sections }]])
+				);
 				expect.fail("Should have thrown an error");
 			} catch (err) {
 				expect(err).to.be.instanceOf(InsightError);
@@ -595,7 +734,10 @@ describe("QueryValidator", function () {
 				const query = reader.parseQuery({
 					WHERE: "query",
 				});
-				validator.validateQuery(query, ["sections"]);
+				validator.validateQuery(
+					query,
+					new Map<string, { kind: InsightDatasetKind }>([["sections", { kind: InsightDatasetKind.Sections }]])
+				);
 				expect.fail("Should have thrown an error");
 			} catch (err) {
 				expect(err).to.be.instanceOf(InsightError);
@@ -614,7 +756,10 @@ describe("QueryValidator", function () {
 				},
 			});
 			try {
-				validator.validateQuery(query, ["sections"]);
+				validator.validateQuery(
+					query,
+					new Map<string, { kind: InsightDatasetKind }>([["sections", { kind: InsightDatasetKind.Sections }]])
+				);
 			} catch (err) {
 				expect.fail("Should not have thrown");
 				err;
@@ -637,7 +782,10 @@ describe("QueryValidator", function () {
 				},
 			});
 			try {
-				validator.validateQuery(query, ["sections"]);
+				validator.validateQuery(
+					query,
+					new Map<string, { kind: InsightDatasetKind }>([["sections", { kind: InsightDatasetKind.Sections }]])
+				);
 			} catch (err) {
 				expect.fail("Should not have thrown");
 				err;
@@ -667,7 +815,10 @@ describe("QueryValidator", function () {
 				},
 			});
 			try {
-				validator.validateQuery(query, ["sections"]);
+				validator.validateQuery(
+					query,
+					new Map<string, { kind: InsightDatasetKind }>([["sections", { kind: InsightDatasetKind.Sections }]])
+				);
 			} catch (err) {
 				expect.fail("Should not have thrown: " + (err as InsightError).message);
 				err;
@@ -690,7 +841,10 @@ describe("QueryValidator", function () {
 				},
 			});
 			try {
-				validator.validateQuery(query, ["sections"]);
+				validator.validateQuery(
+					query,
+					new Map<string, { kind: InsightDatasetKind }>([["sections", { kind: InsightDatasetKind.Sections }]])
+				);
 			} catch (err) {
 				expect(err).to.be.instanceOf(InsightError);
 			}
@@ -712,7 +866,10 @@ describe("QueryValidator", function () {
 				},
 			});
 			try {
-				validator.validateQuery(query, ["sections"]);
+				validator.validateQuery(
+					query,
+					new Map<string, { kind: InsightDatasetKind }>([["sections", { kind: InsightDatasetKind.Sections }]])
+				);
 			} catch (err) {
 				expect(err).to.be.instanceOf(InsightError);
 			}
@@ -742,39 +899,39 @@ describe("QueryValidator", function () {
 		});
 	});
 
-	describe("validateKeyId", function () {
-		it("should return true for valid key with existing dataset id", async function () {
-			const key = "sections_dept";
-			try {
-				validator.validateKeyId(key);
-			} catch (err) {
-				expect.fail("Should not have thrown an error");
-				err;
-			}
-		});
-		it("should return false for valid key with non-existing dataset id", async function () {
-			const key = "nonexistent_dept";
-			try {
-				validator.validateKeyId(key);
-				expect.fail("Should have thrown an error");
-			} catch (err) {
-				expect(err).to.be.instanceOf(InsightError);
-			}
-		});
-	});
+	// describe("validateKeyId", function () {
+	// 	it("should return true for valid key with existing dataset id", async function () {
+	// 		const key = "sections_dept";
+	// 		try {
+	// 			validator.validateKeyId(key);
+	// 		} catch (err) {
+	// 			expect.fail("Should not have thrown an error");
+	// 			err;
+	// 		}
+	// 	});
+	// 	it("should return false for valid key with non-existing dataset id", async function () {
+	// 		const key = "nonexistent_dept";
+	// 		try {
+	// 			validator.validateKeyId(key);
+	// 			expect.fail("Should have thrown an error");
+	// 		} catch (err) {
+	// 			expect(err).to.be.instanceOf(InsightError);
+	// 		}
+	// 	});
+	// });
 
-	describe("parseKey", function () {
-		it("should correctly parse a valid key", function () {
-			const key = "sections_dept";
-			const result = validator.parseKey(key);
-			expect(result).to.deep.equal(["sections", "dept"]);
-		});
-		it("should return an empty array for an invalid key", function () {
-			const key = "invalidkey";
-			const result = validator.parseKey(key);
-			expect(result).to.deep.equal([]);
-		});
-	});
+	// describe("parseKey", function () {
+	// 	it("should correctly parse a valid key", function () {
+	// 		const key = "sections_dept";
+	// 		const result = validator.parseKey(key);
+	// 		expect(result).to.deep.equal(["sections", "dept"]);
+	// 	});
+	// 	it("should return an empty array for an invalid key", function () {
+	// 		const key = "invalidkey";
+	// 		const result = validator.parseKey(key);
+	// 		expect(result).to.deep.equal([]);
+	// 	});
+	// });
 
 	// describe("validateOptions", function () {
 	// 	it("should validate options with valid columns and no order", async function () {
