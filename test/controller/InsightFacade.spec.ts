@@ -520,6 +520,8 @@ describe("InsightFacade", function () {
 		it("[valid/simpleApplyQuery.json] Query with a simple APPLY", checkQuery);
 		it("[valid/allApplyFilters.json] Query with all APPLY filters", checkQuery);
 		it("[valid/unusedKeys.json] Query with unused COLUMN keys", checkQuery);
+		it("[valid/simpleSort.json] Query with a simple Sort", checkQuery);
+		it("[valid/complexSort.json] Query with a complex Sort", checkQuery);
 		//it("[valid/validRoomTest.json] Query with a simple Room type", checkQuery);
 
 		it("[invalid/invalid.json] Query missing WHERE", checkQuery);

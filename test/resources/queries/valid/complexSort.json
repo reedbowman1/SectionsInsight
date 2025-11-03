@@ -1,0 +1,4095 @@
+{
+	"title": "complex sort",
+	"input": {
+		"WHERE": {
+			"IS": {
+				"sections_dept": "biol"
+			}
+		},
+		"OPTIONS": {
+			"COLUMNS": ["sections_title", "sections_year", "maximumPass"],
+			"ORDER": {
+				"dir": "DOWN",
+				"keys": ["sections_year", "maximumPass", "sections_title"]
+			}
+		},
+		"TRANSFORMATIONS": {
+			"GROUP": ["sections_title", "sections_year"],
+			"APPLY": [
+				{
+					"maximumPass": {
+						"MAX": "sections_pass"
+					}
+				}
+			]
+		}
+	},
+	"errorExpected": false,
+	"expected": [
+		{
+			"sections_title": "biology of cell",
+			"sections_year": 2016,
+			"maximumPass": 306
+		},
+		{
+			"sections_title": "fund of biostats",
+			"sections_year": 2016,
+			"maximumPass": 231
+		},
+		{
+			"sections_title": "fund genetics",
+			"sections_year": 2016,
+			"maximumPass": 168
+		},
+		{
+			"sections_title": "comp neurobiolgy",
+			"sections_year": 2016,
+			"maximumPass": 96
+		},
+		{
+			"sections_title": "intgrt'd bio lab",
+			"sections_year": 2016,
+			"maximumPass": 95
+		},
+		{
+			"sections_title": "bio alg,fung&bry",
+			"sections_year": 2016,
+			"maximumPass": 67
+		},
+		{
+			"sections_title": "comp env physiol",
+			"sections_year": 2016,
+			"maximumPass": 62
+		},
+		{
+			"sections_title": "plnt phyl 1:nutr",
+			"sections_year": 2016,
+			"maximumPass": 51
+		},
+		{
+			"sections_title": "devlpmt neurbiol",
+			"sections_year": 2016,
+			"maximumPass": 46
+		},
+		{
+			"sections_title": "human hrdty evol",
+			"sections_year": 2016,
+			"maximumPass": 44
+		},
+		{
+			"sections_title": "evl mor mar invr",
+			"sections_year": 2016,
+			"maximumPass": 40
+		},
+		{
+			"sections_title": "ecol methodology",
+			"sections_year": 2016,
+			"maximumPass": 39
+		},
+		{
+			"sections_title": "ornith&herpetlgy",
+			"sections_year": 2016,
+			"maximumPass": 35
+		},
+		{
+			"sections_title": "evo cell biology",
+			"sections_year": 2016,
+			"maximumPass": 30
+		},
+		{
+			"sections_title": "evolutionary eco",
+			"sections_year": 2016,
+			"maximumPass": 29
+		},
+		{
+			"sections_title": "plnt-micr inter",
+			"sections_year": 2016,
+			"maximumPass": 22
+		},
+		{
+			"sections_title": "struc&repr fungi",
+			"sections_year": 2016,
+			"maximumPass": 20
+		},
+		{
+			"sections_title": "cell biol intrfk",
+			"sections_year": 2016,
+			"maximumPass": 18
+		},
+		{
+			"sections_title": "biol of the cell",
+			"sections_year": 2016,
+			"maximumPass": 12
+		},
+		{
+			"sections_title": "anim cell molec",
+			"sections_year": 2016,
+			"maximumPass": 12
+		},
+		{
+			"sections_title": "fund cell bio",
+			"sections_year": 2015,
+			"maximumPass": 1174
+		},
+		{
+			"sections_title": "lab inv life sc",
+			"sections_year": 2015,
+			"maximumPass": 833
+		},
+		{
+			"sections_title": "biology of cell",
+			"sections_year": 2015,
+			"maximumPass": 301
+		},
+		{
+			"sections_title": "vert struct&func",
+			"sections_year": 2015,
+			"maximumPass": 285
+		},
+		{
+			"sections_title": "fund physiology",
+			"sections_year": 2015,
+			"maximumPass": 275
+		},
+		{
+			"sections_title": "intro biochem",
+			"sections_year": 2015,
+			"maximumPass": 268
+		},
+		{
+			"sections_title": "fund of biostats",
+			"sections_year": 2015,
+			"maximumPass": 261
+		},
+		{
+			"sections_title": "intro anml mech",
+			"sections_year": 2015,
+			"maximumPass": 243
+		},
+		{
+			"sections_title": "comp invertbrat",
+			"sections_year": 2015,
+			"maximumPass": 236
+		},
+		{
+			"sections_title": "phys sns nrv msc",
+			"sections_year": 2015,
+			"maximumPass": 223
+		},
+		{
+			"sections_title": "gentcs ecol&evol",
+			"sections_year": 2015,
+			"maximumPass": 216
+		},
+		{
+			"sections_title": "fund ecology",
+			"sections_year": 2015,
+			"maximumPass": 197
+		},
+		{
+			"sections_title": "intr modern bio",
+			"sections_year": 2015,
+			"maximumPass": 190
+		},
+		{
+			"sections_title": "evolutionary bio",
+			"sections_year": 2015,
+			"maximumPass": 185
+		},
+		{
+			"sections_title": "fund genetics",
+			"sections_year": 2015,
+			"maximumPass": 179
+		},
+		{
+			"sections_title": "animal physiol",
+			"sections_year": 2015,
+			"maximumPass": 179
+		},
+		{
+			"sections_title": "molecular gen",
+			"sections_year": 2015,
+			"maximumPass": 176
+		},
+		{
+			"sections_title": "human biology",
+			"sections_year": 2015,
+			"maximumPass": 125
+		},
+		{
+			"sections_title": "devlpmt neurbiol",
+			"sections_year": 2015,
+			"maximumPass": 124
+		},
+		{
+			"sections_title": "vascular plants",
+			"sections_year": 2015,
+			"maximumPass": 114
+		},
+		{
+			"sections_title": "intgrt'd bio lab",
+			"sections_year": 2015,
+			"maximumPass": 101
+		},
+		{
+			"sections_title": "advanced ecology",
+			"sections_year": 2015,
+			"maximumPass": 96
+		},
+		{
+			"sections_title": "comp neurobiolgy",
+			"sections_year": 2015,
+			"maximumPass": 93
+		},
+		{
+			"sections_title": "lab animal physi",
+			"sections_year": 2015,
+			"maximumPass": 92
+		},
+		{
+			"sections_title": "developmtal biol",
+			"sections_year": 2015,
+			"maximumPass": 84
+		},
+		{
+			"sections_title": "genetics life",
+			"sections_year": 2015,
+			"maximumPass": 75
+		},
+		{
+			"sections_title": "intro entomology",
+			"sections_year": 2015,
+			"maximumPass": 72
+		},
+		{
+			"sections_title": "int mole bio lab",
+			"sections_year": 2015,
+			"maximumPass": 72
+		},
+		{
+			"sections_title": "plnt phyl 2:devt",
+			"sections_year": 2015,
+			"maximumPass": 67
+		},
+		{
+			"sections_title": "plnt phyl 1:nutr",
+			"sections_year": 2015,
+			"maximumPass": 64
+		},
+		{
+			"sections_title": "int cell bio lab",
+			"sections_year": 2015,
+			"maximumPass": 63
+		},
+		{
+			"sections_title": "animal behaviour",
+			"sections_year": 2015,
+			"maximumPass": 60
+		},
+		{
+			"sections_title": "human hrdty evol",
+			"sections_year": 2015,
+			"maximumPass": 58
+		},
+		{
+			"sections_title": "zoogeography",
+			"sections_year": 2015,
+			"maximumPass": 55
+		},
+		{
+			"sections_title": "bio alg,fung&bry",
+			"sections_year": 2015,
+			"maximumPass": 52
+		},
+		{
+			"sections_title": "cellular physio",
+			"sections_year": 2015,
+			"maximumPass": 51
+		},
+		{
+			"sections_title": "phytogeography",
+			"sections_year": 2015,
+			"maximumPass": 49
+		},
+		{
+			"sections_title": "eukaryot microbi",
+			"sections_year": 2015,
+			"maximumPass": 46
+		},
+		{
+			"sections_title": "pr conservt biol",
+			"sections_year": 2015,
+			"maximumPass": 45
+		},
+		{
+			"sections_title": "survey of algae",
+			"sections_year": 2015,
+			"maximumPass": 44
+		},
+		{
+			"sections_title": "evl mor mar invr",
+			"sections_year": 2015,
+			"maximumPass": 43
+		},
+		{
+			"sections_title": "ecol methodology",
+			"sections_year": 2015,
+			"maximumPass": 38
+		},
+		{
+			"sections_title": "comp env physiol",
+			"sections_year": 2015,
+			"maximumPass": 38
+		},
+		{
+			"sections_title": "weed science",
+			"sections_year": 2015,
+			"maximumPass": 37
+		},
+		{
+			"sections_title": "compar endocrin",
+			"sections_year": 2015,
+			"maximumPass": 35
+		},
+		{
+			"sections_title": "evolut genetics",
+			"sections_year": 2015,
+			"maximumPass": 34
+		},
+		{
+			"sections_title": "ornith&herpetlgy",
+			"sections_year": 2015,
+			"maximumPass": 33
+		},
+		{
+			"sections_title": "intro seed plnts",
+			"sections_year": 2015,
+			"maximumPass": 32
+		},
+		{
+			"sections_title": "int parasitology",
+			"sections_year": 2015,
+			"maximumPass": 32
+		},
+		{
+			"sections_title": "prin&meth rsch i",
+			"sections_year": 2015,
+			"maximumPass": 31
+		},
+		{
+			"sections_title": "biomathematics",
+			"sections_year": 2015,
+			"maximumPass": 31
+		},
+		{
+			"sections_title": "meth bio rsch ii",
+			"sections_year": 2015,
+			"maximumPass": 30
+		},
+		{
+			"sections_title": "hist&phil biol",
+			"sections_year": 2015,
+			"maximumPass": 30
+		},
+		{
+			"sections_title": "biology research",
+			"sections_year": 2015,
+			"maximumPass": 30
+		},
+		{
+			"sections_title": "microbes & socty",
+			"sections_year": 2015,
+			"maximumPass": 27
+		},
+		{
+			"sections_title": "gene regl devl",
+			"sections_year": 2015,
+			"maximumPass": 27
+		},
+		{
+			"sections_title": "ecolg plant bioc",
+			"sections_year": 2015,
+			"maximumPass": 27
+		},
+		{
+			"sections_title": "exp bio invertbr",
+			"sections_year": 2015,
+			"maximumPass": 26
+		},
+		{
+			"sections_title": "evo cell biology",
+			"sections_year": 2015,
+			"maximumPass": 26
+		},
+		{
+			"sections_title": "populatn genetcs",
+			"sections_year": 2015,
+			"maximumPass": 25
+		},
+		{
+			"sections_title": "plnt-micr inter",
+			"sections_year": 2015,
+			"maximumPass": 25
+		},
+		{
+			"sections_title": "ocean cons&sustn",
+			"sections_year": 2015,
+			"maximumPass": 25
+		},
+		{
+			"sections_title": "compar physiolgy",
+			"sections_year": 2015,
+			"maximumPass": 25
+		},
+		{
+			"sections_title": "struc&repr fungi",
+			"sections_year": 2015,
+			"maximumPass": 24
+		},
+		{
+			"sections_title": "plants & peoples",
+			"sections_year": 2015,
+			"maximumPass": 23
+		},
+		{
+			"sections_title": "phylogenetic bio",
+			"sections_year": 2015,
+			"maximumPass": 23
+		},
+		{
+			"sections_title": "insect ecology",
+			"sections_year": 2015,
+			"maximumPass": 23
+		},
+		{
+			"sections_title": "div evol fishes",
+			"sections_year": 2015,
+			"maximumPass": 23
+		},
+		{
+			"sections_title": "plant genetics",
+			"sections_year": 2015,
+			"maximumPass": 22
+		},
+		{
+			"sections_title": "intr genetcs lab",
+			"sections_year": 2015,
+			"maximumPass": 22
+		},
+		{
+			"sections_title": "neurobi sens&mot",
+			"sections_year": 2015,
+			"maximumPass": 21
+		},
+		{
+			"sections_title": "evol procss plnt",
+			"sections_year": 2015,
+			"maximumPass": 21
+		},
+		{
+			"sections_title": "zoologic physics",
+			"sections_year": 2015,
+			"maximumPass": 20
+		},
+		{
+			"sections_title": "q mth ecol&evol",
+			"sections_year": 2015,
+			"maximumPass": 20
+		},
+		{
+			"sections_title": "biomechanics",
+			"sections_year": 2015,
+			"maximumPass": 18
+		},
+		{
+			"sections_title": "plant ecology i",
+			"sections_year": 2015,
+			"maximumPass": 17
+		},
+		{
+			"sections_title": "human ecology",
+			"sections_year": 2015,
+			"maximumPass": 17
+		},
+		{
+			"sections_title": "darwin's fishes",
+			"sections_year": 2015,
+			"maximumPass": 17
+		},
+		{
+			"sections_title": "integ func genom",
+			"sections_year": 2015,
+			"maximumPass": 14
+		},
+		{
+			"sections_title": "biol of the cell",
+			"sections_year": 2015,
+			"maximumPass": 14
+		},
+		{
+			"sections_title": "bryophytes",
+			"sections_year": 2015,
+			"maximumPass": 12
+		},
+		{
+			"sections_title": "animal dvl gntcs",
+			"sections_year": 2015,
+			"maximumPass": 11
+		},
+		{
+			"sections_title": "anim cell biol",
+			"sections_year": 2015,
+			"maximumPass": 10
+		},
+		{
+			"sections_title": "molec adap animl",
+			"sections_year": 2015,
+			"maximumPass": 9
+		},
+		{
+			"sections_title": "strat&techn cell",
+			"sections_year": 2015,
+			"maximumPass": 8
+		},
+		{
+			"sections_title": "plant genomics",
+			"sections_year": 2015,
+			"maximumPass": 8
+		},
+		{
+			"sections_title": "pop & quant gene",
+			"sections_year": 2015,
+			"maximumPass": 7
+		},
+		{
+			"sections_title": "teach life sci",
+			"sections_year": 2015,
+			"maximumPass": 6
+		},
+		{
+			"sections_title": "anim cell molec",
+			"sections_year": 2015,
+			"maximumPass": 4
+		},
+		{
+			"sections_title": "fund cell bio",
+			"sections_year": 2014,
+			"maximumPass": 1126
+		},
+		{
+			"sections_title": "lab inv life sc",
+			"sections_year": 2014,
+			"maximumPass": 797
+		},
+		{
+			"sections_title": "biology of cell",
+			"sections_year": 2014,
+			"maximumPass": 289
+		},
+		{
+			"sections_title": "vert struct&func",
+			"sections_year": 2014,
+			"maximumPass": 287
+		},
+		{
+			"sections_title": "intro biochem",
+			"sections_year": 2014,
+			"maximumPass": 277
+		},
+		{
+			"sections_title": "fund physiology",
+			"sections_year": 2014,
+			"maximumPass": 271
+		},
+		{
+			"sections_title": "fund of biostats",
+			"sections_year": 2014,
+			"maximumPass": 245
+		},
+		{
+			"sections_title": "comp invertbrat",
+			"sections_year": 2014,
+			"maximumPass": 235
+		},
+		{
+			"sections_title": "intro anml mech",
+			"sections_year": 2014,
+			"maximumPass": 234
+		},
+		{
+			"sections_title": "gentcs ecol&evol",
+			"sections_year": 2014,
+			"maximumPass": 226
+		},
+		{
+			"sections_title": "phys sns nrv msc",
+			"sections_year": 2014,
+			"maximumPass": 223
+		},
+		{
+			"sections_title": "fund ecology",
+			"sections_year": 2014,
+			"maximumPass": 221
+		},
+		{
+			"sections_title": "molecular gen",
+			"sections_year": 2014,
+			"maximumPass": 211
+		},
+		{
+			"sections_title": "evolutionary bio",
+			"sections_year": 2014,
+			"maximumPass": 201
+		},
+		{
+			"sections_title": "intr modern bio",
+			"sections_year": 2014,
+			"maximumPass": 196
+		},
+		{
+			"sections_title": "animal physiol",
+			"sections_year": 2014,
+			"maximumPass": 196
+		},
+		{
+			"sections_title": "fund genetics",
+			"sections_year": 2014,
+			"maximumPass": 188
+		},
+		{
+			"sections_title": "human biology",
+			"sections_year": 2014,
+			"maximumPass": 134
+		},
+		{
+			"sections_title": "advanced ecology",
+			"sections_year": 2014,
+			"maximumPass": 118
+		},
+		{
+			"sections_title": "devlpmt neurbiol",
+			"sections_year": 2014,
+			"maximumPass": 103
+		},
+		{
+			"sections_title": "intgrt'd bio lab",
+			"sections_year": 2014,
+			"maximumPass": 100
+		},
+		{
+			"sections_title": "lab animal physi",
+			"sections_year": 2014,
+			"maximumPass": 96
+		},
+		{
+			"sections_title": "comp neurobiolgy",
+			"sections_year": 2014,
+			"maximumPass": 92
+		},
+		{
+			"sections_title": "vascular plants",
+			"sections_year": 2014,
+			"maximumPass": 85
+		},
+		{
+			"sections_title": "developmtal biol",
+			"sections_year": 2014,
+			"maximumPass": 76
+		},
+		{
+			"sections_title": "intro entomology",
+			"sections_year": 2014,
+			"maximumPass": 72
+		},
+		{
+			"sections_title": "cellular physio",
+			"sections_year": 2014,
+			"maximumPass": 70
+		},
+		{
+			"sections_title": "int mole bio lab",
+			"sections_year": 2014,
+			"maximumPass": 68
+		},
+		{
+			"sections_title": "bio alg,fung&bry",
+			"sections_year": 2014,
+			"maximumPass": 67
+		},
+		{
+			"sections_title": "int cell bio lab",
+			"sections_year": 2014,
+			"maximumPass": 65
+		},
+		{
+			"sections_title": "zoogeography",
+			"sections_year": 2014,
+			"maximumPass": 63
+		},
+		{
+			"sections_title": "comp env physiol",
+			"sections_year": 2014,
+			"maximumPass": 63
+		},
+		{
+			"sections_title": "plnt phyl 2:devt",
+			"sections_year": 2014,
+			"maximumPass": 53
+		},
+		{
+			"sections_title": "plnt phyl 1:nutr",
+			"sections_year": 2014,
+			"maximumPass": 52
+		},
+		{
+			"sections_title": "compar endocrin",
+			"sections_year": 2014,
+			"maximumPass": 52
+		},
+		{
+			"sections_title": "animal behaviour",
+			"sections_year": 2014,
+			"maximumPass": 49
+		},
+		{
+			"sections_title": "evl mor mar invr",
+			"sections_year": 2014,
+			"maximumPass": 44
+		},
+		{
+			"sections_title": "pr conservt biol",
+			"sections_year": 2014,
+			"maximumPass": 43
+		},
+		{
+			"sections_title": "ecol methodology",
+			"sections_year": 2014,
+			"maximumPass": 42
+		},
+		{
+			"sections_title": "survey of algae",
+			"sections_year": 2014,
+			"maximumPass": 41
+		},
+		{
+			"sections_title": "eukaryot microbi",
+			"sections_year": 2014,
+			"maximumPass": 39
+		},
+		{
+			"sections_title": "ornith&herpetlgy",
+			"sections_year": 2014,
+			"maximumPass": 38
+		},
+		{
+			"sections_title": "hist&phil biol",
+			"sections_year": 2014,
+			"maximumPass": 36
+		},
+		{
+			"sections_title": "human hrdty evol",
+			"sections_year": 2014,
+			"maximumPass": 35
+		},
+		{
+			"sections_title": "weed science",
+			"sections_year": 2014,
+			"maximumPass": 34
+		},
+		{
+			"sections_title": "struc&repr fungi",
+			"sections_year": 2014,
+			"maximumPass": 34
+		},
+		{
+			"sections_title": "phytogeography",
+			"sections_year": 2014,
+			"maximumPass": 33
+		},
+		{
+			"sections_title": "gene regl devl",
+			"sections_year": 2014,
+			"maximumPass": 33
+		},
+		{
+			"sections_title": "evolut genetics",
+			"sections_year": 2014,
+			"maximumPass": 33
+		},
+		{
+			"sections_title": "biomathematics",
+			"sections_year": 2014,
+			"maximumPass": 33
+		},
+		{
+			"sections_title": "phylogenetic bio",
+			"sections_year": 2014,
+			"maximumPass": 32
+		},
+		{
+			"sections_title": "meth bio rsch ii",
+			"sections_year": 2014,
+			"maximumPass": 32
+		},
+		{
+			"sections_title": "int parasitology",
+			"sections_year": 2014,
+			"maximumPass": 32
+		},
+		{
+			"sections_title": "evolutionary eco",
+			"sections_year": 2014,
+			"maximumPass": 32
+		},
+		{
+			"sections_title": "intro seed plnts",
+			"sections_year": 2014,
+			"maximumPass": 31
+		},
+		{
+			"sections_title": "biology research",
+			"sections_year": 2014,
+			"maximumPass": 31
+		},
+		{
+			"sections_title": "ecolg plant bioc",
+			"sections_year": 2014,
+			"maximumPass": 30
+		},
+		{
+			"sections_title": "populatn genetcs",
+			"sections_year": 2014,
+			"maximumPass": 28
+		},
+		{
+			"sections_title": "compar physiolgy",
+			"sections_year": 2014,
+			"maximumPass": 28
+		},
+		{
+			"sections_title": "plnt-micr inter",
+			"sections_year": 2014,
+			"maximumPass": 27
+		},
+		{
+			"sections_title": "prin&meth rsch i",
+			"sections_year": 2014,
+			"maximumPass": 26
+		},
+		{
+			"sections_title": "plants & peoples",
+			"sections_year": 2014,
+			"maximumPass": 26
+		},
+		{
+			"sections_title": "exp bio invertbr",
+			"sections_year": 2014,
+			"maximumPass": 26
+		},
+		{
+			"sections_title": "ocean cons&sustn",
+			"sections_year": 2014,
+			"maximumPass": 24
+		},
+		{
+			"sections_title": "integ func genom",
+			"sections_year": 2014,
+			"maximumPass": 24
+		},
+		{
+			"sections_title": "adv cell biology",
+			"sections_year": 2014,
+			"maximumPass": 24
+		},
+		{
+			"sections_title": "microbes & socty",
+			"sections_year": 2014,
+			"maximumPass": 22
+		},
+		{
+			"sections_title": "q mth ecol&evol",
+			"sections_year": 2014,
+			"maximumPass": 21
+		},
+		{
+			"sections_title": "neurobi sens&mot",
+			"sections_year": 2014,
+			"maximumPass": 21
+		},
+		{
+			"sections_title": "intr genetcs lab",
+			"sections_year": 2014,
+			"maximumPass": 20
+		},
+		{
+			"sections_title": "plant genetics",
+			"sections_year": 2014,
+			"maximumPass": 19
+		},
+		{
+			"sections_title": "darwin's fishes",
+			"sections_year": 2014,
+			"maximumPass": 19
+		},
+		{
+			"sections_title": "bryophytes",
+			"sections_year": 2014,
+			"maximumPass": 18
+		},
+		{
+			"sections_title": "biomechanics",
+			"sections_year": 2014,
+			"maximumPass": 18
+		},
+		{
+			"sections_title": "human ecology",
+			"sections_year": 2014,
+			"maximumPass": 17
+		},
+		{
+			"sections_title": "insect ecology",
+			"sections_year": 2014,
+			"maximumPass": 16
+		},
+		{
+			"sections_title": "plant genomics",
+			"sections_year": 2014,
+			"maximumPass": 14
+		},
+		{
+			"sections_title": "anim cell biol",
+			"sections_year": 2014,
+			"maximumPass": 13
+		},
+		{
+			"sections_title": "plant ecology i",
+			"sections_year": 2014,
+			"maximumPass": 12
+		},
+		{
+			"sections_title": "div evol fishes",
+			"sections_year": 2014,
+			"maximumPass": 12
+		},
+		{
+			"sections_title": "molec adap animl",
+			"sections_year": 2014,
+			"maximumPass": 11
+		},
+		{
+			"sections_title": "zoologic physics",
+			"sections_year": 2014,
+			"maximumPass": 10
+		},
+		{
+			"sections_title": "biol of the cell",
+			"sections_year": 2014,
+			"maximumPass": 10
+		},
+		{
+			"sections_title": "evol procss plnt",
+			"sections_year": 2014,
+			"maximumPass": 8
+		},
+		{
+			"sections_title": "pop & quant gene",
+			"sections_year": 2014,
+			"maximumPass": 7
+		},
+		{
+			"sections_title": "anim cell molec",
+			"sections_year": 2014,
+			"maximumPass": 5
+		},
+		{
+			"sections_title": "fund cell bio",
+			"sections_year": 2013,
+			"maximumPass": 1126
+		},
+		{
+			"sections_title": "lab inv life sc",
+			"sections_year": 2013,
+			"maximumPass": 910
+		},
+		{
+			"sections_title": "biology of cell",
+			"sections_year": 2013,
+			"maximumPass": 300
+		},
+		{
+			"sections_title": "vert struct&func",
+			"sections_year": 2013,
+			"maximumPass": 289
+		},
+		{
+			"sections_title": "intro biochem",
+			"sections_year": 2013,
+			"maximumPass": 284
+		},
+		{
+			"sections_title": "fund physiology",
+			"sections_year": 2013,
+			"maximumPass": 268
+		},
+		{
+			"sections_title": "intro anml mech",
+			"sections_year": 2013,
+			"maximumPass": 256
+		},
+		{
+			"sections_title": "fund of biostats",
+			"sections_year": 2013,
+			"maximumPass": 237
+		},
+		{
+			"sections_title": "comp invertbrat",
+			"sections_year": 2013,
+			"maximumPass": 235
+		},
+		{
+			"sections_title": "gentcs ecol&evol",
+			"sections_year": 2013,
+			"maximumPass": 222
+		},
+		{
+			"sections_title": "molecular gen",
+			"sections_year": 2013,
+			"maximumPass": 221
+		},
+		{
+			"sections_title": "intro to physio",
+			"sections_year": 2013,
+			"maximumPass": 219
+		},
+		{
+			"sections_title": "fund ecology",
+			"sections_year": 2013,
+			"maximumPass": 208
+		},
+		{
+			"sections_title": "fund genetics",
+			"sections_year": 2013,
+			"maximumPass": 204
+		},
+		{
+			"sections_title": "evolutionary bio",
+			"sections_year": 2013,
+			"maximumPass": 194
+		},
+		{
+			"sections_title": "intr modern bio",
+			"sections_year": 2013,
+			"maximumPass": 193
+		},
+		{
+			"sections_title": "animal physiol",
+			"sections_year": 2013,
+			"maximumPass": 167
+		},
+		{
+			"sections_title": "human biology",
+			"sections_year": 2013,
+			"maximumPass": 134
+		},
+		{
+			"sections_title": "devlpmt neurbiol",
+			"sections_year": 2013,
+			"maximumPass": 125
+		},
+		{
+			"sections_title": "advanced ecology",
+			"sections_year": 2013,
+			"maximumPass": 113
+		},
+		{
+			"sections_title": "intgrt'd bio lab",
+			"sections_year": 2013,
+			"maximumPass": 110
+		},
+		{
+			"sections_title": "cellular physio",
+			"sections_year": 2013,
+			"maximumPass": 109
+		},
+		{
+			"sections_title": "developmtal biol",
+			"sections_year": 2013,
+			"maximumPass": 106
+		},
+		{
+			"sections_title": "vascular plants",
+			"sections_year": 2013,
+			"maximumPass": 88
+		},
+		{
+			"sections_title": "lab animal physi",
+			"sections_year": 2013,
+			"maximumPass": 88
+		},
+		{
+			"sections_title": "comp neurobiolgy",
+			"sections_year": 2013,
+			"maximumPass": 88
+		},
+		{
+			"sections_title": "intro entomology",
+			"sections_year": 2013,
+			"maximumPass": 78
+		},
+		{
+			"sections_title": "zoogeography",
+			"sections_year": 2013,
+			"maximumPass": 77
+		},
+		{
+			"sections_title": "non vasc plants",
+			"sections_year": 2013,
+			"maximumPass": 73
+		},
+		{
+			"sections_title": "int cell bio lab",
+			"sections_year": 2013,
+			"maximumPass": 68
+		},
+		{
+			"sections_title": "compar endocrin",
+			"sections_year": 2013,
+			"maximumPass": 66
+		},
+		{
+			"sections_title": "comp env physiol",
+			"sections_year": 2013,
+			"maximumPass": 65
+		},
+		{
+			"sections_title": "int mole bio lab",
+			"sections_year": 2013,
+			"maximumPass": 64
+		},
+		{
+			"sections_title": "animal behaviour",
+			"sections_year": 2013,
+			"maximumPass": 56
+		},
+		{
+			"sections_title": "survey of algae",
+			"sections_year": 2013,
+			"maximumPass": 51
+		},
+		{
+			"sections_title": "pr conservt biol",
+			"sections_year": 2013,
+			"maximumPass": 51
+		},
+		{
+			"sections_title": "plnt phyl 1:nutr",
+			"sections_year": 2013,
+			"maximumPass": 49
+		},
+		{
+			"sections_title": "human hrdty evol",
+			"sections_year": 2013,
+			"maximumPass": 48
+		},
+		{
+			"sections_title": "intro seed plnts",
+			"sections_year": 2013,
+			"maximumPass": 44
+		},
+		{
+			"sections_title": "biomathematics",
+			"sections_year": 2013,
+			"maximumPass": 44
+		},
+		{
+			"sections_title": "gene regl devl",
+			"sections_year": 2013,
+			"maximumPass": 43
+		},
+		{
+			"sections_title": "eukaryot microbi",
+			"sections_year": 2013,
+			"maximumPass": 43
+		},
+		{
+			"sections_title": "weed science",
+			"sections_year": 2013,
+			"maximumPass": 42
+		},
+		{
+			"sections_title": "phytogeography",
+			"sections_year": 2013,
+			"maximumPass": 40
+		},
+		{
+			"sections_title": "ornith&herpetlgy",
+			"sections_year": 2013,
+			"maximumPass": 40
+		},
+		{
+			"sections_title": "evolut genetics",
+			"sections_year": 2013,
+			"maximumPass": 39
+		},
+		{
+			"sections_title": "struc&repr fungi",
+			"sections_year": 2013,
+			"maximumPass": 37
+		},
+		{
+			"sections_title": "plnt phyl 2:devt",
+			"sections_year": 2013,
+			"maximumPass": 37
+		},
+		{
+			"sections_title": "int parasitology",
+			"sections_year": 2013,
+			"maximumPass": 37
+		},
+		{
+			"sections_title": "evl mor mar invr",
+			"sections_year": 2013,
+			"maximumPass": 34
+		},
+		{
+			"sections_title": "ecolg plant bioc",
+			"sections_year": 2013,
+			"maximumPass": 34
+		},
+		{
+			"sections_title": "ecol methodology",
+			"sections_year": 2013,
+			"maximumPass": 33
+		},
+		{
+			"sections_title": "hist&phil biol",
+			"sections_year": 2013,
+			"maximumPass": 32
+		},
+		{
+			"sections_title": "populatn genetcs",
+			"sections_year": 2013,
+			"maximumPass": 30
+		},
+		{
+			"sections_title": "prin&meth rsch i",
+			"sections_year": 2013,
+			"maximumPass": 29
+		},
+		{
+			"sections_title": "microbes & socty",
+			"sections_year": 2013,
+			"maximumPass": 29
+		},
+		{
+			"sections_title": "plants & peoples",
+			"sections_year": 2013,
+			"maximumPass": 28
+		},
+		{
+			"sections_title": "evolutionary eco",
+			"sections_year": 2013,
+			"maximumPass": 27
+		},
+		{
+			"sections_title": "darwin's fishes",
+			"sections_year": 2013,
+			"maximumPass": 27
+		},
+		{
+			"sections_title": "exp bio invertbr",
+			"sections_year": 2013,
+			"maximumPass": 26
+		},
+		{
+			"sections_title": "compar physiolgy",
+			"sections_year": 2013,
+			"maximumPass": 26
+		},
+		{
+			"sections_title": "plnt-micr inter",
+			"sections_year": 2013,
+			"maximumPass": 24
+		},
+		{
+			"sections_title": "plant genomics",
+			"sections_year": 2013,
+			"maximumPass": 24
+		},
+		{
+			"sections_title": "human ecology",
+			"sections_year": 2013,
+			"maximumPass": 24
+		},
+		{
+			"sections_title": "adv cell biology",
+			"sections_year": 2013,
+			"maximumPass": 24
+		},
+		{
+			"sections_title": "q mth ecol&evol",
+			"sections_year": 2013,
+			"maximumPass": 22
+		},
+		{
+			"sections_title": "intr genetcs lab",
+			"sections_year": 2013,
+			"maximumPass": 22
+		},
+		{
+			"sections_title": "div evol fishes",
+			"sections_year": 2013,
+			"maximumPass": 22
+		},
+		{
+			"sections_title": "biomechanics",
+			"sections_year": 2013,
+			"maximumPass": 22
+		},
+		{
+			"sections_title": "ocean cons&sustn",
+			"sections_year": 2013,
+			"maximumPass": 21
+		},
+		{
+			"sections_title": "bryophytes",
+			"sections_year": 2013,
+			"maximumPass": 20
+		},
+		{
+			"sections_title": "integ func genom",
+			"sections_year": 2013,
+			"maximumPass": 19
+		},
+		{
+			"sections_title": "insect ecology",
+			"sections_year": 2013,
+			"maximumPass": 19
+		},
+		{
+			"sections_title": "biology research",
+			"sections_year": 2013,
+			"maximumPass": 19
+		},
+		{
+			"sections_title": "meth bio rsch ii",
+			"sections_year": 2013,
+			"maximumPass": 18
+		},
+		{
+			"sections_title": "plant ecology i",
+			"sections_year": 2013,
+			"maximumPass": 15
+		},
+		{
+			"sections_title": "zoologic physics",
+			"sections_year": 2013,
+			"maximumPass": 14
+		},
+		{
+			"sections_title": "neurobi sens&mot",
+			"sections_year": 2013,
+			"maximumPass": 14
+		},
+		{
+			"sections_title": "biol of the cell",
+			"sections_year": 2013,
+			"maximumPass": 14
+		},
+		{
+			"sections_title": "evol procss plnt",
+			"sections_year": 2013,
+			"maximumPass": 13
+		},
+		{
+			"sections_title": "anim cell biol",
+			"sections_year": 2013,
+			"maximumPass": 12
+		},
+		{
+			"sections_title": "pop & quant gene",
+			"sections_year": 2013,
+			"maximumPass": 11
+		},
+		{
+			"sections_title": "molec adap animl",
+			"sections_year": 2013,
+			"maximumPass": 11
+		},
+		{
+			"sections_title": "teach life sci",
+			"sections_year": 2013,
+			"maximumPass": 8
+		},
+		{
+			"sections_title": "anim cell molec",
+			"sections_year": 2013,
+			"maximumPass": 8
+		},
+		{
+			"sections_title": "fund cell bio",
+			"sections_year": 2012,
+			"maximumPass": 1084
+		},
+		{
+			"sections_title": "lab inv life sc",
+			"sections_year": 2012,
+			"maximumPass": 915
+		},
+		{
+			"sections_title": "biology of cell",
+			"sections_year": 2012,
+			"maximumPass": 288
+		},
+		{
+			"sections_title": "vert struct&func",
+			"sections_year": 2012,
+			"maximumPass": 287
+		},
+		{
+			"sections_title": "intro anml mech",
+			"sections_year": 2012,
+			"maximumPass": 286
+		},
+		{
+			"sections_title": "intro biochem",
+			"sections_year": 2012,
+			"maximumPass": 273
+		},
+		{
+			"sections_title": "fund physiology",
+			"sections_year": 2012,
+			"maximumPass": 262
+		},
+		{
+			"sections_title": "fund of biostats",
+			"sections_year": 2012,
+			"maximumPass": 223
+		},
+		{
+			"sections_title": "intro to physio",
+			"sections_year": 2012,
+			"maximumPass": 219
+		},
+		{
+			"sections_title": "gentcs ecol&evol",
+			"sections_year": 2012,
+			"maximumPass": 218
+		},
+		{
+			"sections_title": "evolutionary bio",
+			"sections_year": 2012,
+			"maximumPass": 200
+		},
+		{
+			"sections_title": "fund ecology",
+			"sections_year": 2012,
+			"maximumPass": 199
+		},
+		{
+			"sections_title": "fund genetics",
+			"sections_year": 2012,
+			"maximumPass": 198
+		},
+		{
+			"sections_title": "molecular gen",
+			"sections_year": 2012,
+			"maximumPass": 197
+		},
+		{
+			"sections_title": "comp invertbrat",
+			"sections_year": 2012,
+			"maximumPass": 193
+		},
+		{
+			"sections_title": "intr modern bio",
+			"sections_year": 2012,
+			"maximumPass": 179
+		},
+		{
+			"sections_title": "animal physiol",
+			"sections_year": 2012,
+			"maximumPass": 123
+		},
+		{
+			"sections_title": "advanced ecology",
+			"sections_year": 2012,
+			"maximumPass": 106
+		},
+		{
+			"sections_title": "human biology",
+			"sections_year": 2012,
+			"maximumPass": 96
+		},
+		{
+			"sections_title": "intgrt'd bio lab",
+			"sections_year": 2012,
+			"maximumPass": 93
+		},
+		{
+			"sections_title": "comp neurobiolgy",
+			"sections_year": 2012,
+			"maximumPass": 91
+		},
+		{
+			"sections_title": "developmtal biol",
+			"sections_year": 2012,
+			"maximumPass": 88
+		},
+		{
+			"sections_title": "vascular plants",
+			"sections_year": 2012,
+			"maximumPass": 87
+		},
+		{
+			"sections_title": "non vasc plants",
+			"sections_year": 2012,
+			"maximumPass": 87
+		},
+		{
+			"sections_title": "lab animal physi",
+			"sections_year": 2012,
+			"maximumPass": 86
+		},
+		{
+			"sections_title": "comp env physiol",
+			"sections_year": 2012,
+			"maximumPass": 79
+		},
+		{
+			"sections_title": "cellular physio",
+			"sections_year": 2012,
+			"maximumPass": 78
+		},
+		{
+			"sections_title": "compar endocrin",
+			"sections_year": 2012,
+			"maximumPass": 75
+		},
+		{
+			"sections_title": "devlpmt neurbiol",
+			"sections_year": 2012,
+			"maximumPass": 74
+		},
+		{
+			"sections_title": "intro entomology",
+			"sections_year": 2012,
+			"maximumPass": 68
+		},
+		{
+			"sections_title": "int mole bio lab",
+			"sections_year": 2012,
+			"maximumPass": 61
+		},
+		{
+			"sections_title": "phytogeography",
+			"sections_year": 2012,
+			"maximumPass": 60
+		},
+		{
+			"sections_title": "pr conservt biol",
+			"sections_year": 2012,
+			"maximumPass": 58
+		},
+		{
+			"sections_title": "zoogeography",
+			"sections_year": 2012,
+			"maximumPass": 57
+		},
+		{
+			"sections_title": "int cell bio lab",
+			"sections_year": 2012,
+			"maximumPass": 55
+		},
+		{
+			"sections_title": "animal behaviour",
+			"sections_year": 2012,
+			"maximumPass": 55
+		},
+		{
+			"sections_title": "gene regl devl",
+			"sections_year": 2012,
+			"maximumPass": 51
+		},
+		{
+			"sections_title": "int parasitology",
+			"sections_year": 2012,
+			"maximumPass": 43
+		},
+		{
+			"sections_title": "anim cell biol",
+			"sections_year": 2012,
+			"maximumPass": 40
+		},
+		{
+			"sections_title": "survey of algae",
+			"sections_year": 2012,
+			"maximumPass": 39
+		},
+		{
+			"sections_title": "biomathematics",
+			"sections_year": 2012,
+			"maximumPass": 38
+		},
+		{
+			"sections_title": "intro seed plnts",
+			"sections_year": 2012,
+			"maximumPass": 36
+		},
+		{
+			"sections_title": "weed science",
+			"sections_year": 2012,
+			"maximumPass": 35
+		},
+		{
+			"sections_title": "plnt phyl 1:nutr",
+			"sections_year": 2012,
+			"maximumPass": 34
+		},
+		{
+			"sections_title": "phylogenetic bio",
+			"sections_year": 2012,
+			"maximumPass": 33
+		},
+		{
+			"sections_title": "ornith&herpetlgy",
+			"sections_year": 2012,
+			"maximumPass": 33
+		},
+		{
+			"sections_title": "human hrdty evol",
+			"sections_year": 2012,
+			"maximumPass": 32
+		},
+		{
+			"sections_title": "struc&repr fungi",
+			"sections_year": 2012,
+			"maximumPass": 31
+		},
+		{
+			"sections_title": "div evol fishes",
+			"sections_year": 2012,
+			"maximumPass": 30
+		},
+		{
+			"sections_title": "plant genetics",
+			"sections_year": 2012,
+			"maximumPass": 28
+		},
+		{
+			"sections_title": "evolut genetics",
+			"sections_year": 2012,
+			"maximumPass": 28
+		},
+		{
+			"sections_title": "plants & peoples",
+			"sections_year": 2012,
+			"maximumPass": 27
+		},
+		{
+			"sections_title": "plnt-micr inter",
+			"sections_year": 2012,
+			"maximumPass": 26
+		},
+		{
+			"sections_title": "q mth ecol&evol",
+			"sections_year": 2012,
+			"maximumPass": 25
+		},
+		{
+			"sections_title": "exp bio invertbr",
+			"sections_year": 2012,
+			"maximumPass": 25
+		},
+		{
+			"sections_title": "ecolg plant bioc",
+			"sections_year": 2012,
+			"maximumPass": 23
+		},
+		{
+			"sections_title": "bryophytes",
+			"sections_year": 2012,
+			"maximumPass": 23
+		},
+		{
+			"sections_title": "plant genomics",
+			"sections_year": 2012,
+			"maximumPass": 22
+		},
+		{
+			"sections_title": "compar physiolgy",
+			"sections_year": 2012,
+			"maximumPass": 22
+		},
+		{
+			"sections_title": "populatn genetcs",
+			"sections_year": 2012,
+			"maximumPass": 21
+		},
+		{
+			"sections_title": "integ func genom",
+			"sections_year": 2012,
+			"maximumPass": 21
+		},
+		{
+			"sections_title": "insect ecology",
+			"sections_year": 2012,
+			"maximumPass": 21
+		},
+		{
+			"sections_title": "ecol methodology",
+			"sections_year": 2012,
+			"maximumPass": 20
+		},
+		{
+			"sections_title": "darwin's fishes",
+			"sections_year": 2012,
+			"maximumPass": 20
+		},
+		{
+			"sections_title": "prin&meth rsch i",
+			"sections_year": 2012,
+			"maximumPass": 19
+		},
+		{
+			"sections_title": "plant ecology i",
+			"sections_year": 2012,
+			"maximumPass": 19
+		},
+		{
+			"sections_title": "intr genetcs lab",
+			"sections_year": 2012,
+			"maximumPass": 19
+		},
+		{
+			"sections_title": "biomechanics",
+			"sections_year": 2012,
+			"maximumPass": 18
+		},
+		{
+			"sections_title": "microbes & socty",
+			"sections_year": 2012,
+			"maximumPass": 17
+		},
+		{
+			"sections_title": "human ecology",
+			"sections_year": 2012,
+			"maximumPass": 17
+		},
+		{
+			"sections_title": "evolutionary eco",
+			"sections_year": 2012,
+			"maximumPass": 17
+		},
+		{
+			"sections_title": "meth bio rsch ii",
+			"sections_year": 2012,
+			"maximumPass": 15
+		},
+		{
+			"sections_title": "biology research",
+			"sections_year": 2012,
+			"maximumPass": 15
+		},
+		{
+			"sections_title": "plnt phyl 2:devt",
+			"sections_year": 2012,
+			"maximumPass": 14
+		},
+		{
+			"sections_title": "biol of the cell",
+			"sections_year": 2012,
+			"maximumPass": 14
+		},
+		{
+			"sections_title": "molec adap animl",
+			"sections_year": 2012,
+			"maximumPass": 13
+		},
+		{
+			"sections_title": "anim cell molec",
+			"sections_year": 2012,
+			"maximumPass": 11
+		},
+		{
+			"sections_title": "evol procss plnt",
+			"sections_year": 2012,
+			"maximumPass": 8
+		},
+		{
+			"sections_title": "pop & quant gene",
+			"sections_year": 2012,
+			"maximumPass": 7
+		},
+		{
+			"sections_title": "fund cell bio",
+			"sections_year": 2011,
+			"maximumPass": 1087
+		},
+		{
+			"sections_title": "intro anml mech",
+			"sections_year": 2011,
+			"maximumPass": 292
+		},
+		{
+			"sections_title": "vert struct&func",
+			"sections_year": 2011,
+			"maximumPass": 289
+		},
+		{
+			"sections_title": "unicellular life",
+			"sections_year": 2011,
+			"maximumPass": 272
+		},
+		{
+			"sections_title": "molecular gen",
+			"sections_year": 2011,
+			"maximumPass": 246
+		},
+		{
+			"sections_title": "fund physiology",
+			"sections_year": 2011,
+			"maximumPass": 246
+		},
+		{
+			"sections_title": "intro biochem",
+			"sections_year": 2011,
+			"maximumPass": 237
+		},
+		{
+			"sections_title": "gentcs ecol&evol",
+			"sections_year": 2011,
+			"maximumPass": 221
+		},
+		{
+			"sections_title": "intr modern bio",
+			"sections_year": 2011,
+			"maximumPass": 207
+		},
+		{
+			"sections_title": "evolutionary bio",
+			"sections_year": 2011,
+			"maximumPass": 204
+		},
+		{
+			"sections_title": "animal physiol",
+			"sections_year": 2011,
+			"maximumPass": 202
+		},
+		{
+			"sections_title": "fund of biostats",
+			"sections_year": 2011,
+			"maximumPass": 196
+		},
+		{
+			"sections_title": "fund genetics",
+			"sections_year": 2011,
+			"maximumPass": 189
+		},
+		{
+			"sections_title": "comp invertbrat",
+			"sections_year": 2011,
+			"maximumPass": 186
+		},
+		{
+			"sections_title": "intro to physio",
+			"sections_year": 2011,
+			"maximumPass": 185
+		},
+		{
+			"sections_title": "human biology",
+			"sections_year": 2011,
+			"maximumPass": 125
+		},
+		{
+			"sections_title": "fund ecology",
+			"sections_year": 2011,
+			"maximumPass": 117
+		},
+		{
+			"sections_title": "advanced ecology",
+			"sections_year": 2011,
+			"maximumPass": 117
+		},
+		{
+			"sections_title": "lab inv life sc",
+			"sections_year": 2011,
+			"maximumPass": 116
+		},
+		{
+			"sections_title": "cellular physio",
+			"sections_year": 2011,
+			"maximumPass": 112
+		},
+		{
+			"sections_title": "lab animal physi",
+			"sections_year": 2011,
+			"maximumPass": 103
+		},
+		{
+			"sections_title": "vascular plants",
+			"sections_year": 2011,
+			"maximumPass": 101
+		},
+		{
+			"sections_title": "comp neurobiolgy",
+			"sections_year": 2011,
+			"maximumPass": 91
+		},
+		{
+			"sections_title": "comp env physiol",
+			"sections_year": 2011,
+			"maximumPass": 90
+		},
+		{
+			"sections_title": "non vasc plants",
+			"sections_year": 2011,
+			"maximumPass": 82
+		},
+		{
+			"sections_title": "developmtal biol",
+			"sections_year": 2011,
+			"maximumPass": 82
+		},
+		{
+			"sections_title": "compar endocrin",
+			"sections_year": 2011,
+			"maximumPass": 75
+		},
+		{
+			"sections_title": "gene regl devl",
+			"sections_year": 2011,
+			"maximumPass": 68
+		},
+		{
+			"sections_title": "intro entomology",
+			"sections_year": 2011,
+			"maximumPass": 66
+		},
+		{
+			"sections_title": "phytogeography",
+			"sections_year": 2011,
+			"maximumPass": 61
+		},
+		{
+			"sections_title": "devlpmt neurbiol",
+			"sections_year": 2011,
+			"maximumPass": 60
+		},
+		{
+			"sections_title": "animal behaviour",
+			"sections_year": 2011,
+			"maximumPass": 59
+		},
+		{
+			"sections_title": "zoogeography",
+			"sections_year": 2011,
+			"maximumPass": 57
+		},
+		{
+			"sections_title": "survey of algae",
+			"sections_year": 2011,
+			"maximumPass": 49
+		},
+		{
+			"sections_title": "ecolg plant bioc",
+			"sections_year": 2011,
+			"maximumPass": 40
+		},
+		{
+			"sections_title": "weed science",
+			"sections_year": 2011,
+			"maximumPass": 39
+		},
+		{
+			"sections_title": "intgrt'd bio lab",
+			"sections_year": 2011,
+			"maximumPass": 39
+		},
+		{
+			"sections_title": "biomathematics",
+			"sections_year": 2011,
+			"maximumPass": 39
+		},
+		{
+			"sections_title": "intro seed plnts",
+			"sections_year": 2011,
+			"maximumPass": 38
+		},
+		{
+			"sections_title": "int parasitology",
+			"sections_year": 2011,
+			"maximumPass": 37
+		},
+		{
+			"sections_title": "plnt phyl 1:nutr",
+			"sections_year": 2011,
+			"maximumPass": 33
+		},
+		{
+			"sections_title": "adv cell biology",
+			"sections_year": 2011,
+			"maximumPass": 33
+		},
+		{
+			"sections_title": "anim cell biol",
+			"sections_year": 2011,
+			"maximumPass": 32
+		},
+		{
+			"sections_title": "plants & peoples",
+			"sections_year": 2011,
+			"maximumPass": 31
+		},
+		{
+			"sections_title": "plnt phyl 2:devt",
+			"sections_year": 2011,
+			"maximumPass": 30
+		},
+		{
+			"sections_title": "ornith&herpetlgy",
+			"sections_year": 2011,
+			"maximumPass": 29
+		},
+		{
+			"sections_title": "compar physiolgy",
+			"sections_year": 2011,
+			"maximumPass": 29
+		},
+		{
+			"sections_title": "darwin's fishes",
+			"sections_year": 2011,
+			"maximumPass": 28
+		},
+		{
+			"sections_title": "evolutionary eco",
+			"sections_year": 2011,
+			"maximumPass": 27
+		},
+		{
+			"sections_title": "molec adap animl",
+			"sections_year": 2011,
+			"maximumPass": 25
+		},
+		{
+			"sections_title": "human hrdty evol",
+			"sections_year": 2011,
+			"maximumPass": 25
+		},
+		{
+			"sections_title": "microbes & socty",
+			"sections_year": 2011,
+			"maximumPass": 24
+		},
+		{
+			"sections_title": "div evol fishes",
+			"sections_year": 2011,
+			"maximumPass": 24
+		},
+		{
+			"sections_title": "struc&repr fungi",
+			"sections_year": 2011,
+			"maximumPass": 21
+		},
+		{
+			"sections_title": "plant genetics",
+			"sections_year": 2011,
+			"maximumPass": 21
+		},
+		{
+			"sections_title": "exp bio invertbr",
+			"sections_year": 2011,
+			"maximumPass": 21
+		},
+		{
+			"sections_title": "ecol methodology",
+			"sections_year": 2011,
+			"maximumPass": 21
+		},
+		{
+			"sections_title": "bryophyta",
+			"sections_year": 2011,
+			"maximumPass": 21
+		},
+		{
+			"sections_title": "intr genetcs lab",
+			"sections_year": 2011,
+			"maximumPass": 19
+		},
+		{
+			"sections_title": "biomechanics",
+			"sections_year": 2011,
+			"maximumPass": 17
+		},
+		{
+			"sections_title": "populatn genetcs",
+			"sections_year": 2011,
+			"maximumPass": 16
+		},
+		{
+			"sections_title": "plnt-micr inter",
+			"sections_year": 2011,
+			"maximumPass": 16
+		},
+		{
+			"sections_title": "meth bio rsch ii",
+			"sections_year": 2011,
+			"maximumPass": 13
+		},
+		{
+			"sections_title": "biology research",
+			"sections_year": 2011,
+			"maximumPass": 13
+		},
+		{
+			"sections_title": "biol of the cell",
+			"sections_year": 2011,
+			"maximumPass": 13
+		},
+		{
+			"sections_title": "human ecology",
+			"sections_year": 2011,
+			"maximumPass": 12
+		},
+		{
+			"sections_title": "prin&meth rsch i",
+			"sections_year": 2011,
+			"maximumPass": 11
+		},
+		{
+			"sections_title": "evol procss plnt",
+			"sections_year": 2011,
+			"maximumPass": 10
+		},
+		{
+			"sections_title": "anim cell molec",
+			"sections_year": 2011,
+			"maximumPass": 10
+		},
+		{
+			"sections_title": "teach life sci",
+			"sections_year": 2011,
+			"maximumPass": 9
+		},
+		{
+			"sections_title": "fund cell bio",
+			"sections_year": 2010,
+			"maximumPass": 1158
+		},
+		{
+			"sections_title": "vert struct&func",
+			"sections_year": 2010,
+			"maximumPass": 294
+		},
+		{
+			"sections_title": "intro anml mech",
+			"sections_year": 2010,
+			"maximumPass": 275
+		},
+		{
+			"sections_title": "intro biochem",
+			"sections_year": 2010,
+			"maximumPass": 265
+		},
+		{
+			"sections_title": "unicellular life",
+			"sections_year": 2010,
+			"maximumPass": 258
+		},
+		{
+			"sections_title": "molecular gen",
+			"sections_year": 2010,
+			"maximumPass": 246
+		},
+		{
+			"sections_title": "fund of biostats",
+			"sections_year": 2010,
+			"maximumPass": 221
+		},
+		{
+			"sections_title": "gentcs ecol&evol",
+			"sections_year": 2010,
+			"maximumPass": 214
+		},
+		{
+			"sections_title": "animal physiol",
+			"sections_year": 2010,
+			"maximumPass": 203
+		},
+		{
+			"sections_title": "comp invertbrat",
+			"sections_year": 2010,
+			"maximumPass": 200
+		},
+		{
+			"sections_title": "intro to physio",
+			"sections_year": 2010,
+			"maximumPass": 198
+		},
+		{
+			"sections_title": "intr modern bio",
+			"sections_year": 2010,
+			"maximumPass": 189
+		},
+		{
+			"sections_title": "evolutionary bio",
+			"sections_year": 2010,
+			"maximumPass": 185
+		},
+		{
+			"sections_title": "non vasc plants",
+			"sections_year": 2010,
+			"maximumPass": 138
+		},
+		{
+			"sections_title": "human biology",
+			"sections_year": 2010,
+			"maximumPass": 131
+		},
+		{
+			"sections_title": "advanced ecology",
+			"sections_year": 2010,
+			"maximumPass": 117
+		},
+		{
+			"sections_title": "lab inv life sc",
+			"sections_year": 2010,
+			"maximumPass": 113
+		},
+		{
+			"sections_title": "cell biology 2",
+			"sections_year": 2010,
+			"maximumPass": 111
+		},
+		{
+			"sections_title": "lab animal physi",
+			"sections_year": 2010,
+			"maximumPass": 101
+		},
+		{
+			"sections_title": "vascular plants",
+			"sections_year": 2010,
+			"maximumPass": 100
+		},
+		{
+			"sections_title": "comp neurobiolgy",
+			"sections_year": 2010,
+			"maximumPass": 93
+		},
+		{
+			"sections_title": "cellular physio",
+			"sections_year": 2010,
+			"maximumPass": 88
+		},
+		{
+			"sections_title": "comp env physiol",
+			"sections_year": 2010,
+			"maximumPass": 80
+		},
+		{
+			"sections_title": "cell biology 1",
+			"sections_year": 2010,
+			"maximumPass": 79
+		},
+		{
+			"sections_title": "developmtal biol",
+			"sections_year": 2010,
+			"maximumPass": 76
+		},
+		{
+			"sections_title": "compar endocrin",
+			"sections_year": 2010,
+			"maximumPass": 73
+		},
+		{
+			"sections_title": "phytogeography",
+			"sections_year": 2010,
+			"maximumPass": 69
+		},
+		{
+			"sections_title": "intro entomology",
+			"sections_year": 2010,
+			"maximumPass": 68
+		},
+		{
+			"sections_title": "biometrics",
+			"sections_year": 2010,
+			"maximumPass": 65
+		},
+		{
+			"sections_title": "animal behaviour",
+			"sections_year": 2010,
+			"maximumPass": 55
+		},
+		{
+			"sections_title": "pr conservt biol",
+			"sections_year": 2010,
+			"maximumPass": 54
+		},
+		{
+			"sections_title": "gene regl devl",
+			"sections_year": 2010,
+			"maximumPass": 53
+		},
+		{
+			"sections_title": "zoogeography",
+			"sections_year": 2010,
+			"maximumPass": 51
+		},
+		{
+			"sections_title": "anim cell biol",
+			"sections_year": 2010,
+			"maximumPass": 49
+		},
+		{
+			"sections_title": "survey of algae",
+			"sections_year": 2010,
+			"maximumPass": 46
+		},
+		{
+			"sections_title": "devlpmt neurbiol",
+			"sections_year": 2010,
+			"maximumPass": 44
+		},
+		{
+			"sections_title": "int parasitology",
+			"sections_year": 2010,
+			"maximumPass": 39
+		},
+		{
+			"sections_title": "plnt phyl 2:devt",
+			"sections_year": 2010,
+			"maximumPass": 38
+		},
+		{
+			"sections_title": "biomathematics",
+			"sections_year": 2010,
+			"maximumPass": 38
+		},
+		{
+			"sections_title": "ornith&herpetlgy",
+			"sections_year": 2010,
+			"maximumPass": 35
+		},
+		{
+			"sections_title": "plnt phyl 1:nutr",
+			"sections_year": 2010,
+			"maximumPass": 34
+		},
+		{
+			"sections_title": "phylogenetic bio",
+			"sections_year": 2010,
+			"maximumPass": 33
+		},
+		{
+			"sections_title": "struc&repr fungi",
+			"sections_year": 2010,
+			"maximumPass": 32
+		},
+		{
+			"sections_title": "plants & peoples",
+			"sections_year": 2010,
+			"maximumPass": 32
+		},
+		{
+			"sections_title": "adv cell biology",
+			"sections_year": 2010,
+			"maximumPass": 32
+		},
+		{
+			"sections_title": "plant ecology i",
+			"sections_year": 2010,
+			"maximumPass": 31
+		},
+		{
+			"sections_title": "evolutionary eco",
+			"sections_year": 2010,
+			"maximumPass": 30
+		},
+		{
+			"sections_title": "intro seed plnts",
+			"sections_year": 2010,
+			"maximumPass": 29
+		},
+		{
+			"sections_title": "evolut genetics",
+			"sections_year": 2010,
+			"maximumPass": 29
+		},
+		{
+			"sections_title": "plnt-micr inter",
+			"sections_year": 2010,
+			"maximumPass": 27
+		},
+		{
+			"sections_title": "ecolg plant bioc",
+			"sections_year": 2010,
+			"maximumPass": 27
+		},
+		{
+			"sections_title": "compar physiolgy",
+			"sections_year": 2010,
+			"maximumPass": 27
+		},
+		{
+			"sections_title": "microbes & socty",
+			"sections_year": 2010,
+			"maximumPass": 26
+		},
+		{
+			"sections_title": "human hrdty evol",
+			"sections_year": 2010,
+			"maximumPass": 26
+		},
+		{
+			"sections_title": "exp bio invertbr",
+			"sections_year": 2010,
+			"maximumPass": 26
+		},
+		{
+			"sections_title": "div evol fishes",
+			"sections_year": 2010,
+			"maximumPass": 26
+		},
+		{
+			"sections_title": "bryophyta",
+			"sections_year": 2010,
+			"maximumPass": 26
+		},
+		{
+			"sections_title": "integ func genom",
+			"sections_year": 2010,
+			"maximumPass": 25
+		},
+		{
+			"sections_title": "biol of the cell",
+			"sections_year": 2010,
+			"maximumPass": 25
+		},
+		{
+			"sections_title": "biomechanics",
+			"sections_year": 2010,
+			"maximumPass": 24
+		},
+		{
+			"sections_title": "plant genetics",
+			"sections_year": 2010,
+			"maximumPass": 23
+		},
+		{
+			"sections_title": "darwin's fishes",
+			"sections_year": 2010,
+			"maximumPass": 23
+		},
+		{
+			"sections_title": "plant genomics",
+			"sections_year": 2010,
+			"maximumPass": 22
+		},
+		{
+			"sections_title": "populatn genetcs",
+			"sections_year": 2010,
+			"maximumPass": 21
+		},
+		{
+			"sections_title": "biology research",
+			"sections_year": 2010,
+			"maximumPass": 18
+		},
+		{
+			"sections_title": "meth bio rsch ii",
+			"sections_year": 2010,
+			"maximumPass": 17
+		},
+		{
+			"sections_title": "intr genetcs lab",
+			"sections_year": 2010,
+			"maximumPass": 16
+		},
+		{
+			"sections_title": "molec adap animl",
+			"sections_year": 2010,
+			"maximumPass": 15
+		},
+		{
+			"sections_title": "prin&meth rsch i",
+			"sections_year": 2010,
+			"maximumPass": 14
+		},
+		{
+			"sections_title": "evol procss plnt",
+			"sections_year": 2010,
+			"maximumPass": 13
+		},
+		{
+			"sections_title": "ecol methodology",
+			"sections_year": 2010,
+			"maximumPass": 10
+		},
+		{
+			"sections_title": "anim cell molec",
+			"sections_year": 2010,
+			"maximumPass": 7
+		},
+		{
+			"sections_title": "pop & quant gene",
+			"sections_year": 2010,
+			"maximumPass": 6
+		},
+		{
+			"sections_title": "cell biology 1",
+			"sections_year": 2009,
+			"maximumPass": 1026
+		},
+		{
+			"sections_title": "intro anml mech",
+			"sections_year": 2009,
+			"maximumPass": 313
+		},
+		{
+			"sections_title": "vert struct&func",
+			"sections_year": 2009,
+			"maximumPass": 310
+		},
+		{
+			"sections_title": "unicellular life",
+			"sections_year": 2009,
+			"maximumPass": 273
+		},
+		{
+			"sections_title": "molecular gen",
+			"sections_year": 2009,
+			"maximumPass": 271
+		},
+		{
+			"sections_title": "cell biology 2",
+			"sections_year": 2009,
+			"maximumPass": 249
+		},
+		{
+			"sections_title": "gentcs ecol&evol",
+			"sections_year": 2009,
+			"maximumPass": 227
+		},
+		{
+			"sections_title": "biometrics",
+			"sections_year": 2009,
+			"maximumPass": 222
+		},
+		{
+			"sections_title": "intro to physio",
+			"sections_year": 2009,
+			"maximumPass": 205
+		},
+		{
+			"sections_title": "cell & orgsml bio",
+			"sections_year": 2009,
+			"maximumPass": 204
+		},
+		{
+			"sections_title": "comp invertbrat",
+			"sections_year": 2009,
+			"maximumPass": 187
+		},
+		{
+			"sections_title": "animal physiol",
+			"sections_year": 2009,
+			"maximumPass": 165
+		},
+		{
+			"sections_title": "evolutionary gen",
+			"sections_year": 2009,
+			"maximumPass": 154
+		},
+		{
+			"sections_title": "vascular plants",
+			"sections_year": 2009,
+			"maximumPass": 138
+		},
+		{
+			"sections_title": "non vasc plants",
+			"sections_year": 2009,
+			"maximumPass": 138
+		},
+		{
+			"sections_title": "human biology",
+			"sections_year": 2009,
+			"maximumPass": 133
+		},
+		{
+			"sections_title": "lab inv life sc",
+			"sections_year": 2009,
+			"maximumPass": 119
+		},
+		{
+			"sections_title": "advanced ecology",
+			"sections_year": 2009,
+			"maximumPass": 118
+		},
+		{
+			"sections_title": "cellular physio",
+			"sections_year": 2009,
+			"maximumPass": 101
+		},
+		{
+			"sections_title": "comp neurobiolgy",
+			"sections_year": 2009,
+			"maximumPass": 82
+		},
+		{
+			"sections_title": "lab animal physi",
+			"sections_year": 2009,
+			"maximumPass": 74
+		},
+		{
+			"sections_title": "developmtal biol",
+			"sections_year": 2009,
+			"maximumPass": 72
+		},
+		{
+			"sections_title": "survey of algae",
+			"sections_year": 2009,
+			"maximumPass": 68
+		},
+		{
+			"sections_title": "intro entomology",
+			"sections_year": 2009,
+			"maximumPass": 63
+		},
+		{
+			"sections_title": "compar endocrin",
+			"sections_year": 2009,
+			"maximumPass": 62
+		},
+		{
+			"sections_title": "animal behaviour",
+			"sections_year": 2009,
+			"maximumPass": 57
+		},
+		{
+			"sections_title": "gene regl devl",
+			"sections_year": 2009,
+			"maximumPass": 52
+		},
+		{
+			"sections_title": "zoogeography",
+			"sections_year": 2009,
+			"maximumPass": 49
+		},
+		{
+			"sections_title": "plnt phyl 2:devt",
+			"sections_year": 2009,
+			"maximumPass": 49
+		},
+		{
+			"sections_title": "pr conservt biol",
+			"sections_year": 2009,
+			"maximumPass": 47
+		},
+		{
+			"sections_title": "phytogeography",
+			"sections_year": 2009,
+			"maximumPass": 45
+		},
+		{
+			"sections_title": "plnt phyl 1:nutr",
+			"sections_year": 2009,
+			"maximumPass": 42
+		},
+		{
+			"sections_title": "devlpmt neurbiol",
+			"sections_year": 2009,
+			"maximumPass": 41
+		},
+		{
+			"sections_title": "biomathematics",
+			"sections_year": 2009,
+			"maximumPass": 38
+		},
+		{
+			"sections_title": "intro seed plnts",
+			"sections_year": 2009,
+			"maximumPass": 37
+		},
+		{
+			"sections_title": "int parasitology",
+			"sections_year": 2009,
+			"maximumPass": 36
+		},
+		{
+			"sections_title": "microbes & socty",
+			"sections_year": 2009,
+			"maximumPass": 35
+		},
+		{
+			"sections_title": "evolutionary eco",
+			"sections_year": 2009,
+			"maximumPass": 35
+		},
+		{
+			"sections_title": "bryophyta",
+			"sections_year": 2009,
+			"maximumPass": 35
+		},
+		{
+			"sections_title": "weed science",
+			"sections_year": 2009,
+			"maximumPass": 34
+		},
+		{
+			"sections_title": "comp env physiol",
+			"sections_year": 2009,
+			"maximumPass": 34
+		},
+		{
+			"sections_title": "adv cell biology",
+			"sections_year": 2009,
+			"maximumPass": 33
+		},
+		{
+			"sections_title": "ornith&herpetlgy",
+			"sections_year": 2009,
+			"maximumPass": 31
+		},
+		{
+			"sections_title": "struc&repr fungi",
+			"sections_year": 2009,
+			"maximumPass": 29
+		},
+		{
+			"sections_title": "plants & peoples",
+			"sections_year": 2009,
+			"maximumPass": 29
+		},
+		{
+			"sections_title": "phylogenetic bio",
+			"sections_year": 2009,
+			"maximumPass": 29
+		},
+		{
+			"sections_title": "evolut genetics",
+			"sections_year": 2009,
+			"maximumPass": 29
+		},
+		{
+			"sections_title": "anim cell biol",
+			"sections_year": 2009,
+			"maximumPass": 29
+		},
+		{
+			"sections_title": "integ func genom",
+			"sections_year": 2009,
+			"maximumPass": 28
+		},
+		{
+			"sections_title": "populatn genetcs",
+			"sections_year": 2009,
+			"maximumPass": 27
+		},
+		{
+			"sections_title": "human hrdty evol",
+			"sections_year": 2009,
+			"maximumPass": 26
+		},
+		{
+			"sections_title": "biol invertebrat",
+			"sections_year": 2009,
+			"maximumPass": 26
+		},
+		{
+			"sections_title": "plnt-micr inter",
+			"sections_year": 2009,
+			"maximumPass": 23
+		},
+		{
+			"sections_title": "plant genetics",
+			"sections_year": 2009,
+			"maximumPass": 22
+		},
+		{
+			"sections_title": "div evol fishes",
+			"sections_year": 2009,
+			"maximumPass": 21
+		},
+		{
+			"sections_title": "molec adap animl",
+			"sections_year": 2009,
+			"maximumPass": 20
+		},
+		{
+			"sections_title": "ecol methodology",
+			"sections_year": 2009,
+			"maximumPass": 18
+		},
+		{
+			"sections_title": "biomechanics",
+			"sections_year": 2009,
+			"maximumPass": 18
+		},
+		{
+			"sections_title": "intr genetcs lab",
+			"sections_year": 2009,
+			"maximumPass": 16
+		},
+		{
+			"sections_title": "darwin's fishes",
+			"sections_year": 2009,
+			"maximumPass": 16
+		},
+		{
+			"sections_title": "compar physiolgy",
+			"sections_year": 2009,
+			"maximumPass": 16
+		},
+		{
+			"sections_title": "ecolg plant bioc",
+			"sections_year": 2009,
+			"maximumPass": 14
+		},
+		{
+			"sections_title": "biol of the cell",
+			"sections_year": 2009,
+			"maximumPass": 14
+		},
+		{
+			"sections_title": "anim cell molec",
+			"sections_year": 2009,
+			"maximumPass": 14
+		},
+		{
+			"sections_title": "prin&meth rsch i",
+			"sections_year": 2009,
+			"maximumPass": 13
+		},
+		{
+			"sections_title": "plant genomics",
+			"sections_year": 2009,
+			"maximumPass": 12
+		},
+		{
+			"sections_title": "meth bio rsch ii",
+			"sections_year": 2009,
+			"maximumPass": 12
+		},
+		{
+			"sections_title": "biology research",
+			"sections_year": 2009,
+			"maximumPass": 12
+		},
+		{
+			"sections_title": "evol procss plnt",
+			"sections_year": 2009,
+			"maximumPass": 11
+		},
+		{
+			"sections_title": "animal dvl gntcs",
+			"sections_year": 2009,
+			"maximumPass": 11
+		},
+		{
+			"sections_title": "teach life sci",
+			"sections_year": 2009,
+			"maximumPass": 9
+		},
+		{
+			"sections_title": "cell biology 1",
+			"sections_year": 2008,
+			"maximumPass": 999
+		},
+		{
+			"sections_title": "intro anml mech",
+			"sections_year": 2008,
+			"maximumPass": 298
+		},
+		{
+			"sections_title": "vert struct&func",
+			"sections_year": 2008,
+			"maximumPass": 285
+		},
+		{
+			"sections_title": "cell biology 2",
+			"sections_year": 2008,
+			"maximumPass": 240
+		},
+		{
+			"sections_title": "unicellular life",
+			"sections_year": 2008,
+			"maximumPass": 234
+		},
+		{
+			"sections_title": "molecular gen",
+			"sections_year": 2008,
+			"maximumPass": 232
+		},
+		{
+			"sections_title": "gentcs ecol&evol",
+			"sections_year": 2008,
+			"maximumPass": 220
+		},
+		{
+			"sections_title": "biometrics",
+			"sections_year": 2008,
+			"maximumPass": 216
+		},
+		{
+			"sections_title": "comp invertbrat",
+			"sections_year": 2008,
+			"maximumPass": 215
+		},
+		{
+			"sections_title": "biol bact cell",
+			"sections_year": 2008,
+			"maximumPass": 200
+		},
+		{
+			"sections_title": "intro to physio",
+			"sections_year": 2008,
+			"maximumPass": 185
+		},
+		{
+			"sections_title": "evolutionary gen",
+			"sections_year": 2008,
+			"maximumPass": 183
+		},
+		{
+			"sections_title": "cell & orgsml bio",
+			"sections_year": 2008,
+			"maximumPass": 175
+		},
+		{
+			"sections_title": "non vasc plants",
+			"sections_year": 2008,
+			"maximumPass": 153
+		},
+		{
+			"sections_title": "animal physiol",
+			"sections_year": 2008,
+			"maximumPass": 143
+		},
+		{
+			"sections_title": "vascular plants",
+			"sections_year": 2008,
+			"maximumPass": 136
+		},
+		{
+			"sections_title": "lab inv life sc",
+			"sections_year": 2008,
+			"maximumPass": 118
+		},
+		{
+			"sections_title": "human biology",
+			"sections_year": 2008,
+			"maximumPass": 118
+		},
+		{
+			"sections_title": "eco gen evol",
+			"sections_year": 2008,
+			"maximumPass": 96
+		},
+		{
+			"sections_title": "cellular physio",
+			"sections_year": 2008,
+			"maximumPass": 93
+		},
+		{
+			"sections_title": "comp neurobiolgy",
+			"sections_year": 2008,
+			"maximumPass": 89
+		},
+		{
+			"sections_title": "developmtal biol",
+			"sections_year": 2008,
+			"maximumPass": 81
+		},
+		{
+			"sections_title": "gene regl devl",
+			"sections_year": 2008,
+			"maximumPass": 73
+		},
+		{
+			"sections_title": "lab animal physi",
+			"sections_year": 2008,
+			"maximumPass": 72
+		},
+		{
+			"sections_title": "comp env physiol",
+			"sections_year": 2008,
+			"maximumPass": 59
+		},
+		{
+			"sections_title": "zoogeography",
+			"sections_year": 2008,
+			"maximumPass": 57
+		},
+		{
+			"sections_title": "animal behaviour",
+			"sections_year": 2008,
+			"maximumPass": 53
+		},
+		{
+			"sections_title": "intro entomology",
+			"sections_year": 2008,
+			"maximumPass": 49
+		},
+		{
+			"sections_title": "phytogeography",
+			"sections_year": 2008,
+			"maximumPass": 47
+		},
+		{
+			"sections_title": "intro seed plnts",
+			"sections_year": 2008,
+			"maximumPass": 44
+		},
+		{
+			"sections_title": "devlpmt neurbiol",
+			"sections_year": 2008,
+			"maximumPass": 44
+		},
+		{
+			"sections_title": "survey of algae",
+			"sections_year": 2008,
+			"maximumPass": 43
+		},
+		{
+			"sections_title": "pr conservt biol",
+			"sections_year": 2008,
+			"maximumPass": 43
+		},
+		{
+			"sections_title": "plnt phyl 2:devt",
+			"sections_year": 2008,
+			"maximumPass": 41
+		},
+		{
+			"sections_title": "compar endocrin",
+			"sections_year": 2008,
+			"maximumPass": 41
+		},
+		{
+			"sections_title": "plnt phyl 1:nutr",
+			"sections_year": 2008,
+			"maximumPass": 39
+		},
+		{
+			"sections_title": "int parasitology",
+			"sections_year": 2008,
+			"maximumPass": 39
+		},
+		{
+			"sections_title": "ornith&herpetlgy",
+			"sections_year": 2008,
+			"maximumPass": 37
+		},
+		{
+			"sections_title": "biomathematics",
+			"sections_year": 2008,
+			"maximumPass": 35
+		},
+		{
+			"sections_title": "integ func genom",
+			"sections_year": 2008,
+			"maximumPass": 34
+		},
+		{
+			"sections_title": "plants & peoples",
+			"sections_year": 2008,
+			"maximumPass": 31
+		},
+		{
+			"sections_title": "microbes & socty",
+			"sections_year": 2008,
+			"maximumPass": 30
+		},
+		{
+			"sections_title": "anim cell biol",
+			"sections_year": 2008,
+			"maximumPass": 30
+		},
+		{
+			"sections_title": "human hrdty evol",
+			"sections_year": 2008,
+			"maximumPass": 29
+		},
+		{
+			"sections_title": "weed science",
+			"sections_year": 2008,
+			"maximumPass": 26
+		},
+		{
+			"sections_title": "adv cell biology",
+			"sections_year": 2008,
+			"maximumPass": 26
+		},
+		{
+			"sections_title": "compar physiolgy",
+			"sections_year": 2008,
+			"maximumPass": 24
+		},
+		{
+			"sections_title": "bryophyta",
+			"sections_year": 2008,
+			"maximumPass": 24
+		},
+		{
+			"sections_title": "evolut genetics",
+			"sections_year": 2008,
+			"maximumPass": 23
+		},
+		{
+			"sections_title": "ecol methodology",
+			"sections_year": 2008,
+			"maximumPass": 23
+		},
+		{
+			"sections_title": "populatn genetcs",
+			"sections_year": 2008,
+			"maximumPass": 20
+		},
+		{
+			"sections_title": "intr genetcs lab",
+			"sections_year": 2008,
+			"maximumPass": 20
+		},
+		{
+			"sections_title": "struc&repr fungi",
+			"sections_year": 2008,
+			"maximumPass": 19
+		},
+		{
+			"sections_title": "biol of the cell",
+			"sections_year": 2008,
+			"maximumPass": 19
+		},
+		{
+			"sections_title": "phylogenetic bio",
+			"sections_year": 2008,
+			"maximumPass": 18
+		},
+		{
+			"sections_title": "molec adap animl",
+			"sections_year": 2008,
+			"maximumPass": 18
+		},
+		{
+			"sections_title": "div evol fishes",
+			"sections_year": 2008,
+			"maximumPass": 17
+		},
+		{
+			"sections_title": "plant ecology i",
+			"sections_year": 2008,
+			"maximumPass": 16
+		},
+		{
+			"sections_title": "anim cell molec",
+			"sections_year": 2008,
+			"maximumPass": 16
+		},
+		{
+			"sections_title": "evolutionary eco",
+			"sections_year": 2008,
+			"maximumPass": 15
+		},
+		{
+			"sections_title": "biomechanics",
+			"sections_year": 2008,
+			"maximumPass": 15
+		},
+		{
+			"sections_title": "plnt-micr inter",
+			"sections_year": 2008,
+			"maximumPass": 13
+		},
+		{
+			"sections_title": "teach life sci",
+			"sections_year": 2008,
+			"maximumPass": 12
+		},
+		{
+			"sections_title": "evol procss plnt",
+			"sections_year": 2008,
+			"maximumPass": 12
+		},
+		{
+			"sections_title": "meth bio rsch ii",
+			"sections_year": 2008,
+			"maximumPass": 11
+		},
+		{
+			"sections_title": "biology research",
+			"sections_year": 2008,
+			"maximumPass": 10
+		},
+		{
+			"sections_title": "prin&meth rsch i",
+			"sections_year": 2008,
+			"maximumPass": 9
+		},
+		{
+			"sections_title": "pop & quant gene",
+			"sections_year": 2008,
+			"maximumPass": 5
+		},
+		{
+			"sections_title": "cell biology 1",
+			"sections_year": 2007,
+			"maximumPass": 915
+		},
+		{
+			"sections_title": "vert struct&func",
+			"sections_year": 2007,
+			"maximumPass": 282
+		},
+		{
+			"sections_title": "molecular gen",
+			"sections_year": 2007,
+			"maximumPass": 282
+		},
+		{
+			"sections_title": "intro anml mech",
+			"sections_year": 2007,
+			"maximumPass": 253
+		},
+		{
+			"sections_title": "biol bact cell",
+			"sections_year": 2007,
+			"maximumPass": 251
+		},
+		{
+			"sections_title": "cell biology 2",
+			"sections_year": 2007,
+			"maximumPass": 244
+		},
+		{
+			"sections_title": "biometrics",
+			"sections_year": 2007,
+			"maximumPass": 220
+		},
+		{
+			"sections_title": "eco gen evol",
+			"sections_year": 2007,
+			"maximumPass": 212
+		},
+		{
+			"sections_title": "comp invertbrat",
+			"sections_year": 2007,
+			"maximumPass": 205
+		},
+		{
+			"sections_title": "intro to physio",
+			"sections_year": 2007,
+			"maximumPass": 190
+		},
+		{
+			"sections_title": "cell & orgsml bio",
+			"sections_year": 2007,
+			"maximumPass": 190
+		},
+		{
+			"sections_title": "evolutionary gen",
+			"sections_year": 2007,
+			"maximumPass": 167
+		},
+		{
+			"sections_title": "vascular plants",
+			"sections_year": 2007,
+			"maximumPass": 161
+		},
+		{
+			"sections_title": "non vasc plants",
+			"sections_year": 2007,
+			"maximumPass": 156
+		},
+		{
+			"sections_title": "animal physiol",
+			"sections_year": 2007,
+			"maximumPass": 144
+		},
+		{
+			"sections_title": "cellular physio",
+			"sections_year": 2007,
+			"maximumPass": 121
+		},
+		{
+			"sections_title": "human biology",
+			"sections_year": 2007,
+			"maximumPass": 118
+		},
+		{
+			"sections_title": "lab inv life sc",
+			"sections_year": 2007,
+			"maximumPass": 117
+		},
+		{
+			"sections_title": "comp neurobiolgy",
+			"sections_year": 2007,
+			"maximumPass": 94
+		},
+		{
+			"sections_title": "developmtal biol",
+			"sections_year": 2007,
+			"maximumPass": 85
+		},
+		{
+			"sections_title": "devlpmt neurbiol",
+			"sections_year": 2007,
+			"maximumPass": 83
+		},
+		{
+			"sections_title": "comp env physiol",
+			"sections_year": 2007,
+			"maximumPass": 80
+		},
+		{
+			"sections_title": "lab animal physi",
+			"sections_year": 2007,
+			"maximumPass": 75
+		},
+		{
+			"sections_title": "gene regl devl",
+			"sections_year": 2007,
+			"maximumPass": 71
+		},
+		{
+			"sections_title": "intro entomology",
+			"sections_year": 2007,
+			"maximumPass": 70
+		},
+		{
+			"sections_title": "compar endocrin",
+			"sections_year": 2007,
+			"maximumPass": 68
+		},
+		{
+			"sections_title": "survey of algae",
+			"sections_year": 2007,
+			"maximumPass": 59
+		},
+		{
+			"sections_title": "zoogeography",
+			"sections_year": 2007,
+			"maximumPass": 54
+		},
+		{
+			"sections_title": "pr conservt biol",
+			"sections_year": 2007,
+			"maximumPass": 52
+		},
+		{
+			"sections_title": "plnt phyl 2:devt",
+			"sections_year": 2007,
+			"maximumPass": 42
+		},
+		{
+			"sections_title": "int parasitology",
+			"sections_year": 2007,
+			"maximumPass": 40
+		},
+		{
+			"sections_title": "animal behaviour",
+			"sections_year": 2007,
+			"maximumPass": 40
+		},
+		{
+			"sections_title": "intro seed plnts",
+			"sections_year": 2007,
+			"maximumPass": 39
+		},
+		{
+			"sections_title": "biomathematics",
+			"sections_year": 2007,
+			"maximumPass": 37
+		},
+		{
+			"sections_title": "plnt phyl 1:nutr",
+			"sections_year": 2007,
+			"maximumPass": 35
+		},
+		{
+			"sections_title": "bryophyta",
+			"sections_year": 2007,
+			"maximumPass": 34
+		},
+		{
+			"sections_title": "anim cell biol",
+			"sections_year": 2007,
+			"maximumPass": 34
+		},
+		{
+			"sections_title": "weed science",
+			"sections_year": 2007,
+			"maximumPass": 31
+		},
+		{
+			"sections_title": "plant genetics",
+			"sections_year": 2007,
+			"maximumPass": 30
+		},
+		{
+			"sections_title": "struc&repr fungi",
+			"sections_year": 2007,
+			"maximumPass": 29
+		},
+		{
+			"sections_title": "plants & peoples",
+			"sections_year": 2007,
+			"maximumPass": 28
+		},
+		{
+			"sections_title": "human hrdty evol",
+			"sections_year": 2007,
+			"maximumPass": 28
+		},
+		{
+			"sections_title": "darwin's fishes",
+			"sections_year": 2007,
+			"maximumPass": 28
+		},
+		{
+			"sections_title": "adv cell biology",
+			"sections_year": 2007,
+			"maximumPass": 28
+		},
+		{
+			"sections_title": "plnt-micr inter",
+			"sections_year": 2007,
+			"maximumPass": 27
+		},
+		{
+			"sections_title": "integ func genom",
+			"sections_year": 2007,
+			"maximumPass": 27
+		},
+		{
+			"sections_title": "ornith&herpetlgy",
+			"sections_year": 2007,
+			"maximumPass": 23
+		},
+		{
+			"sections_title": "human ecology",
+			"sections_year": 2007,
+			"maximumPass": 23
+		},
+		{
+			"sections_title": "populatn genetcs",
+			"sections_year": 2007,
+			"maximumPass": 22
+		},
+		{
+			"sections_title": "molec adap animl",
+			"sections_year": 2007,
+			"maximumPass": 22
+		},
+		{
+			"sections_title": "evolut genetics",
+			"sections_year": 2007,
+			"maximumPass": 22
+		},
+		{
+			"sections_title": "ecolg plant bioc",
+			"sections_year": 2007,
+			"maximumPass": 21
+		},
+		{
+			"sections_title": "intr genetcs lab",
+			"sections_year": 2007,
+			"maximumPass": 19
+		},
+		{
+			"sections_title": "insect ecology",
+			"sections_year": 2007,
+			"maximumPass": 19
+		},
+		{
+			"sections_title": "biol invertebrat",
+			"sections_year": 2007,
+			"maximumPass": 19
+		},
+		{
+			"sections_title": "evolutionary eco",
+			"sections_year": 2007,
+			"maximumPass": 18
+		},
+		{
+			"sections_title": "compar physiolgy",
+			"sections_year": 2007,
+			"maximumPass": 17
+		},
+		{
+			"sections_title": "biol of the cell",
+			"sections_year": 2007,
+			"maximumPass": 16
+		},
+		{
+			"sections_title": "div evol fishes",
+			"sections_year": 2007,
+			"maximumPass": 15
+		},
+		{
+			"sections_title": "animal dvl gntcs",
+			"sections_year": 2007,
+			"maximumPass": 13
+		},
+		{
+			"sections_title": "anim cell molec",
+			"sections_year": 2007,
+			"maximumPass": 11
+		},
+		{
+			"sections_title": "meth bio rsch ii",
+			"sections_year": 2007,
+			"maximumPass": 10
+		},
+		{
+			"sections_title": "biomechanics",
+			"sections_year": 2007,
+			"maximumPass": 10
+		},
+		{
+			"sections_title": "biology research",
+			"sections_year": 2007,
+			"maximumPass": 10
+		},
+		{
+			"sections_title": "evol procss plnt",
+			"sections_year": 2007,
+			"maximumPass": 9
+		},
+		{
+			"sections_title": "prin&meth rsch i",
+			"sections_year": 2007,
+			"maximumPass": 8
+		},
+		{
+			"sections_title": "pop & quant gene",
+			"sections_year": 2007,
+			"maximumPass": 8
+		},
+		{
+			"sections_title": "teach life sci",
+			"sections_year": 2007,
+			"maximumPass": 7
+		},
+		{
+			"sections_title": "gentcs ecol&evol",
+			"sections_year": 1900,
+			"maximumPass": 1817
+		},
+		{
+			"sections_title": "biology of cell",
+			"sections_year": 1900,
+			"maximumPass": 1710
+		},
+		{
+			"sections_title": "eco gen evol",
+			"sections_year": 1900,
+			"maximumPass": 1648
+		},
+		{
+			"sections_title": "lab inv life sc",
+			"sections_year": 1900,
+			"maximumPass": 1571
+		},
+		{
+			"sections_title": "unicellular life",
+			"sections_year": 1900,
+			"maximumPass": 1546
+		},
+		{
+			"sections_title": "biol bact cell",
+			"sections_year": 1900,
+			"maximumPass": 1307
+		},
+		{
+			"sections_title": "fund cell bio",
+			"sections_year": 1900,
+			"maximumPass": 1257
+		},
+		{
+			"sections_title": "cell biology 1",
+			"sections_year": 1900,
+			"maximumPass": 1091
+		},
+		{
+			"sections_title": "intro biochem",
+			"sections_year": 1900,
+			"maximumPass": 884
+		},
+		{
+			"sections_title": "cell biology 2",
+			"sections_year": 1900,
+			"maximumPass": 854
+		},
+		{
+			"sections_title": "fund genetics",
+			"sections_year": 1900,
+			"maximumPass": 684
+		},
+		{
+			"sections_title": "fund ecology",
+			"sections_year": 1900,
+			"maximumPass": 535
+		},
+		{
+			"sections_title": "evolutionary bio",
+			"sections_year": 1900,
+			"maximumPass": 508
+		},
+		{
+			"sections_title": "fund physiology",
+			"sections_year": 1900,
+			"maximumPass": 500
+		},
+		{
+			"sections_title": "fund of biostats",
+			"sections_year": 1900,
+			"maximumPass": 477
+		},
+		{
+			"sections_title": "biometrics",
+			"sections_year": 1900,
+			"maximumPass": 437
+		},
+		{
+			"sections_title": "molecular gen",
+			"sections_year": 1900,
+			"maximumPass": 396
+		},
+		{
+			"sections_title": "cell & orgsml bio",
+			"sections_year": 1900,
+			"maximumPass": 384
+		},
+		{
+			"sections_title": "intr modern bio",
+			"sections_year": 1900,
+			"maximumPass": 381
+		},
+		{
+			"sections_title": "intro anml mech",
+			"sections_year": 1900,
+			"maximumPass": 362
+		},
+		{
+			"sections_title": "phys sns nrv msc",
+			"sections_year": 1900,
+			"maximumPass": 343
+		},
+		{
+			"sections_title": "intro to physio",
+			"sections_year": 1900,
+			"maximumPass": 336
+		},
+		{
+			"sections_title": "vert struct&func",
+			"sections_year": 1900,
+			"maximumPass": 310
+		},
+		{
+			"sections_title": "comp invertbrat",
+			"sections_year": 1900,
+			"maximumPass": 236
+		},
+		{
+			"sections_title": "advanced ecology",
+			"sections_year": 1900,
+			"maximumPass": 204
+		},
+		{
+			"sections_title": "lab animal physi",
+			"sections_year": 1900,
+			"maximumPass": 203
+		},
+		{
+			"sections_title": "animal physiol",
+			"sections_year": 1900,
+			"maximumPass": 203
+		},
+		{
+			"sections_title": "evolutionary gen",
+			"sections_year": 1900,
+			"maximumPass": 183
+		},
+		{
+			"sections_title": "devlpmt neurbiol",
+			"sections_year": 1900,
+			"maximumPass": 162
+		},
+		{
+			"sections_title": "vascular plants",
+			"sections_year": 1900,
+			"maximumPass": 161
+		},
+		{
+			"sections_title": "non vasc plants",
+			"sections_year": 1900,
+			"maximumPass": 156
+		},
+		{
+			"sections_title": "int mole bio lab",
+			"sections_year": 1900,
+			"maximumPass": 138
+		},
+		{
+			"sections_title": "human biology",
+			"sections_year": 1900,
+			"maximumPass": 134
+		},
+		{
+			"sections_title": "int cell bio lab",
+			"sections_year": 1900,
+			"maximumPass": 126
+		},
+		{
+			"sections_title": "cellular physio",
+			"sections_year": 1900,
+			"maximumPass": 121
+		},
+		{
+			"sections_title": "intgrt'd bio lab",
+			"sections_year": 1900,
+			"maximumPass": 110
+		},
+		{
+			"sections_title": "developmtal biol",
+			"sections_year": 1900,
+			"maximumPass": 106
+		},
+		{
+			"sections_title": "compar endocrin",
+			"sections_year": 1900,
+			"maximumPass": 106
+		},
+		{
+			"sections_title": "comp neurobiolgy",
+			"sections_year": 1900,
+			"maximumPass": 96
+		},
+		{
+			"sections_title": "comp env physiol",
+			"sections_year": 1900,
+			"maximumPass": 90
+		},
+		{
+			"sections_title": "intro entomology",
+			"sections_year": 1900,
+			"maximumPass": 78
+		},
+		{
+			"sections_title": "zoogeography",
+			"sections_year": 1900,
+			"maximumPass": 77
+		},
+		{
+			"sections_title": "genetics life",
+			"sections_year": 1900,
+			"maximumPass": 75
+		},
+		{
+			"sections_title": "gene regl devl",
+			"sections_year": 1900,
+			"maximumPass": 73
+		},
+		{
+			"sections_title": "phytogeography",
+			"sections_year": 1900,
+			"maximumPass": 69
+		},
+		{
+			"sections_title": "survey of algae",
+			"sections_year": 1900,
+			"maximumPass": 68
+		},
+		{
+			"sections_title": "plnt phyl 2:devt",
+			"sections_year": 1900,
+			"maximumPass": 67
+		},
+		{
+			"sections_title": "bio alg,fung&bry",
+			"sections_year": 1900,
+			"maximumPass": 67
+		},
+		{
+			"sections_title": "plnt phyl 1:nutr",
+			"sections_year": 1900,
+			"maximumPass": 64
+		},
+		{
+			"sections_title": "biomathematics",
+			"sections_year": 1900,
+			"maximumPass": 64
+		},
+		{
+			"sections_title": "animal behaviour",
+			"sections_year": 1900,
+			"maximumPass": 60
+		},
+		{
+			"sections_title": "evolut genetics",
+			"sections_year": 1900,
+			"maximumPass": 59
+		},
+		{
+			"sections_title": "pr conservt biol",
+			"sections_year": 1900,
+			"maximumPass": 58
+		},
+		{
+			"sections_title": "human hrdty evol",
+			"sections_year": 1900,
+			"maximumPass": 58
+		},
+		{
+			"sections_title": "anim cell biol",
+			"sections_year": 1900,
+			"maximumPass": 51
+		},
+		{
+			"sections_title": "eukaryot microbi",
+			"sections_year": 1900,
+			"maximumPass": 46
+		},
+		{
+			"sections_title": "intro seed plnts",
+			"sections_year": 1900,
+			"maximumPass": 44
+		},
+		{
+			"sections_title": "evl mor mar invr",
+			"sections_year": 1900,
+			"maximumPass": 44
+		},
+		{
+			"sections_title": "intr genetcs lab",
+			"sections_year": 1900,
+			"maximumPass": 43
+		},
+		{
+			"sections_title": "int parasitology",
+			"sections_year": 1900,
+			"maximumPass": 43
+		},
+		{
+			"sections_title": "adv cell biology",
+			"sections_year": 1900,
+			"maximumPass": 43
+		},
+		{
+			"sections_title": "weed science",
+			"sections_year": 1900,
+			"maximumPass": 42
+		},
+		{
+			"sections_title": "ecol methodology",
+			"sections_year": 1900,
+			"maximumPass": 42
+		},
+		{
+			"sections_title": "ornith&herpetlgy",
+			"sections_year": 1900,
+			"maximumPass": 40
+		},
+		{
+			"sections_title": "ecolg plant bioc",
+			"sections_year": 1900,
+			"maximumPass": 40
+		},
+		{
+			"sections_title": "struc&repr fungi",
+			"sections_year": 1900,
+			"maximumPass": 37
+		},
+		{
+			"sections_title": "hist&phil biol",
+			"sections_year": 1900,
+			"maximumPass": 36
+		},
+		{
+			"sections_title": "microbes & socty",
+			"sections_year": 1900,
+			"maximumPass": 35
+		},
+		{
+			"sections_title": "evolutionary eco",
+			"sections_year": 1900,
+			"maximumPass": 35
+		},
+		{
+			"sections_title": "bryophyta",
+			"sections_year": 1900,
+			"maximumPass": 35
+		},
+		{
+			"sections_title": "integ func genom",
+			"sections_year": 1900,
+			"maximumPass": 34
+		},
+		{
+			"sections_title": "phylogenetic bio",
+			"sections_year": 1900,
+			"maximumPass": 33
+		},
+		{
+			"sections_title": "plants & peoples",
+			"sections_year": 1900,
+			"maximumPass": 32
+		},
+		{
+			"sections_title": "meth bio rsch ii",
+			"sections_year": 1900,
+			"maximumPass": 32
+		},
+		{
+			"sections_title": "biology research",
+			"sections_year": 1900,
+			"maximumPass": 32
+		},
+		{
+			"sections_title": "prin&meth rsch i",
+			"sections_year": 1900,
+			"maximumPass": 31
+		},
+		{
+			"sections_title": "plant ecology i",
+			"sections_year": 1900,
+			"maximumPass": 31
+		},
+		{
+			"sections_title": "populatn genetcs",
+			"sections_year": 1900,
+			"maximumPass": 30
+		},
+		{
+			"sections_title": "plant genetics",
+			"sections_year": 1900,
+			"maximumPass": 30
+		},
+		{
+			"sections_title": "evo cell biology",
+			"sections_year": 1900,
+			"maximumPass": 30
+		},
+		{
+			"sections_title": "div evol fishes",
+			"sections_year": 1900,
+			"maximumPass": 30
+		},
+		{
+			"sections_title": "compar physiolgy",
+			"sections_year": 1900,
+			"maximumPass": 29
+		},
+		{
+			"sections_title": "darwin's fishes",
+			"sections_year": 1900,
+			"maximumPass": 28
+		},
+		{
+			"sections_title": "plnt-micr inter",
+			"sections_year": 1900,
+			"maximumPass": 27
+		},
+		{
+			"sections_title": "exp bio invertbr",
+			"sections_year": 1900,
+			"maximumPass": 26
+		},
+		{
+			"sections_title": "biol invertebrat",
+			"sections_year": 1900,
+			"maximumPass": 26
+		},
+		{
+			"sections_title": "q mth ecol&evol",
+			"sections_year": 1900,
+			"maximumPass": 25
+		},
+		{
+			"sections_title": "ocean cons&sustn",
+			"sections_year": 1900,
+			"maximumPass": 25
+		},
+		{
+			"sections_title": "molec adap animl",
+			"sections_year": 1900,
+			"maximumPass": 25
+		},
+		{
+			"sections_title": "biol of the cell",
+			"sections_year": 1900,
+			"maximumPass": 25
+		},
+		{
+			"sections_title": "plant genomics",
+			"sections_year": 1900,
+			"maximumPass": 24
+		},
+		{
+			"sections_title": "human ecology",
+			"sections_year": 1900,
+			"maximumPass": 24
+		},
+		{
+			"sections_title": "biomechanics",
+			"sections_year": 1900,
+			"maximumPass": 24
+		},
+		{
+			"sections_title": "insect ecology",
+			"sections_year": 1900,
+			"maximumPass": 23
+		},
+		{
+			"sections_title": "bryophytes",
+			"sections_year": 1900,
+			"maximumPass": 23
+		},
+		{
+			"sections_title": "neurobi sens&mot",
+			"sections_year": 1900,
+			"maximumPass": 21
+		},
+		{
+			"sections_title": "evol procss plnt",
+			"sections_year": 1900,
+			"maximumPass": 21
+		},
+		{
+			"sections_title": "zoologic physics",
+			"sections_year": 1900,
+			"maximumPass": 20
+		},
+		{
+			"sections_title": "cell biol intrfk",
+			"sections_year": 1900,
+			"maximumPass": 18
+		},
+		{
+			"sections_title": "anim cell molec",
+			"sections_year": 1900,
+			"maximumPass": 16
+		},
+		{
+			"sections_title": "animal dvl gntcs",
+			"sections_year": 1900,
+			"maximumPass": 13
+		},
+		{
+			"sections_title": "teach life sci",
+			"sections_year": 1900,
+			"maximumPass": 12
+		},
+		{
+			"sections_title": "pop & quant gene",
+			"sections_year": 1900,
+			"maximumPass": 11
+		},
+		{
+			"sections_title": "strat&techn cell",
+			"sections_year": 1900,
+			"maximumPass": 8
+		}
+	]
+}

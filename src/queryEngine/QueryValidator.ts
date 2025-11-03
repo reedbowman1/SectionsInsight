@@ -9,6 +9,7 @@ import {
 	Negation,
 	Transformations,
 	ApplyRule,
+	Sort,
 } from "./QueryTypes";
 
 export class QueryValidator {
@@ -78,13 +79,23 @@ export class QueryValidator {
 	}
 
 	public validateOptions(options: Options): void {
-		if (options.order && !options.columns.includes(options.order)) {
+		if (options.order && typeof options.order === "object") this.validateSort(options);
+		if (typeof options.order === "string" && !options.columns.includes(options.order as string)) {
 			throw new InsightError("ORDER key must be in COLUMNS");
 			//return false;
 		}
 
 		this.validateColumns(options);
 		return;
+	}
+
+	private validateSort(options: Options): void {
+		const order = options.order as Sort;
+		if (!(order.dir === "UP" || order.dir === "DOWN")) throw new InsightError("Invalid ORDER direction");
+		if (order.keys.length < 1) throw new InsightError("ORDER keys must be a non-empty array");
+		for (const key of order.keys) {
+			if (!options.columns.includes(key)) throw new InsightError("All ORDER keys must be in COLUMNS");
+		}
 	}
 
 	private validateColumns(options: Options): void {
