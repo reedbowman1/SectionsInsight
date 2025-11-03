@@ -369,32 +369,29 @@ describe("InsightFacade", function () {
 		}
 
 		function checkSorted(order: Sort, result: InsightResult[], keyIndex: number): void {
-			const orderKeys = order.keys;
+			const orderKey = order.keys[keyIndex];
 			for (let i = 0; i < result.length - 1; i++) {
-				let a = (result[i] as any)[orderKeys[keyIndex]];
-				let b = (result[i + 1] as any)[orderKeys[keyIndex]];
-				if (a === b && orderKeys[keyIndex + 1]) {
-					let equalResults: InsightResult[] = [];
-					while (
-						result[i + 1] &&
-						(result[i] as InsightResult)[orderKeys[keyIndex]] === (result[i + 1] as any)[orderKeys[keyIndex]]
-					) {
+				let a = (result[i] as any)[orderKey];
+				let b = (result[i + 1] as any)[orderKey];
+				if (a === b && order.keys[keyIndex + 1]) {
+					const equalResults: InsightResult[] = [];
+					while (result[i + 1] && (result[i] as any)[orderKey] === (result[i + 1] as any)[orderKey]) {
 						equalResults.push(result[i]);
 						i++;
 					}
 					equalResults.push(result[i]);
 					checkSorted(order, equalResults, keyIndex + 1);
-					a = (result[i] as any)[orderKeys[keyIndex]];
+					a = (result[i] as any)[orderKey];
 					if (!result[i + 1]) continue;
-					b = (result[i + 1] as any)[orderKeys[keyIndex]];
+					b = (result[i + 1] as any)[orderKey];
 				}
 
 				if (order.dir === "UP") {
 					const cmp = typeof a === "number" && typeof b === "number" ? a <= b : String(a).localeCompare(String(b)) <= 0;
-					expect(cmp, `result not sorted ascending (low->high) by ${orderKeys[keyIndex]} at index ${i}`).to.be.true;
+					expect(cmp, `result not sorted ascending (low->high) by ${orderKey} at index ${i}`).to.be.true;
 				} else {
 					const cmp = typeof a === "number" && typeof b === "number" ? a >= b : String(a).localeCompare(String(b)) >= 0;
-					expect(cmp, `result not sorted ascending (high->low) by ${orderKeys[keyIndex]} at index ${i}`).to.be.true;
+					expect(cmp, `result not sorted ascending (high->low) by ${orderKey} at index ${i}`).to.be.true;
 				}
 			}
 		}
