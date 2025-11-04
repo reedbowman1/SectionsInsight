@@ -47,13 +47,13 @@ export interface Negation extends BaseFilter {
 
 export interface Options {
 	columns: string[]; // ANYKEY_LIST
-	order?: /*Sort |*/ string; // ANYKEY
+	order?: Sort | string; // ANYKEY
 }
 
-// export interface Sort {
-// 	dir: "UP" | "DOWN";
-// 	keys: string[]; // ANYKEY_LIST
-// }
+export interface Sort {
+	dir: "UP" | "DOWN";
+	keys: string[]; // ANYKEY_LIST
+}
 
 export interface Transformations {
 	group: string[]; // ANYKEY_LIST

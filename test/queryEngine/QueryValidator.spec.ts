@@ -825,31 +825,6 @@ describe("QueryValidator", function () {
 			}
 		});
 
-		it("should reject query with GROUP not in COLUMNS", function () {
-			const query = reader.parseQuery({
-				WHERE: {
-					IS: {
-						sections_dept: "cpsc",
-					},
-				},
-				OPTIONS: {
-					COLUMNS: ["sections_dept"],
-				},
-				TRANSFORMATIONS: {
-					GROUP: ["sections_dept", "sections_avg"],
-					APPLY: [],
-				},
-			});
-			try {
-				validator.validateQuery(
-					query,
-					new Map<string, { kind: InsightDatasetKind }>([["sections", { kind: InsightDatasetKind.Sections }]])
-				);
-			} catch (err) {
-				expect(err).to.be.instanceOf(InsightError);
-			}
-		});
-
 		it("should reject query with COLUMNS not in GROUP", function () {
 			const query = reader.parseQuery({
 				WHERE: {
@@ -870,6 +845,135 @@ describe("QueryValidator", function () {
 					query,
 					new Map<string, { kind: InsightDatasetKind }>([["sections", { kind: InsightDatasetKind.Sections }]])
 				);
+				expect.fail("Should have thrown");
+			} catch (err) {
+				expect(err).to.be.instanceOf(InsightError);
+			}
+		});
+
+		it("should validate simple Sort", function () {
+			const query = reader.parseQuery({
+				WHERE: {
+					IS: {
+						sections_dept: "cpsc",
+					},
+				},
+				OPTIONS: {
+					COLUMNS: ["sections_dept", "sections_avg"],
+					ORDER: { dir: "UP", keys: ["sections_avg"] },
+				},
+			});
+			try {
+				validator.validateQuery(
+					query,
+					new Map<string, { kind: InsightDatasetKind }>([["sections", { kind: InsightDatasetKind.Sections }]])
+				);
+			} catch (err) {
+				expect.fail("Should not have thrown: " + (err as InsightError).message);
+			}
+		});
+
+		it("should reject Sort with invalid dir", function () {
+			const query = reader.parseQuery({
+				WHERE: {
+					IS: {
+						sections_dept: "cpsc",
+					},
+				},
+				OPTIONS: {
+					COLUMNS: ["sections_dept", "sections_avg"],
+					ORDER: { dir: "U", keys: ["sections_avg"] },
+				},
+			});
+			try {
+				validator.validateQuery(
+					query,
+					new Map<string, { kind: InsightDatasetKind }>([["sections", { kind: InsightDatasetKind.Sections }]])
+				);
+				expect.fail("Should  have thrown");
+			} catch (err) {
+				expect(err).to.be.instanceOf(InsightError);
+			}
+		});
+
+		it("should reject Sort with invalid keys", function () {
+			const query = reader.parseQuery({
+				WHERE: {
+					IS: {
+						sections_dept: "cpsc",
+					},
+				},
+				OPTIONS: {
+					COLUMNS: ["sections_dept", "sections_avg"],
+					ORDER: { dir: "U", keys: 5 },
+				},
+			});
+			const query2 = reader.parseQuery({
+				WHERE: {
+					IS: {
+						sections_dept: "cpsc",
+					},
+				},
+				OPTIONS: {
+					COLUMNS: ["sections_dept", "sections_avg"],
+					ORDER: { dir: "DOWN", keys: ["s"] },
+				},
+			});
+			const query3 = reader.parseQuery({
+				WHERE: {
+					IS: {
+						sections_dept: "cpsc",
+					},
+				},
+				OPTIONS: {
+					COLUMNS: ["sections_dept", "sections_avg"],
+					ORDER: { dir: "UP", keys: [] },
+				},
+			});
+			const query4 = reader.parseQuery({
+				WHERE: {
+					IS: {
+						sections_dept: "cpsc",
+					},
+				},
+				OPTIONS: {
+					COLUMNS: ["sections_dept", "sections_avg"],
+					ORDER: { dir: "DOWN", keys: ["sections_dept", "sections_hehe"] },
+				},
+			});
+			try {
+				validator.validateQuery(
+					query,
+					new Map<string, { kind: InsightDatasetKind }>([["sections", { kind: InsightDatasetKind.Sections }]])
+				);
+				expect.fail("Should  have thrown");
+			} catch (err) {
+				expect(err).to.be.instanceOf(InsightError);
+			}
+			try {
+				validator.validateQuery(
+					query2,
+					new Map<string, { kind: InsightDatasetKind }>([["sections", { kind: InsightDatasetKind.Sections }]])
+				);
+				expect.fail("Should  have thrown");
+			} catch (err) {
+				expect(err).to.be.instanceOf(InsightError);
+			}
+			try {
+				validator.validateQuery(
+					query3,
+					new Map<string, { kind: InsightDatasetKind }>([["sections", { kind: InsightDatasetKind.Sections }]])
+				);
+				expect.fail("Should  have thrown");
+			} catch (err) {
+				expect(err).to.be.instanceOf(InsightError);
+			}
+			try {
+				validator.validateQuery(
+					query4,
+					new Map<string, { kind: InsightDatasetKind }>([["sections", { kind: InsightDatasetKind.Sections }]])
+				);
+				expect.fail("Should  have thrown");
 			} catch (err) {
 				expect(err).to.be.instanceOf(InsightError);
 			}

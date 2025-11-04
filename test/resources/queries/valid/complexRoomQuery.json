@@ -1,0 +1,678 @@
+{
+	"title": "complex room query",
+	"input": {
+		"WHERE": {
+			"AND": [
+				{
+					"OR": [
+						{
+							"LT": {
+								"rooms_lat": 49.8
+							}
+						},
+						{
+							"GT": {
+								"rooms_seats": 100
+							}
+						}
+					]
+				},
+				{
+					"OR": [
+						{
+							"IS": {
+								"rooms_type": "*e*"
+							}
+						},
+						{
+							"IS": {
+								"rooms_furniture": "Tabl*"
+							}
+						}
+					]
+				},
+				{
+					"NOT": {
+						"IS": {
+							"rooms_name": "*bu*"
+						}
+					}
+				}
+			]
+		},
+		"OPTIONS": {
+			"COLUMNS": ["rooms_shortname", "rooms_type", "latMin", "seatsAvg", "lonMax", "seatsSum", "numberCount"],
+			"ORDER": {
+				"dir": "DOWN",
+				"keys": ["rooms_type", "numberCount", "seatsAvg"]
+			}
+		},
+		"TRANSFORMATIONS": {
+			"GROUP": ["rooms_type", "rooms_shortname"],
+			"APPLY": [
+				{
+					"seatsAvg": {
+						"AVG": "rooms_seats"
+					}
+				},
+				{
+					"latMin": {
+						"MIN": "rooms_lat"
+					}
+				},
+				{
+					"seatsSum": {
+						"SUM": "rooms_seats"
+					}
+				},
+				{
+					"lonMax": {
+						"MAX": "rooms_lon"
+					}
+				},
+				{
+					"numberCount": {
+						"COUNT": "rooms_number"
+					}
+				}
+			]
+		}
+	},
+	"errorExpected": false,
+	"expected": [
+		{
+			"rooms_shortname": "BUCH",
+			"rooms_type": "Tiered Large Group",
+			"latMin": 49.26826,
+			"seatsAvg": 123.8,
+			"lonMax": -123.25468,
+			"seatsSum": 1238,
+			"numberCount": 10
+		},
+		{
+			"rooms_shortname": "ANGU",
+			"rooms_type": "Tiered Large Group",
+			"latMin": 49.26486,
+			"seatsAvg": 88.25,
+			"lonMax": -123.25364,
+			"seatsSum": 706,
+			"numberCount": 8
+		},
+		{
+			"rooms_shortname": "WOOD",
+			"rooms_type": "Tiered Large Group",
+			"latMin": 49.26478,
+			"seatsAvg": 188.67,
+			"lonMax": -123.24673,
+			"seatsSum": 1132,
+			"numberCount": 6
+		},
+		{
+			"rooms_shortname": "CHEM",
+			"rooms_type": "Tiered Large Group",
+			"latMin": 49.2659,
+			"seatsAvg": 152.17,
+			"lonMax": -123.25308,
+			"seatsSum": 913,
+			"numberCount": 6
+		},
+		{
+			"rooms_shortname": "SWNG",
+			"rooms_type": "Tiered Large Group",
+			"latMin": 49.26293,
+			"seatsAvg": 188.75,
+			"lonMax": -123.25431,
+			"seatsSum": 755,
+			"numberCount": 4
+		},
+		{
+			"rooms_shortname": "LSC",
+			"rooms_type": "Tiered Large Group",
+			"latMin": 49.26236,
+			"seatsAvg": 275,
+			"lonMax": -123.24494,
+			"seatsSum": 825,
+			"numberCount": 3
+		},
+		{
+			"rooms_shortname": "ESB",
+			"rooms_type": "Tiered Large Group",
+			"latMin": 49.26274,
+			"seatsAvg": 193.33,
+			"lonMax": -123.25224,
+			"seatsSum": 580,
+			"numberCount": 3
+		},
+		{
+			"rooms_shortname": "HENN",
+			"rooms_type": "Tiered Large Group",
+			"latMin": 49.26627,
+			"seatsAvg": 187.33,
+			"lonMax": -123.25374,
+			"seatsSum": 562,
+			"numberCount": 3
+		},
+		{
+			"rooms_shortname": "DMP",
+			"rooms_type": "Tiered Large Group",
+			"latMin": 49.26125,
+			"seatsAvg": 120,
+			"lonMax": -123.24807,
+			"seatsSum": 360,
+			"numberCount": 3
+		},
+		{
+			"rooms_shortname": "WESB",
+			"rooms_type": "Tiered Large Group",
+			"latMin": 49.26517,
+			"seatsAvg": 213.5,
+			"lonMax": -123.24937,
+			"seatsSum": 427,
+			"numberCount": 2
+		},
+		{
+			"rooms_shortname": "PHRM",
+			"rooms_type": "Tiered Large Group",
+			"latMin": 49.26229,
+			"seatsAvg": 201.5,
+			"lonMax": -123.24342,
+			"seatsSum": 403,
+			"numberCount": 2
+		},
+		{
+			"rooms_shortname": "LSK",
+			"rooms_type": "Tiered Large Group",
+			"latMin": 49.26545,
+			"seatsAvg": 194,
+			"lonMax": -123.25533,
+			"seatsSum": 388,
+			"numberCount": 2
+		},
+		{
+			"rooms_shortname": "FSC",
+			"rooms_type": "Tiered Large Group",
+			"latMin": 49.26044,
+			"seatsAvg": 174.5,
+			"lonMax": -123.24886,
+			"seatsSum": 349,
+			"numberCount": 2
+		},
+		{
+			"rooms_shortname": "BIOL",
+			"rooms_type": "Tiered Large Group",
+			"latMin": 49.26479,
+			"seatsAvg": 152,
+			"lonMax": -123.25249,
+			"seatsSum": 304,
+			"numberCount": 2
+		},
+		{
+			"rooms_shortname": "CHBE",
+			"rooms_type": "Tiered Large Group",
+			"latMin": 49.26228,
+			"seatsAvg": 147,
+			"lonMax": -123.24718,
+			"seatsSum": 294,
+			"numberCount": 2
+		},
+		{
+			"rooms_shortname": "MCML",
+			"rooms_type": "Tiered Large Group",
+			"latMin": 49.26114,
+			"seatsAvg": 137,
+			"lonMax": -123.25027,
+			"seatsSum": 274,
+			"numberCount": 2
+		},
+		{
+			"rooms_shortname": "MCLD",
+			"rooms_type": "Tiered Large Group",
+			"latMin": 49.26176,
+			"seatsAvg": 129.5,
+			"lonMax": -123.24935,
+			"seatsSum": 259,
+			"numberCount": 2
+		},
+		{
+			"rooms_shortname": "LASR",
+			"rooms_type": "Tiered Large Group",
+			"latMin": 49.26767,
+			"seatsAvg": 87,
+			"lonMax": -123.25583,
+			"seatsSum": 174,
+			"numberCount": 2
+		},
+		{
+			"rooms_shortname": "CIRS",
+			"rooms_type": "Tiered Large Group",
+			"latMin": 49.26207,
+			"seatsAvg": 426,
+			"lonMax": -123.25314,
+			"seatsSum": 426,
+			"numberCount": 1
+		},
+		{
+			"rooms_shortname": "HEBB",
+			"rooms_type": "Tiered Large Group",
+			"latMin": 49.2661,
+			"seatsAvg": 375,
+			"lonMax": -123.25165,
+			"seatsSum": 375,
+			"numberCount": 1
+		},
+		{
+			"rooms_shortname": "SCRF",
+			"rooms_type": "Tiered Large Group",
+			"latMin": 49.26398,
+			"seatsAvg": 280,
+			"lonMax": -123.2531,
+			"seatsSum": 280,
+			"numberCount": 1
+		},
+		{
+			"rooms_shortname": "GEOG",
+			"rooms_type": "Tiered Large Group",
+			"latMin": 49.26605,
+			"seatsAvg": 225,
+			"lonMax": -123.25623,
+			"seatsSum": 225,
+			"numberCount": 1
+		},
+		{
+			"rooms_shortname": "MATH",
+			"rooms_type": "Tiered Large Group",
+			"latMin": 49.266463,
+			"seatsAvg": 224,
+			"lonMax": -123.255534,
+			"seatsSum": 224,
+			"numberCount": 1
+		},
+		{
+			"rooms_shortname": "FRDM",
+			"rooms_type": "Tiered Large Group",
+			"latMin": 49.26541,
+			"seatsAvg": 160,
+			"lonMax": -123.24608,
+			"seatsSum": 160,
+			"numberCount": 1
+		},
+		{
+			"rooms_shortname": "IBLC",
+			"rooms_type": "Tiered Large Group",
+			"latMin": 49.26766,
+			"seatsAvg": 154,
+			"lonMax": -123.2521,
+			"seatsSum": 154,
+			"numberCount": 1
+		},
+		{
+			"rooms_shortname": "AERL",
+			"rooms_type": "Tiered Large Group",
+			"latMin": 49.26372,
+			"seatsAvg": 144,
+			"lonMax": -123.25099,
+			"seatsSum": 144,
+			"numberCount": 1
+		},
+		{
+			"rooms_shortname": "MATX",
+			"rooms_type": "Tiered Large Group",
+			"latMin": 49.266089,
+			"seatsAvg": 106,
+			"lonMax": -123.254816,
+			"seatsSum": 106,
+			"numberCount": 1
+		},
+		{
+			"rooms_shortname": "CEME",
+			"rooms_type": "Tiered Large Group",
+			"latMin": 49.26273,
+			"seatsAvg": 100,
+			"lonMax": -123.24894,
+			"seatsSum": 100,
+			"numberCount": 1
+		},
+		{
+			"rooms_shortname": "FNH",
+			"rooms_type": "Tiered Large Group",
+			"latMin": 49.26414,
+			"seatsAvg": 99,
+			"lonMax": -123.24959,
+			"seatsSum": 99,
+			"numberCount": 1
+		},
+		{
+			"rooms_shortname": "BRKX",
+			"rooms_type": "Tiered Large Group",
+			"latMin": 49.26862,
+			"seatsAvg": 70,
+			"lonMax": -123.25237,
+			"seatsSum": 70,
+			"numberCount": 1
+		},
+		{
+			"rooms_shortname": "BUCH",
+			"rooms_type": "Open Design General Purpose",
+			"latMin": 49.26826,
+			"seatsAvg": 40.56,
+			"lonMax": -123.25468,
+			"seatsSum": 730,
+			"numberCount": 18
+		},
+		{
+			"rooms_shortname": "ORCH",
+			"rooms_type": "Open Design General Purpose",
+			"latMin": 49.26048,
+			"seatsAvg": 27,
+			"lonMax": -123.24944,
+			"seatsSum": 270,
+			"numberCount": 10
+		},
+		{
+			"rooms_shortname": "SWNG",
+			"rooms_type": "Open Design General Purpose",
+			"latMin": 49.26293,
+			"seatsAvg": 47,
+			"lonMax": -123.25431,
+			"seatsSum": 423,
+			"numberCount": 9
+		},
+		{
+			"rooms_shortname": "ANGU",
+			"rooms_type": "Open Design General Purpose",
+			"latMin": 49.26486,
+			"seatsAvg": 46.57,
+			"lonMax": -123.25364,
+			"seatsSum": 326,
+			"numberCount": 7
+		},
+		{
+			"rooms_shortname": "GEOG",
+			"rooms_type": "Open Design General Purpose",
+			"latMin": 49.26605,
+			"seatsAvg": 66.8,
+			"lonMax": -123.25623,
+			"seatsSum": 334,
+			"numberCount": 5
+		},
+		{
+			"rooms_shortname": "SOWK",
+			"rooms_type": "Open Design General Purpose",
+			"latMin": 49.2643,
+			"seatsAvg": 39.25,
+			"lonMax": -123.25505,
+			"seatsSum": 157,
+			"numberCount": 4
+		},
+		{
+			"rooms_shortname": "MATH",
+			"rooms_type": "Open Design General Purpose",
+			"latMin": 49.266463,
+			"seatsAvg": 39,
+			"lonMax": -123.255534,
+			"seatsSum": 156,
+			"numberCount": 4
+		},
+		{
+			"rooms_shortname": "MCLD",
+			"rooms_type": "Open Design General Purpose",
+			"latMin": 49.26176,
+			"seatsAvg": 68,
+			"lonMax": -123.24935,
+			"seatsSum": 204,
+			"numberCount": 3
+		},
+		{
+			"rooms_shortname": "HEBB",
+			"rooms_type": "Open Design General Purpose",
+			"latMin": 49.2661,
+			"seatsAvg": 54,
+			"lonMax": -123.25165,
+			"seatsSum": 162,
+			"numberCount": 3
+		},
+		{
+			"rooms_shortname": "PCOH",
+			"rooms_type": "Open Design General Purpose",
+			"latMin": 49.264,
+			"seatsAvg": 40,
+			"lonMax": -123.2559,
+			"seatsSum": 120,
+			"numberCount": 3
+		},
+		{
+			"rooms_shortname": "ALRD",
+			"rooms_type": "Open Design General Purpose",
+			"latMin": 49.2699,
+			"seatsAvg": 28,
+			"lonMax": -123.25318,
+			"seatsSum": 84,
+			"numberCount": 3
+		},
+		{
+			"rooms_shortname": "LSK",
+			"rooms_type": "Open Design General Purpose",
+			"latMin": 49.26545,
+			"seatsAvg": 58.5,
+			"lonMax": -123.25533,
+			"seatsSum": 117,
+			"numberCount": 2
+		},
+		{
+			"rooms_shortname": "UCLL",
+			"rooms_type": "Open Design General Purpose",
+			"latMin": 49.26867,
+			"seatsAvg": 51.5,
+			"lonMax": -123.25692,
+			"seatsSum": 103,
+			"numberCount": 2
+		},
+		{
+			"rooms_shortname": "FNH",
+			"rooms_type": "Open Design General Purpose",
+			"latMin": 49.26414,
+			"seatsAvg": 48.5,
+			"lonMax": -123.24959,
+			"seatsSum": 97,
+			"numberCount": 2
+		},
+		{
+			"rooms_shortname": "MGYM",
+			"rooms_type": "Open Design General Purpose",
+			"latMin": 49.2663,
+			"seatsAvg": 32.5,
+			"lonMax": -123.2466,
+			"seatsSum": 65,
+			"numberCount": 2
+		},
+		{
+			"rooms_shortname": "OSBO",
+			"rooms_type": "Open Design General Purpose",
+			"latMin": 49.26047,
+			"seatsAvg": 442,
+			"lonMax": -123.24467,
+			"seatsSum": 442,
+			"numberCount": 1
+		},
+		{
+			"rooms_shortname": "IBLC",
+			"rooms_type": "Open Design General Purpose",
+			"latMin": 49.26766,
+			"seatsAvg": 112,
+			"lonMax": -123.2521,
+			"seatsSum": 112,
+			"numberCount": 1
+		},
+		{
+			"rooms_shortname": "ANSO",
+			"rooms_type": "Open Design General Purpose",
+			"latMin": 49.26958,
+			"seatsAvg": 90,
+			"lonMax": -123.25741,
+			"seatsSum": 90,
+			"numberCount": 1
+		},
+		{
+			"rooms_shortname": "PHRM",
+			"rooms_type": "Open Design General Purpose",
+			"latMin": 49.26229,
+			"seatsAvg": 72,
+			"lonMax": -123.24342,
+			"seatsSum": 72,
+			"numberCount": 1
+		},
+		{
+			"rooms_shortname": "SPPH",
+			"rooms_type": "Open Design General Purpose",
+			"latMin": 49.2642,
+			"seatsAvg": 66,
+			"lonMax": -123.24842,
+			"seatsSum": 66,
+			"numberCount": 1
+		},
+		{
+			"rooms_shortname": "FORW",
+			"rooms_type": "Open Design General Purpose",
+			"latMin": 49.26176,
+			"seatsAvg": 63,
+			"lonMax": -123.25179,
+			"seatsSum": 63,
+			"numberCount": 1
+		},
+		{
+			"rooms_shortname": "CHBE",
+			"rooms_type": "Open Design General Purpose",
+			"latMin": 49.26228,
+			"seatsAvg": 60,
+			"lonMax": -123.24718,
+			"seatsSum": 60,
+			"numberCount": 1
+		},
+		{
+			"rooms_shortname": "LASR",
+			"rooms_type": "Open Design General Purpose",
+			"latMin": 49.26767,
+			"seatsAvg": 51,
+			"lonMax": -123.25583,
+			"seatsSum": 51,
+			"numberCount": 1
+		},
+		{
+			"rooms_shortname": "EOSM",
+			"rooms_type": "Open Design General Purpose",
+			"latMin": 49.26228,
+			"seatsAvg": 50,
+			"lonMax": -123.25198,
+			"seatsSum": 50,
+			"numberCount": 1
+		},
+		{
+			"rooms_shortname": "IONA",
+			"rooms_type": "Open Design General Purpose",
+			"latMin": 49.27106,
+			"seatsAvg": 50,
+			"lonMax": -123.25042,
+			"seatsSum": 50,
+			"numberCount": 1
+		},
+		{
+			"rooms_shortname": "MCML",
+			"rooms_type": "Open Design General Purpose",
+			"latMin": 49.26114,
+			"seatsAvg": 47,
+			"lonMax": -123.25027,
+			"seatsSum": 47,
+			"numberCount": 1
+		},
+		{
+			"rooms_shortname": "BRKX",
+			"rooms_type": "Open Design General Purpose",
+			"latMin": 49.26862,
+			"seatsAvg": 24,
+			"lonMax": -123.25237,
+			"seatsSum": 24,
+			"numberCount": 1
+		},
+		{
+			"rooms_shortname": "ANGU",
+			"rooms_type": "Case Style",
+			"latMin": 49.26486,
+			"seatsAvg": 49.38,
+			"lonMax": -123.25364,
+			"seatsSum": 395,
+			"numberCount": 8
+		},
+		{
+			"rooms_shortname": "BUCH",
+			"rooms_type": "Case Style",
+			"latMin": 49.26826,
+			"seatsAvg": 82.17,
+			"lonMax": -123.25468,
+			"seatsSum": 493,
+			"numberCount": 6
+		},
+		{
+			"rooms_shortname": "CEME",
+			"rooms_type": "Case Style",
+			"latMin": 49.26273,
+			"seatsAvg": 47,
+			"lonMax": -123.24894,
+			"seatsSum": 141,
+			"numberCount": 3
+		},
+		{
+			"rooms_shortname": "ALRD",
+			"rooms_type": "Case Style",
+			"latMin": 49.2699,
+			"seatsAvg": 72,
+			"lonMax": -123.25318,
+			"seatsSum": 144,
+			"numberCount": 2
+		},
+		{
+			"rooms_shortname": "FSC",
+			"rooms_type": "Case Style",
+			"latMin": 49.26044,
+			"seatsAvg": 65,
+			"lonMax": -123.24886,
+			"seatsSum": 130,
+			"numberCount": 2
+		},
+		{
+			"rooms_shortname": "IONA",
+			"rooms_type": "Case Style",
+			"latMin": 49.27106,
+			"seatsAvg": 100,
+			"lonMax": -123.25042,
+			"seatsSum": 100,
+			"numberCount": 1
+		},
+		{
+			"rooms_shortname": "MCML",
+			"rooms_type": "Case Style",
+			"latMin": 49.26114,
+			"seatsAvg": 72,
+			"lonMax": -123.25027,
+			"seatsSum": 72,
+			"numberCount": 1
+		},
+		{
+			"rooms_shortname": "IBLC",
+			"rooms_type": "Case Style",
+			"latMin": 49.26766,
+			"seatsAvg": 50,
+			"lonMax": -123.2521,
+			"seatsSum": 50,
+			"numberCount": 1
+		},
+		{
+			"rooms_shortname": "ORCH",
+			"rooms_type": "Active Learning",
+			"latMin": 49.26048,
+			"seatsAvg": 30.22,
+			"lonMax": -123.24944,
+			"seatsSum": 272,
+			"numberCount": 9
+		}
+	]
+}

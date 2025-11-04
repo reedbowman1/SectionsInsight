@@ -1,6 +1,6 @@
 import { expect } from "chai";
 import { JSONReader } from "../../src/queryEngine/JSONReader";
-import { LogicComparison, Negation, SComparison } from "../../src/queryEngine/QueryTypes";
+import { LogicComparison, Negation, SComparison, Sort } from "../../src/queryEngine/QueryTypes";
 import { InsightError } from "../../src/controller/IInsightFacade";
 
 describe("JSONReader", function () {
@@ -490,6 +490,62 @@ describe("JSONReader", function () {
 				expect(result.columns).to.deep.equal(["sections_id"]);
 			} catch (err) {
 				expect.fail();
+				err;
+			}
+		});
+
+		it("should return a valid options interface given order with Sort object", function () {
+			try {
+				const result = reader.parseOptions({ COLUMNS: ["sections_id"], ORDER: { dir: "UP", keys: ["sections_id"] } });
+				expect(typeof result.order === "object");
+				expect((result.order as Sort).dir).to.deep.equal("UP");
+				expect((result.order as Sort).keys).to.deep.equal(["sections_id"]);
+				expect(result.columns).to.deep.equal(["sections_id"]);
+			} catch (err) {
+				expect.fail();
+				err;
+			}
+		});
+
+		it("should reject an invalid ORDER type", function () {
+			try {
+				reader.parseOptions({ COLUMNS: ["sections_id"], ORDER: 5 });
+				expect.fail("Should have thrown");
+			} catch (err) {
+				expect(err).to.be.instanceOf(InsightError);
+				expect((err as InsightError).message).to.deep.equal("Invalid ORDER type");
+				err;
+			}
+		});
+
+		it("should reject an invalid Sort", function () {
+			try {
+				reader.parseOptions({ COLUMNS: ["sections_id"], ORDER: { keys: ["sections_id"] } });
+				expect.fail("Should have thrown");
+			} catch (err) {
+				expect(err).to.be.instanceOf(InsightError);
+				expect((err as InsightError).message).to.deep.equal("ORDER missing 'dir' key");
+				err;
+			}
+
+			try {
+				reader.parseOptions({ COLUMNS: ["sections_id"], ORDER: { dir: "UP" } });
+				expect.fail("Should have thrown");
+			} catch (err) {
+				expect(err).to.be.instanceOf(InsightError);
+				expect((err as InsightError).message).to.deep.equal("ORDER missing 'keys' key");
+				err;
+			}
+
+			try {
+				reader.parseOptions({
+					COLUMNS: ["sections_id"],
+					ORDER: { dir: "UP", keys: ["sections_id"], extra: "extra" },
+				});
+				expect.fail("Should have thrown");
+			} catch (err) {
+				expect(err).to.be.instanceOf(InsightError);
+				expect((err as InsightError).message).to.deep.equal("Extra keys in ORDER");
 				err;
 			}
 		});

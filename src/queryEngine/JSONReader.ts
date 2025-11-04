@@ -10,6 +10,7 @@ import {
 	Options,
 	Transformations,
 	ApplyRule,
+	Sort,
 } from "./QueryTypes";
 export class JSONReader {
 	public parseQuery(raw: unknown): Query {
@@ -174,7 +175,20 @@ export class JSONReader {
 			throw new InsightError("COLUMNS must be an array");
 		}
 		const columns = raw.COLUMNS as string[];
-		const order = raw.ORDER as string | undefined;
-		return { columns, order };
+		if (!raw.ORDER || typeof raw.ORDER === "string") {
+			const order = raw.ORDER as string | undefined;
+			return { columns, order };
+		} else if (typeof raw.ORDER === "object") {
+			const order = this.parseSort(raw.ORDER);
+			return { columns, order };
+		} else {
+			throw new InsightError("Invalid ORDER type");
+		}
+	}
+	private parseSort(raw: any): Sort {
+		if (!raw.dir) throw new InsightError("ORDER missing 'dir' key");
+		if (!raw.keys) throw new InsightError("ORDER missing 'keys' key");
+		if (Object.keys(raw).length !== 2) throw new InsightError("Extra keys in ORDER");
+		return { dir: raw.dir, keys: raw.keys };
 	}
 }
