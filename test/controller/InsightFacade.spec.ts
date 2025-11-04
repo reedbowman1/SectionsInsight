@@ -24,16 +24,15 @@ export interface ITestQuery {
 describe("InsightFacade", function () {
 	let facade: InsightFacade;
 
-	// Declare datasets used in tests. You should add more datasets like this!
 	let sections: string;
-	//let rooms: string;
+	let rooms: string;
 
 	before(async function () {
-		// This block runs once and loads the datasets.
+		// Loading datasets
 		sections = await getContentFromArchives("pair.zip");
-		//rooms = await getContentFromArchives(xxx);
+		rooms = await getContentFromArchives("campus.zip");
 
-		// Just in case there is anything hanging around from a previous run of the test suite
+		// Clearing disk
 		await clearDisk();
 	});
 
@@ -45,7 +44,6 @@ describe("InsightFacade", function () {
 
 		// Free Mutant --- Rejecting AddDataset where ID is empty
 		it("should reject adding with an empty dataset id", async function () {
-			// Read the "Free Mutant Walkthrough" in the spec for tips on how to get started!
 			try {
 				await facade.addDataset("", sections, InsightDatasetKind.Sections);
 				expect.fail("Should have thrown!");
@@ -55,12 +53,24 @@ describe("InsightFacade", function () {
 		});
 
 		// Successfully add a Dataset with valid inputs
-		it("should successfully add a valid dataset", async function () {
+		it("should successfully add a valid sections dataset", async function () {
 			const result = await facade.addDataset("ubc", sections, InsightDatasetKind.Sections);
 
 			expect(result).to.be.an("array");
 			expect(result).to.have.lengthOf(1);
 			expect(result).to.include("ubc");
+		});
+
+		it("should successfully add a valid rooms dataset", async function () {
+			const result = await facade.addDataset("rooms", rooms, InsightDatasetKind.Rooms);
+
+			expect(result).to.be.an("array");
+			expect(result).to.include("rooms");
+
+			const datasets = await facade.listDatasets();
+			const roomsDataset = datasets.find((d) => d.id === "rooms");
+			expect(roomsDataset).to.not.be.undefined;
+			expect(roomsDataset!.kind).to.equal(InsightDatasetKind.Rooms);
 		});
 
 		// Rejecting AddDataset where ID only contains a space
@@ -222,7 +232,6 @@ describe("InsightFacade", function () {
 		// 	expect(section.audit).to.be.a("number");
 		// 	expect(section.year).to.be.a("number");
 
-		// 	// Check reasonable ranges
 		// 	expect(section.avg).to.be.at.least(0).and.at.most(100);
 		// 	expect(section.pass).to.be.at.least(0);
 		// 	expect(section.fail).to.be.at.least(0);

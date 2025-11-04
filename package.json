@@ -49,10 +49,11 @@
 		"cover": "nyc --reporter text --reporter html yarn run test",
 		"build": "tsc && yarn prettier:check",
 		"build:lint": "tsc && yarn prettier:check && yarn lint:check",
-		"test": "mocha --require ts-node/register --timeout 10000 --extension .spec.ts --recursive test",
+		"test": "mocha --require ts-node/register --timeout 10000 --extension .ts --recursive test",
 		"lint:check": "eslint src test --ext .ts",
 		"lint:fix": "eslint src test --ext .ts --fix",
 		"prettier:check": "prettier src/**/*.ts test/**/*.ts --check",
 		"prettier:fix": "prettier src/**/*.ts test/**/*.ts --write"
-	}
+	},
+	"packageManager": "yarn@4.9.3+sha512.8295ee814f6b253e16f516416481b481a215ed03ef1ae38524d108084872560a9ed75aeb23b91ab64222062ac4149a594150ae538c2a9536fdbcefd4e49b11cc"
 }

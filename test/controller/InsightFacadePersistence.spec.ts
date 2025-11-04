@@ -9,11 +9,13 @@ describe("Data Persistence Tests", function () {
 	let facade: InsightFacade;
 	const dataDir = path.join(__dirname, "..", "..", "data");
 	let persistTestContent: string;
+	let persistentRoomContent: string;
 
 	// Clean up before each test
 	beforeEach(async function () {
 		await fs.remove(dataDir);
 		persistTestContent = await getContentFromArchives("pair.zip");
+		persistentRoomContent = await getContentFromArchives("campus.zip");
 		facade = new InsightFacade();
 	});
 
@@ -22,15 +24,25 @@ describe("Data Persistence Tests", function () {
 		await fs.remove(dataDir);
 	});
 
-	it("should create data directory when adding first dataset", async function () {
+	it("should create data directory when adding first sections dataset", async function () {
 		// Verify directory doesn't exist
 		const existsBefore = await fs.pathExists(dataDir);
 		expect(existsBefore).to.be.false;
 
-		// Add dataset
 		await facade.addDataset("courses", persistTestContent, InsightDatasetKind.Sections);
 
 		// Verify directory was created
+		const existsAfter = await fs.pathExists(dataDir);
+		expect(existsAfter).to.be.true;
+	});
+
+	// Same test as above but with rooms dataset
+	it("should create data directory when adding first rooms dataset", async function () {
+		const existsBefore = await fs.pathExists(dataDir);
+		expect(existsBefore).to.be.false;
+
+		await facade.addDataset("hotels", persistentRoomContent, InsightDatasetKind.Rooms);
+
 		const existsAfter = await fs.pathExists(dataDir);
 		expect(existsAfter).to.be.true;
 	});
@@ -40,6 +52,16 @@ describe("Data Persistence Tests", function () {
 
 		const dataFile = path.join(dataDir, "courses.json");
 		const metaFile = path.join(dataDir, "courses.meta.json");
+
+		expect(await fs.pathExists(dataFile)).to.be.true;
+		expect(await fs.pathExists(metaFile)).to.be.true;
+	});
+
+	it("should create both .json and .meta.json files for rooms dataset", async function () {
+		await facade.addDataset("hotels", persistentRoomContent, InsightDatasetKind.Rooms);
+
+		const dataFile = path.join(dataDir, "hotels.json");
+		const metaFile = path.join(dataDir, "hotels.meta.json");
 
 		expect(await fs.pathExists(dataFile)).to.be.true;
 		expect(await fs.pathExists(metaFile)).to.be.true;
@@ -62,11 +84,9 @@ describe("Data Persistence Tests", function () {
 	});
 
 	it("should persist multiple datasets across instances", async function () {
-		// Add two datasets
 		await facade.addDataset("courses1", persistTestContent, InsightDatasetKind.Sections);
 		await facade.addDataset("courses2", persistTestContent, InsightDatasetKind.Sections);
 
-		// Create new instance
 		const facade2 = new InsightFacade();
 
 		const datasets = await facade2.listDatasets();
@@ -88,7 +108,6 @@ describe("Data Persistence Tests", function () {
 	});
 
 	it("should load correct dataset content from disk", async function () {
-		// Add dataset
 		await facade.addDataset("courses", persistTestContent, InsightDatasetKind.Sections);
 
 		// Get numRows from first instance
@@ -115,7 +134,6 @@ describe("Data Persistence Tests", function () {
 	});
 
 	it("should skip corrupted data files on load", async function () {
-		// Add valid dataset
 		await facade.addDataset("courses", persistTestContent, InsightDatasetKind.Sections);
 
 		// Corrupt the data file
@@ -173,7 +191,7 @@ describe("Data Persistence Tests", function () {
 			// Expected to fail
 		}
 
-		// Create new instance - original dataset should still be there
+		// Create new instance, original dataset should still be there
 		const facade2 = new InsightFacade();
 		const datasets = await facade2.listDatasets();
 
@@ -182,13 +200,11 @@ describe("Data Persistence Tests", function () {
 	});
 
 	it("should maintain same section count after persistence", async function () {
-		// Add dataset and print size
 		await facade.addDataset("courses", persistTestContent, InsightDatasetKind.Sections);
 
 		const datasetsAfterAdd = await facade.listDatasets();
 		const numRowsAfterAdd = datasetsAfterAdd[0].numRows;
 
-		// Create new instance (loads from disk)
 		const facade2 = new InsightFacade();
 
 		const datasetsAfterRead = await facade2.listDatasets();
@@ -210,7 +226,6 @@ describe("Data Persistence Tests", function () {
 		expect(existsBefore[0]).to.be.true;
 		expect(existsBefore[1]).to.be.true;
 
-		// Remove dataset
 		await facade.removeDataset("courses");
 
 		// Verify files are deleted after removal
