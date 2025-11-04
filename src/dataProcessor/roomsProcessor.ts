@@ -262,7 +262,7 @@ export class RoomsProcessor {
 		// Checking if this Node has the class name we're looking for
 		if (node.attrs) {
 			const classAttr = node.attrs.find((attr: any) => attr.name === "class");
-			if (classAttr && classAttr.value.includes(className)) {
+			if (classAttr?.value.includes(className)) {
 				results.push(node);
 			}
 		}
@@ -299,7 +299,7 @@ export class RoomsProcessor {
 		for (const child of node.childNodes) {
 			if (child.attrs) {
 				const classAttr = child.attrs.find((attr: any) => attr.name === "class");
-				if (classAttr && classAttr.value.includes(className)) {
+				if (classAttr?.value.includes(className)) {
 					return child;
 				}
 			}
