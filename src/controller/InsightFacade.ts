@@ -19,6 +19,7 @@ import { QueryValidator } from "../queryEngine/QueryValidator";
 import { SectionQueryEngine } from "../queryEngine/SectionQueryEngine";
 import { RoomQueryEngine } from "../queryEngine/RoomQueryEngine";
 import { QueryEngineFactory } from "../queryEngine/QueryEngineFactory";
+import { RoomsProcessor } from "../dataProcessor/roomsProcessor";
 /**
  * This is the main programmatic entry point for the project.
  * Method documentation is in IInsightFacade
@@ -26,10 +27,11 @@ import { QueryEngineFactory } from "../queryEngine/QueryEngineFactory";
  */
 
 export default class InsightFacade implements IInsightFacade {
-	private datasets: Map<string, Section[] | Room[]>;
+	public datasets: Map<string, Section[] | Room[]>;
 	private metadata: Map<string, { kind: InsightDatasetKind }>;
 	private dataDir: string;
 	private processor: SectionsProcessor;
+	private roomsProcessor: RoomsProcessor;
 	private initialized: boolean = false;
 	private reader: JSONReader;
 	private validator: QueryValidator;
@@ -39,6 +41,7 @@ export default class InsightFacade implements IInsightFacade {
 		this.datasets = new Map();
 		this.metadata = new Map();
 		this.processor = new SectionsProcessor();
+		this.roomsProcessor = new RoomsProcessor();
 		this.dataDir = path.join(__dirname, "..", "..", "data");
 		this.reader = new JSONReader();
 		this.validator = new QueryValidator();
@@ -66,18 +69,31 @@ export default class InsightFacade implements IInsightFacade {
 		DatasetValidator.validateKind(kind);
 
 		// Call processZipContent function from DatasetProcessor Class
-		const sections = await this.processor.processZipContent(content);
+
+		let data;
+
+		if (kind === InsightDatasetKind.Sections) {
+			data = await this.processor.processZipContent(content);
+		} else if (kind === InsightDatasetKind.Rooms) {
+			data = await this.roomsProcessor.processRoomsDataset(content);
+		} else {
+			throw new InsightError(`Unsupported data kind: ${kind}`);
+		}
+
+		if (!data) {
+			throw new InsightError("Failed to process dataset: no data returned");
+		}
 
 		// Storing files to memory in map
-		this.datasets.set(id, sections);
+		this.datasets.set(id, data);
 		this.metadata.set(id, { kind });
 
-		await this.saveToDisk(id, sections, kind);
+		await this.saveToDisk(id, data, kind);
 
 		return Array.from(this.datasets.keys());
 	}
 
-	private async saveToDisk(id: string, sections: Section[], kind: InsightDatasetKind): Promise<void> {
+	private async saveToDisk(id: string, data: Section[] | Room[], kind: InsightDatasetKind): Promise<void> {
 		// Ensure the data directory exists (creates it if it doesn't)
 		await fs.ensureDir(this.dataDir);
 
@@ -87,7 +103,7 @@ export default class InsightFacade implements IInsightFacade {
 
 		try {
 			// Write both files in parallel, both must complete
-			await Promise.all([fs.writeJSON(dataPath, sections), fs.writeJSON(metaPath, { kind })]);
+			await Promise.all([fs.writeJSON(dataPath, data), fs.writeJSON(metaPath, { kind })]);
 		} catch (error) {
 			// If either write fails, clean up both
 			await Promise.allSettled([fs.remove(dataPath), fs.remove(metaPath)]);
@@ -105,8 +121,10 @@ export default class InsightFacade implements IInsightFacade {
 			const results = await Promise.all(loadPromises);
 
 			for (const result of results) {
-				if (result) {
-					this.datasets.set(result.id, result.sections);
+				if (!result) continue;
+
+				if (result.meta.kind === InsightDatasetKind.Sections || result.meta.kind === InsightDatasetKind.Rooms) {
+					this.datasets.set(result.id, result.data);
 					this.metadata.set(result.id, result.meta);
 				}
 			}
@@ -117,7 +135,11 @@ export default class InsightFacade implements IInsightFacade {
 
 	private async loadSingleDataset(
 		file: string
-	): Promise<{ id: string; sections: Section[]; meta: { kind: InsightDatasetKind } } | undefined> {
+	): Promise<
+		| { id: string; data: Section[]; meta: { kind: InsightDatasetKind } }
+		| { id: string; data: Room[]; meta: { kind: InsightDatasetKind.Rooms } }
+		| undefined
+	> {
 		const id = file.replace(".json", "");
 		const filePath = path.join(this.dataDir, file);
 		const metaPath = path.join(this.dataDir, `${id}.meta.json`);
@@ -129,13 +151,19 @@ export default class InsightFacade implements IInsightFacade {
 				return undefined;
 			}
 
-			const [sections, meta] = await Promise.all([fs.readJSON(filePath), fs.readJSON(metaPath)]);
+			const [data, meta] = await Promise.all([fs.readJSON(filePath), fs.readJSON(metaPath)]);
 
-			if (!Array.isArray(sections) || !meta?.kind) {
+			if (!Array.isArray(data) || !meta?.kind) {
 				return undefined;
 			}
 
-			return { id, sections, meta };
+			if (meta.kind === InsightDatasetKind.Sections) {
+				return { id, data: data as Section[], meta };
+			} else if (meta.kind === InsightDatasetKind.Rooms) {
+				return { id, data: data as Room[], meta };
+			} else {
+				return undefined;
+			}
 		} catch (_error) {
 			return undefined;
 		}
