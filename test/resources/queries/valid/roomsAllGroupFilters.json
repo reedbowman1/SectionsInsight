@@ -1,0 +1,418 @@
+{
+	"title": "rooms all group filters",
+	"input": {
+		"WHERE": {
+			"IS": {
+				"rooms_shortname": "BUC*"
+			}
+		},
+		"OPTIONS": {
+			"COLUMNS": ["rooms_name", "avgSum", "avgAvg", "avgAvgs"],
+			"ORDER": {
+				"dir": "UP",
+				"keys": ["avgSum", "avgAvg", "avgAvgs"]
+			}
+		},
+		"TRANSFORMATIONS": {
+			"GROUP": [
+				"rooms_fullname",
+				"rooms_shortname",
+				"rooms_number",
+				"rooms_name",
+				"rooms_address",
+				"rooms_type",
+				"rooms_furniture",
+				"rooms_href",
+				"rooms_lat",
+				"rooms_lon",
+				"rooms_seats"
+			],
+			"APPLY": [
+				{
+					"avgSum": {
+						"SUM": "rooms_lon"
+					}
+				},
+				{
+					"avgAvg": {
+						"AVG": "rooms_lat"
+					}
+				},
+				{
+					"avgAvgs": {
+						"COUNT": "rooms_fullname"
+					}
+				}
+			]
+		}
+	},
+	"errorExpected": false,
+	"expected": [
+		{
+			"rooms_name": "BUCH_A101",
+			"avgSum": -123.25,
+			"avgAvg": 49.27,
+			"avgAvgs": 1
+		},
+		{
+			"rooms_name": "BUCH_A102",
+			"avgSum": -123.25,
+			"avgAvg": 49.27,
+			"avgAvgs": 1
+		},
+		{
+			"rooms_name": "BUCH_A103",
+			"avgSum": -123.25,
+			"avgAvg": 49.27,
+			"avgAvgs": 1
+		},
+		{
+			"rooms_name": "BUCH_A104",
+			"avgSum": -123.25,
+			"avgAvg": 49.27,
+			"avgAvgs": 1
+		},
+		{
+			"rooms_name": "BUCH_A201",
+			"avgSum": -123.25,
+			"avgAvg": 49.27,
+			"avgAvgs": 1
+		},
+		{
+			"rooms_name": "BUCH_A202",
+			"avgSum": -123.25,
+			"avgAvg": 49.27,
+			"avgAvgs": 1
+		},
+		{
+			"rooms_name": "BUCH_A203",
+			"avgSum": -123.25,
+			"avgAvg": 49.27,
+			"avgAvgs": 1
+		},
+		{
+			"rooms_name": "BUCH_B141",
+			"avgSum": -123.25,
+			"avgAvg": 49.27,
+			"avgAvgs": 1
+		},
+		{
+			"rooms_name": "BUCH_B142",
+			"avgSum": -123.25,
+			"avgAvg": 49.27,
+			"avgAvgs": 1
+		},
+		{
+			"rooms_name": "BUCH_B208",
+			"avgSum": -123.25,
+			"avgAvg": 49.27,
+			"avgAvgs": 1
+		},
+		{
+			"rooms_name": "BUCH_B209",
+			"avgSum": -123.25,
+			"avgAvg": 49.27,
+			"avgAvgs": 1
+		},
+		{
+			"rooms_name": "BUCH_B210",
+			"avgSum": -123.25,
+			"avgAvg": 49.27,
+			"avgAvgs": 1
+		},
+		{
+			"rooms_name": "BUCH_B211",
+			"avgSum": -123.25,
+			"avgAvg": 49.27,
+			"avgAvgs": 1
+		},
+		{
+			"rooms_name": "BUCH_B213",
+			"avgSum": -123.25,
+			"avgAvg": 49.27,
+			"avgAvgs": 1
+		},
+		{
+			"rooms_name": "BUCH_B215",
+			"avgSum": -123.25,
+			"avgAvg": 49.27,
+			"avgAvgs": 1
+		},
+		{
+			"rooms_name": "BUCH_B216",
+			"avgSum": -123.25,
+			"avgAvg": 49.27,
+			"avgAvgs": 1
+		},
+		{
+			"rooms_name": "BUCH_B218",
+			"avgSum": -123.25,
+			"avgAvg": 49.27,
+			"avgAvgs": 1
+		},
+		{
+			"rooms_name": "BUCH_B219",
+			"avgSum": -123.25,
+			"avgAvg": 49.27,
+			"avgAvgs": 1
+		},
+		{
+			"rooms_name": "BUCH_B302",
+			"avgSum": -123.25,
+			"avgAvg": 49.27,
+			"avgAvgs": 1
+		},
+		{
+			"rooms_name": "BUCH_B303",
+			"avgSum": -123.25,
+			"avgAvg": 49.27,
+			"avgAvgs": 1
+		},
+		{
+			"rooms_name": "BUCH_B304",
+			"avgSum": -123.25,
+			"avgAvg": 49.27,
+			"avgAvgs": 1
+		},
+		{
+			"rooms_name": "BUCH_B306",
+			"avgSum": -123.25,
+			"avgAvg": 49.27,
+			"avgAvgs": 1
+		},
+		{
+			"rooms_name": "BUCH_B307",
+			"avgSum": -123.25,
+			"avgAvg": 49.27,
+			"avgAvgs": 1
+		},
+		{
+			"rooms_name": "BUCH_B308",
+			"avgSum": -123.25,
+			"avgAvg": 49.27,
+			"avgAvgs": 1
+		},
+		{
+			"rooms_name": "BUCH_B309",
+			"avgSum": -123.25,
+			"avgAvg": 49.27,
+			"avgAvgs": 1
+		},
+		{
+			"rooms_name": "BUCH_B310",
+			"avgSum": -123.25,
+			"avgAvg": 49.27,
+			"avgAvgs": 1
+		},
+		{
+			"rooms_name": "BUCH_B312",
+			"avgSum": -123.25,
+			"avgAvg": 49.27,
+			"avgAvgs": 1
+		},
+		{
+			"rooms_name": "BUCH_B313",
+			"avgSum": -123.25,
+			"avgAvg": 49.27,
+			"avgAvgs": 1
+		},
+		{
+			"rooms_name": "BUCH_B315",
+			"avgSum": -123.25,
+			"avgAvg": 49.27,
+			"avgAvgs": 1
+		},
+		{
+			"rooms_name": "BUCH_B316",
+			"avgSum": -123.25,
+			"avgAvg": 49.27,
+			"avgAvgs": 1
+		},
+		{
+			"rooms_name": "BUCH_B318",
+			"avgSum": -123.25,
+			"avgAvg": 49.27,
+			"avgAvgs": 1
+		},
+		{
+			"rooms_name": "BUCH_B319",
+			"avgSum": -123.25,
+			"avgAvg": 49.27,
+			"avgAvgs": 1
+		},
+		{
+			"rooms_name": "BUCH_D201",
+			"avgSum": -123.25,
+			"avgAvg": 49.27,
+			"avgAvgs": 1
+		},
+		{
+			"rooms_name": "BUCH_D204",
+			"avgSum": -123.25,
+			"avgAvg": 49.27,
+			"avgAvgs": 1
+		},
+		{
+			"rooms_name": "BUCH_D205",
+			"avgSum": -123.25,
+			"avgAvg": 49.27,
+			"avgAvgs": 1
+		},
+		{
+			"rooms_name": "BUCH_D207",
+			"avgSum": -123.25,
+			"avgAvg": 49.27,
+			"avgAvgs": 1
+		},
+		{
+			"rooms_name": "BUCH_D209",
+			"avgSum": -123.25,
+			"avgAvg": 49.27,
+			"avgAvgs": 1
+		},
+		{
+			"rooms_name": "BUCH_D213",
+			"avgSum": -123.25,
+			"avgAvg": 49.27,
+			"avgAvgs": 1
+		},
+		{
+			"rooms_name": "BUCH_D214",
+			"avgSum": -123.25,
+			"avgAvg": 49.27,
+			"avgAvgs": 1
+		},
+		{
+			"rooms_name": "BUCH_D216",
+			"avgSum": -123.25,
+			"avgAvg": 49.27,
+			"avgAvgs": 1
+		},
+		{
+			"rooms_name": "BUCH_D217",
+			"avgSum": -123.25,
+			"avgAvg": 49.27,
+			"avgAvgs": 1
+		},
+		{
+			"rooms_name": "BUCH_D218",
+			"avgSum": -123.25,
+			"avgAvg": 49.27,
+			"avgAvgs": 1
+		},
+		{
+			"rooms_name": "BUCH_D219",
+			"avgSum": -123.25,
+			"avgAvg": 49.27,
+			"avgAvgs": 1
+		},
+		{
+			"rooms_name": "BUCH_D221",
+			"avgSum": -123.25,
+			"avgAvg": 49.27,
+			"avgAvgs": 1
+		},
+		{
+			"rooms_name": "BUCH_D222",
+			"avgSum": -123.25,
+			"avgAvg": 49.27,
+			"avgAvgs": 1
+		},
+		{
+			"rooms_name": "BUCH_D228",
+			"avgSum": -123.25,
+			"avgAvg": 49.27,
+			"avgAvgs": 1
+		},
+		{
+			"rooms_name": "BUCH_D229",
+			"avgSum": -123.25,
+			"avgAvg": 49.27,
+			"avgAvgs": 1
+		},
+		{
+			"rooms_name": "BUCH_D301",
+			"avgSum": -123.25,
+			"avgAvg": 49.27,
+			"avgAvgs": 1
+		},
+		{
+			"rooms_name": "BUCH_D304",
+			"avgSum": -123.25,
+			"avgAvg": 49.27,
+			"avgAvgs": 1
+		},
+		{
+			"rooms_name": "BUCH_D306",
+			"avgSum": -123.25,
+			"avgAvg": 49.27,
+			"avgAvgs": 1
+		},
+		{
+			"rooms_name": "BUCH_D307",
+			"avgSum": -123.25,
+			"avgAvg": 49.27,
+			"avgAvgs": 1
+		},
+		{
+			"rooms_name": "BUCH_D312",
+			"avgSum": -123.25,
+			"avgAvg": 49.27,
+			"avgAvgs": 1
+		},
+		{
+			"rooms_name": "BUCH_D313",
+			"avgSum": -123.25,
+			"avgAvg": 49.27,
+			"avgAvgs": 1
+		},
+		{
+			"rooms_name": "BUCH_D314",
+			"avgSum": -123.25,
+			"avgAvg": 49.27,
+			"avgAvgs": 1
+		},
+		{
+			"rooms_name": "BUCH_D315",
+			"avgSum": -123.25,
+			"avgAvg": 49.27,
+			"avgAvgs": 1
+		},
+		{
+			"rooms_name": "BUCH_D316",
+			"avgSum": -123.25,
+			"avgAvg": 49.27,
+			"avgAvgs": 1
+		},
+		{
+			"rooms_name": "BUCH_D317",
+			"avgSum": -123.25,
+			"avgAvg": 49.27,
+			"avgAvgs": 1
+		},
+		{
+			"rooms_name": "BUCH_D319",
+			"avgSum": -123.25,
+			"avgAvg": 49.27,
+			"avgAvgs": 1
+		},
+		{
+			"rooms_name": "BUCH_D322",
+			"avgSum": -123.25,
+			"avgAvg": 49.27,
+			"avgAvgs": 1
+		},
+		{
+			"rooms_name": "BUCH_D323",
+			"avgSum": -123.25,
+			"avgAvg": 49.27,
+			"avgAvgs": 1
+		},
+		{
+			"rooms_name": "BUCH_D325",
+			"avgSum": -123.25,
+			"avgAvg": 49.27,
+			"avgAvgs": 1
+		}
+	]
+}

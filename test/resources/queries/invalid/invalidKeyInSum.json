@@ -1,0 +1,98 @@
+{
+	"title": "invalid key in sum",
+	"input": {
+		"WHERE": {
+			"AND": [
+				{
+					"OR": [
+						{
+							"LT": {
+								"rooms_lat": 49.8
+							}
+						},
+						{
+							"GT": {
+								"rooms_seats": 100
+							}
+						}
+					]
+				},
+				{
+					"OR": [
+						{
+							"IS": {
+								"rooms_type": "*e*"
+							}
+						},
+						{
+							"IS": {
+								"rooms_furniture": "Tabl*"
+							}
+						}
+					]
+				},
+				{
+					"NOT": {
+						"IS": {
+							"rooms_name": "*bu*"
+						}
+					}
+				}
+			]
+		},
+		"OPTIONS": {
+			"COLUMNS": [
+				"rooms_shortname",
+				"rooms_type",
+				"latMin",
+				"seatsAvg",
+				"lonMax",
+				"seatsSum",
+				"numberCount"
+			],
+			"ORDER": {
+				"dir": "DOWN",
+				"keys": [
+					"rooms_type",
+					"numberCount",
+					"seatsAvg"
+				]
+			}
+		},
+		"TRANSFORMATIONS": {
+			"GROUP": [
+				"rooms_type",
+				"rooms_shortname"
+			],
+			"APPLY": [
+				{
+					"seatsAvg": {
+						"AVG": "rooms_seats"
+					}
+				},
+				{
+					"latMin": {
+						"MIN": "rooms_lat"
+					}
+				},
+				{
+					"seatsSum": {
+						"SUM": "rooms_number"
+					}
+				},
+				{
+					"lonMax": {
+						"MAX": "rooms_lon"
+					}
+				},
+				{
+					"numberCount": {
+						"COUNT": "rooms_number"
+					}
+				}
+			]
+		}
+	},
+	"errorExpected": true,
+	"expected": "InsightError"
+}

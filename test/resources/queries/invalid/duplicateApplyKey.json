@@ -1,0 +1,58 @@
+{
+	"title": "duplicate apply key",
+	"input": {
+		"WHERE": {
+			"IS": {
+				"rooms_shortname": "*BUCH*"
+			}
+		},
+		"OPTIONS": {
+			"COLUMNS": [
+				"rooms_fullname",
+				"avgSum",
+				"avgAvg"
+			],
+			"ORDER": {
+				"dir": "UP",
+				"keys": [
+					"avgSum",
+					"avgAvg"
+				]
+			}
+		},
+		"TRANSFORMATIONS": {
+			"GROUP": [
+				"rooms_fullname",
+				"rooms_shortname",
+				"rooms_number",
+				"rooms_name",
+				"rooms_address",
+				"rooms_type",
+				"rooms_furniture",
+				"rooms_href",
+				"rooms_lat",
+				"rooms_lon",
+				"rooms_seats"
+			],
+			"APPLY": [
+				{
+					"avgSum": {
+						"SUM": "rooms_lon"
+					}
+				},
+				{
+					"avgAvg": {
+						"AVG": "rooms_lat"
+					}
+				},
+				{
+					"avgAvg": {
+						"COUNT": "rooms_fullname"
+					}
+				}
+			]
+		}
+	},
+	"errorExpected": true,
+	"expected": "InsightError"
+}
