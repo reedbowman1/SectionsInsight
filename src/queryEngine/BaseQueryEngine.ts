@@ -49,7 +49,7 @@ export abstract class BaseQueryEngine<T> {
 	private sortResults(options: Options, results: InsightResult[]): InsightResult[] {
 		const sorted: InsightResult[] = [];
 		for (const item of results) {
-			let filtered: InsightResult = {};
+			const filtered: InsightResult = {};
 			for (const column of options.columns) {
 				filtered[column] = item[column];
 			}
