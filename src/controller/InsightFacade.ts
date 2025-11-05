@@ -27,7 +27,7 @@ import { RoomsProcessor } from "../dataProcessor/roomsProcessor";
  */
 
 export default class InsightFacade implements IInsightFacade {
-	private datasets: Map<string, Section[] | Room[]>;
+	public datasets: Map<string, Section[] | Room[]>;
 	private metadata: Map<string, { kind: InsightDatasetKind }>;
 	private dataDir: string;
 	private processor: SectionsProcessor;
