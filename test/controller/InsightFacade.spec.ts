@@ -73,7 +73,6 @@ describe("InsightFacade", function () {
 			expect(roomsDataset!.kind).to.equal(InsightDatasetKind.Rooms);
 		});
 
-
 		// Rejecting AddDataset where ID only contains a space
 		it("should reject adding a whitespace dataset id", async function () {
 			try {
@@ -362,6 +361,10 @@ describe("InsightFacade", function () {
 				expect(result).to.deep.include(item);
 			});
 
+			result.forEach((item: InsightResult) => {
+				expect(expected as InsightResult[]).to.deep.include(item);
+			});
+
 			const options = (input as any).OPTIONS;
 			if (options?.ORDER?.dir) {
 				checkSorted(options.ORDER as Sort, result, 0);
@@ -412,7 +415,7 @@ describe("InsightFacade", function () {
 			// Will *fail* if there is a problem reading ANY dataset.
 			const loadDatasetPromises: Promise<string[]>[] = [
 				facade.addDataset("sections", sections, InsightDatasetKind.Sections),
-				//facade.addDataset("rooms", rooms, InsightDatasetKind.Rooms),
+				facade.addDataset("rooms", rooms, InsightDatasetKind.Rooms),
 			];
 
 			try {
@@ -566,8 +569,9 @@ describe("InsightFacade", function () {
 		it("[valid/unusedKeys.json] Query with unused COLUMN keys", checkQuery);
 		it("[valid/simpleSort.json] Query with a simple Sort", checkQuery);
 		it("[valid/complexSort.json] Query with a complex Sort", checkQuery);
-		//it("[valid/validRoomTest.json] Query with a simple Room type", checkQuery);
-		//it("[valid/complexRoomQuery.json] Query with a complex Room type", checkQuery);
+		it("[valid/validRoomTest.json] Query with a simple Room type", checkQuery);
+		it("[valid/complexRoomQuery.json] Query with a complex Room type", checkQuery);
+		it("[valid/simpleRoomTest.json] Query with a simple Room query", checkQuery);
 
 		it("[invalid/invalid.json] Query missing WHERE", checkQuery);
 		it("[invalid/asteriskInMiddleOfString.json] query with asterisk 'in the middle'", checkQuery);
