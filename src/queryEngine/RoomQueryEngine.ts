@@ -68,7 +68,7 @@ export class RoomQueryEngine extends BaseQueryEngine<Room> {
 				dataset;
 				if (["fullname", "shortname", "number", "name", "address", "type", "furniture", "href"].includes(field)) {
 					result[column] = this.getRoomSField(room, field);
-				} else if (["avg", "pass", "fail", "audit", "year"].includes(field)) {
+				} else if (["lat", "lon", "seats"].includes(field)) {
 					result[column] = this.getRoomMField(room, field);
 				}
 			}

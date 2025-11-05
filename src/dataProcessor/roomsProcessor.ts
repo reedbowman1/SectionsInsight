@@ -211,6 +211,9 @@ export class RoomsProcessor {
 		const rows: any[] = [];
 
 		for (const cell of roomCells) {
+			if (cell.nodeName !== "td") {
+				continue;
+			}
 			const row = this.getParentNode(cell, "tr");
 			if (row && !rows.includes(row)) {
 				rows.push(row);
