@@ -73,6 +73,7 @@ export class QueryValidator {
 			throw new InsightError("Invalid apply rule target key");
 		}
 
+		if (this.validApplyKeys.has(rule.applyKey)) throw new InsightError("Duplicate APPLY key " + rule.applyKey);
 		this.validateKey(rule.field, rule.applyToken);
 		this.validApplyKeys.add(rule.applyKey);
 		return;

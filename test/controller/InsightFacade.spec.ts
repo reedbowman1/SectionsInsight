@@ -572,6 +572,8 @@ describe("InsightFacade", function () {
 		it("[valid/validRoomTest.json] Query with a simple Room type", checkQuery);
 		it("[valid/complexRoomQuery.json] Query with a complex Room type", checkQuery);
 		it("[valid/simpleRoomTest.json] Query with a simple Room query", checkQuery);
+		it("[valid/validComplexAvgAndSum.json] Query with a complex SUM and AVG calc", checkQuery);
+		it("[valid/roomsAllGroupFilters.json] Query with all group filters of Rooms", checkQuery);
 
 		it("[invalid/invalid.json] Query missing WHERE", checkQuery);
 		it("[invalid/asteriskInMiddleOfString.json] query with asterisk 'in the middle'", checkQuery);
@@ -601,5 +603,7 @@ describe("InsightFacade", function () {
 		it("[invalid/invalidApplyTargetDataset.json] Query with invalid apply rule target key dataset", checkQuery);
 		it("[invalid/invalidAPPLYKeyType.json] Query with invalid apply key target for AVG", checkQuery);
 		it("[invalid/invalidKeyInColumns.json] Query with invalid key in COLUMNS", checkQuery);
+		it("[invalid/invalidKeyInSum.json] Query with invalid key in SUM", checkQuery);
+		it("[invalid/duplicateApplyKey.json] Query with duplicate applyKey", checkQuery);
 	});
 });
