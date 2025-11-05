@@ -73,7 +73,6 @@ describe("InsightFacade", function () {
 			expect(roomsDataset!.kind).to.equal(InsightDatasetKind.Rooms);
 		});
 
-
 		// Rejecting AddDataset where ID only contains a space
 		it("should reject adding a whitespace dataset id", async function () {
 			try {
