@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { Card } from "./ui/Card";
 import { Button } from "./ui/Button";
 import type { Dataset } from "../types";
@@ -10,6 +11,7 @@ type Props = {
 };
 
 export default function DatasetList({ datasets, setDatasets }: Props) {
+	const [message, setMessage] = useState<string | null>(null);
 	function removeDataset(id: string) {
 		fetch(`${BASE_URL}/datasets/${id}`, { method: "DELETE" })
 			.then(async (r) => {
@@ -18,13 +20,23 @@ export default function DatasetList({ datasets, setDatasets }: Props) {
 			})
 			.then(() => {
 				setDatasets((prev: Dataset[]) => prev.filter((ds: Dataset) => ds.id !== id));
+				// show a small confirmation toast by setting a temporary message
+				// (we'll store it in local state below)
+				setMessage(`Dataset '${id}' removed.`);
+				window.setTimeout(() => setMessage(null), 3000);
 			})
-			.catch((e) => console.error(e));
+			.catch((e) => {
+				console.error(e);
+				setMessage(`Failed to remove dataset '${id}': ${(e as Error).message}`);
+				window.setTimeout(() => setMessage(null), 4000);
+			});
 	}
 
 	return (
 		<Card>
 			<h2 style={{ fontSize: "22px", marginBottom: "10px" }}>Current Datasets</h2>
+
+			{message && <p style={{ color: message.startsWith("Failed") ? "red" : "green" }}>{message}</p>}
 
 			{datasets.map((d: Dataset) => (
 				<div
@@ -46,3 +58,4 @@ export default function DatasetList({ datasets, setDatasets }: Props) {
 		</Card>
 	);
 }
+

@@ -5,7 +5,7 @@ import { Button } from "./ui/Button";
 import { Input } from "./ui/Input";
 import type { Dataset } from "../types";
 
-const BASE_URL = "http://localhost:5173";
+const BASE_URL = "http://localhost:4321";
 
 type Props = {
 	setDatasets: React.Dispatch<React.SetStateAction<Dataset[]>>;
@@ -27,17 +27,23 @@ export default function DatasetUploader({ setDatasets }: Props) {
 		setError("");
 		setSuccess("");
 
-		if (!id || id.includes("_") || /^\s*$/.test(id)) {
-			setError("Invalid ID: cannot contain underscores or be empty.");
-			return;
-		}
 		if (!file || !file.name.endsWith(".zip")) {
 			setError("Please upload a .zip file.");
 			return;
 		}
 
-		const base64 = btoa(String.fromCharCode(...new Uint8Array(await file.arrayBuffer())));
+		if (!id || id.includes("_") || /^\s*$/.test(id)) {
+			setError("Invalid ID: cannot contain underscores or be empty.");
+			return;
+		}
+		const dataUrl = await new Promise<string>((resolve, reject) => {
+			const reader = new FileReader();
+			reader.onload = () => resolve(String(reader.result));
+			reader.onerror = () => reject(reader.error);
+			reader.readAsDataURL(file);
+		});
 
+		const base64 = dataUrl.split(",")[1];
 		fetch(`${BASE_URL}/datasets/${id}`, {
 			method: "PUT",
 			headers: { "Content-Type": "text/plain" },

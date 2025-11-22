@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import DatasetUploader from "./components/DatasetUploader";
-import InsightsCard from "./components/InsightsCard";
 import DatasetList from "./components/DatasetList";
+import GlobalInsights from "./components/GlobalInsights";
 import type { Dataset } from "./types";
 
 const BASE_URL = "http://localhost:4321";
@@ -24,9 +24,7 @@ export default function App() {
 
 			<DatasetList datasets={datasets} setDatasets={setDatasets} />
 
-			{datasets.map((d) => (
-				<InsightsCard key={d.id} dataset={d} />
-			))}
+			<GlobalInsights datasets={datasets} />
 		</div>
 	);
 }
