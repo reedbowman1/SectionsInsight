@@ -1,13 +1,24 @@
-import { useMemo, useState } from "react";
+import { useMemo, useState, useEffect } from "react";
 import { Card } from "./ui/Card";
-import { Bar } from "react-chartjs-2";
+import { Line } from "react-chartjs-2";
+import {
+	Chart as ChartJS,
+	CategoryScale,
+	LinearScale,
+	PointElement,
+	LineElement,
+	Title,
+	Tooltip,
+	Legend,
+} from "chart.js";
+
+ChartJS.register(CategoryScale, LinearScale, PointElement, LineElement, Title, Tooltip, Legend);
+
 import type { Dataset } from "../types";
 
 const BASE_URL = "http://localhost:4321";
 
-type SeriesPoint = { year: string; value: number };
-
-async function fetchMetricForDataset(datasetId: string, queryBody: any): Promise<SeriesPoint[]> {
+async function fetchMetricForDataset(datasetId: string, queryBody: any): Promise<any[]> {
 	const body = {
 		...queryBody,
 		datasetId,
@@ -20,17 +31,31 @@ async function fetchMetricForDataset(datasetId: string, queryBody: any): Promise
 	});
 	if (!res.ok) throw new Error(`Query failed ${res.status}`);
 	const data = await res.json();
-	return Array.isArray(data) ? data : (data?.result ?? []);
+	if (Array.isArray(data)) return data;
+	if (Array.isArray(data?.result)) return data.result;
+	return [];
 }
 
 export default function GlobalInsights({ datasets }: { datasets: Dataset[] }) {
-	const datasetIds = useMemo(() => datasets.map((d) => d.id), [datasets]);
-	const [datasetSelection, setDatasetSelection] = useState<string>(datasetIds[0] ?? "");
+	const safeDatasets = useMemo(() => (Array.isArray(datasets) ? datasets : []), [datasets]);
+	const datasetIds = useMemo(() => safeDatasets.map((d) => d.id), [safeDatasets]);
+
+	const [datasetSelection, setDatasetSelection] = useState<string>("");
 	const [dept, setDept] = useState("");
 	const [code, setCode] = useState("");
 	const [loading, setLoading] = useState(false);
 	const [error, setError] = useState<string | null>(null);
 	const [chartData, setChartData] = useState<{ labels: string[]; values: number[] } | null>(null);
+
+	const [metricTypeSelected, setMetricTypeSelected] = useState<"avgGrade" | "passRate" | "deptEnrolment" | "">("");
+
+	const [noData, setNoData] = useState(false);
+
+	useEffect(() => {
+		if (!datasetSelection && datasetIds.length > 0) {
+			setDatasetSelection(datasetIds[0]);
+		}
+	}, [datasetIds, datasetSelection]);
 
 	async function loadMetric(metricType: "avgGrade" | "passRate" | "deptEnrolment") {
 		if (!datasetSelection) {
@@ -41,22 +66,111 @@ export default function GlobalInsights({ datasets }: { datasets: Dataset[] }) {
 		setLoading(true);
 		setError(null);
 		setChartData(null);
+		setNoData(false);
 
 		try {
+			setMetricTypeSelected(metricType);
 			const result = await fetchMetricForDataset(datasetSelection, {
 				query: {
 					type: metricType,
-					dept: dept || undefined,
+					dept: dept.toLowerCase() || undefined,
 					code: code || undefined,
 				},
 			});
-			setChartData({ labels: result.map((m) => m.year), values: result.map((m) => m.value) });
+
+			const labels: string[] = [];
+			const values: number[] = [];
+
+			for (const item of result) {
+				if (Array.isArray(item) && item.length >= 2) {
+					labels.push(String(item[0]));
+					values.push(Number(item[1]));
+					continue;
+				}
+
+				if (item && typeof item === "object") {
+					const labelKeys = ["year", "dept", "code", "name", "subject", "category", "term", "title"];
+					const valueKeys = ["average", "value", "passRate", "enrolment", "enrollment", "total", "count"];
+
+					let label: any = undefined;
+					let value: any = undefined;
+					let labelKeyUsed: string | undefined = undefined;
+
+					for (const k of labelKeys) {
+						if (k in item) {
+							label = item[k];
+							labelKeyUsed = k;
+							break;
+						}
+					}
+
+					for (const k of valueKeys) {
+						if (k in item) {
+							value = item[k];
+							break;
+						}
+					}
+
+					if (label === undefined) {
+						for (const [k, v] of Object.entries(item)) {
+							if (typeof v === "string" || typeof v === "number") {
+								label = v;
+								labelKeyUsed = k;
+								break;
+							}
+						}
+					}
+
+					if (value === undefined) {
+						for (const [k, v] of Object.entries(item)) {
+							if (k === labelKeyUsed) continue;
+							if (typeof v === "number") {
+								value = v;
+								break;
+							}
+						}
+
+						if (value === undefined) {
+							for (const [, v] of Object.entries(item)) {
+								if (typeof v === "number") {
+									value = v;
+									break;
+								}
+							}
+						}
+					}
+
+					labels.push(String(label ?? ""));
+					values.push(Number(value ?? NaN));
+					continue;
+				}
+
+				labels.push(String(item));
+				values.push(Number(item as any));
+			}
+
+			const hasValidValues = values.length > 0 && values.some((v) => !Number.isNaN(v));
+			if (labels.length === 0 || !hasValidValues) {
+				setNoData(true);
+				setChartData(null);
+			} else {
+				setNoData(false);
+				setChartData({ labels, values });
+			}
 		} catch (e) {
 			setError((e as Error).message || "Failed to load metric");
 		} finally {
 			setLoading(false);
 		}
 	}
+
+	const metricLabelMap: Record<string, string> = {
+		avgGrade: "Average Grade",
+		passRate: "Pass/Fail Rate",
+		deptEnrolment: "Total Enrollment",
+	};
+
+	const metricLabel = metricTypeSelected ? (metricLabelMap[metricTypeSelected] ?? "Metric") : "Metric";
 
 	return (
 		<Card>
@@ -113,21 +227,39 @@ export default function GlobalInsights({ datasets }: { datasets: Dataset[] }) {
 			{error && <p style={{ color: "red" }}>{error}</p>}
 
 			{chartData && (
-				<Bar
+				<Line
 					data={{
 						labels: chartData.labels,
 						datasets: [
 							{
-								label: "Metric",
+								label: metricLabel,
 								data: chartData.values,
-								backgroundColor: chartData.labels.map((_, i) => ["#0074ff", "#ff9900", "#44cc44"][i % 3]),
+								borderColor: chartData.labels.map((_, i) => ["#0074ff", "#ff9900", "#44cc44"][i % 3]),
+								backgroundColor: chartData.labels
+									.map((_, i) => ["#0074ff", "#ff9900", "#44cc44"][i % 3])
+									.map((c) => c + "33"),
+								fill: false,
+								tension: 0.25,
+								pointRadius: 3,
 							},
 						],
+					}}
+					options={{
+						responsive: true,
+						plugins: {
+							title: { display: true, text: metricLabel },
+							legend: { display: true, position: "top" },
+						},
+						scales: {
+							x: { title: { display: true, text: "Label" } },
+							y: { beginAtZero: false, title: { display: true, text: "Value" } },
+						},
 					}}
 				/>
 			)}
 
-			{!loading && !chartData && <p>No metric loaded.</p>}
+			{!loading && noData && <p>No data to display for the selected query.</p>}
+			{!loading && !chartData && !noData && <p>No metric loaded.</p>}
 		</Card>
 	);
 }

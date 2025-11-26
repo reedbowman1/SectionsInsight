@@ -17,7 +17,6 @@ type ChartData = {
 function extractChartData(results: any[]): ChartData | null {
 	if (!Array.isArray(results) || results.length === 0) return null;
 
-	// If results are objects with 'label' and 'value', use them
 	if (results.every((r) => r && typeof r === "object" && "label" in r && "value" in r)) {
 		return {
 			labels: results.map((r) => String(r.label)),
@@ -25,10 +24,8 @@ function extractChartData(results: any[]): ChartData | null {
 		};
 	}
 
-	// Otherwise, try to pick a string key as label and a numeric key as value
 	const keys = Object.keys(results[0]);
 	if (keys.length >= 2) {
-		// try all objects use first key as label and first numeric key as value
 		const labelKey = keys.find((k) => typeof results[0][k] === "string") ?? keys[0];
 		const valueKey = keys.find((k) => typeof results[0][k] === "number" || !isNaN(Number(results[0][k]))) ?? keys[1];
 
@@ -51,14 +48,8 @@ export default function InsightsCard({ dataset }: Props) {
 		setError(null);
 		setChart(null);
 
-		// The backend exposes a performQuery-like endpoint. We POST a simple query
-		// asking for a small summary for this dataset. The exact query shape may
-		// vary by backend; here we post a minimal request and handle multiple
-		// possible response shapes.
 		const queryBody = {
 			datasetId: dataset.id,
-			// An example query payload the server could accept; server may ignore
-			// or respond with a derived summary object.
 			query: {
 				type: "summary",
 			},
@@ -71,13 +62,11 @@ export default function InsightsCard({ dataset }: Props) {
 		})
 			.then(async (r) => {
 				if (!r.ok) {
-					// If server doesn't have performQuery, try /query
 					throw new Error(`Unexpected status ${r.status}`);
 				}
 				return r.json();
 			})
 			.catch(async (firstErr) => {
-				// fallback to /query endpoint
 				try {
 					const r2 = await fetch(`${BASE_URL}/query`, {
 						method: "POST",
@@ -92,8 +81,7 @@ export default function InsightsCard({ dataset }: Props) {
 			})
 			.then((data) => {
 				if (cancelled) return;
-				// The server may return { result: [...] } or just [...]
-				const results = Array.isArray(data) ? data : data?.result ?? data;
+				const results = Array.isArray(data) ? data : (data?.result ?? data);
 				const extracted = Array.isArray(results) ? extractChartData(results) : null;
 				if (extracted) setChart(extracted);
 				else setError("No chartable insights available for this dataset.");
@@ -115,7 +103,9 @@ export default function InsightsCard({ dataset }: Props) {
 		<Card>
 			<h2 style={{ fontSize: "20px", marginBottom: "10px" }}>
 				Insights for {dataset.id}
-				{typeof dataset.numRows === "number" && <span style={{ marginLeft: 8, fontSize: 12 }}>({dataset.numRows} rows)</span>}
+				{typeof dataset.numRows === "number" && (
+					<span style={{ marginLeft: 8, fontSize: 12 }}>({dataset.numRows} rows)</span>
+				)}
 			</h2>
 
 			{loading && <p>Loading insights…</p>}

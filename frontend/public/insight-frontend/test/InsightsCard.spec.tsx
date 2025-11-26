@@ -1,6 +1,6 @@
 import { render, screen, waitFor } from "@testing-library/react";
-import InsightsCard from "../InsightsCard";
-import type { Dataset } from "../../types";
+import InsightsCard from "../src/components/InsightsCard";
+import type { Dataset } from "../src/types";
 import { describe, expect, it, vi } from "vitest";
 
 describe("InsightsCard", () => {
@@ -15,12 +15,10 @@ describe("InsightsCard", () => {
 
 		render(<InsightsCard dataset={dataset} />);
 
-		// initial loading present
 		expect(screen.getByText(/Loading insights/i)).toBeInTheDocument();
 
 		await waitFor(() => expect(globalThis.fetch).toHaveBeenCalled());
 
-		// after load, either chart is rendered or text appears
 		await waitFor(() => expect(screen.queryByText(/Loading insights/i)).not.toBeInTheDocument());
 	});
 });

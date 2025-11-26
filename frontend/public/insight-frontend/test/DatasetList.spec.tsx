@@ -1,6 +1,6 @@
 import userEvent from "@testing-library/user-event";
-import DatasetList from "../DatasetList";
-import type { Dataset } from "../../types";
+import DatasetList from "../src/components/DatasetList";
+import type { Dataset } from "../src/types";
 import { describe, expect, it, vi } from "vitest";
 import { render, screen } from "@testing-library/react";
 

@@ -1,9 +1,9 @@
-import { useState } from "react";
+import { useState, useMemo } from "react";
 import { Card } from "./ui/Card";
 import { Button } from "./ui/Button";
 import type { Dataset } from "../types";
 
-const BASE_URL = "http://localhost:5173";
+const BASE_URL = "http://localhost:4321";
 
 type Props = {
 	datasets: Dataset[];
@@ -12,6 +12,7 @@ type Props = {
 
 export default function DatasetList({ datasets, setDatasets }: Props) {
 	const [message, setMessage] = useState<string | null>(null);
+	const safeDatasets = useMemo(() => (Array.isArray(datasets) ? datasets : []), [datasets]);
 	function removeDataset(id: string) {
 		fetch(`${BASE_URL}/datasets/${id}`, { method: "DELETE" })
 			.then(async (r) => {
@@ -20,8 +21,6 @@ export default function DatasetList({ datasets, setDatasets }: Props) {
 			})
 			.then(() => {
 				setDatasets((prev: Dataset[]) => prev.filter((ds: Dataset) => ds.id !== id));
-				// show a small confirmation toast by setting a temporary message
-				// (we'll store it in local state below)
 				setMessage(`Dataset '${id}' removed.`);
 				window.setTimeout(() => setMessage(null), 3000);
 			})
@@ -38,24 +37,27 @@ export default function DatasetList({ datasets, setDatasets }: Props) {
 
 			{message && <p style={{ color: message.startsWith("Failed") ? "red" : "green" }}>{message}</p>}
 
-			{datasets.map((d: Dataset) => (
-				<div
-					key={d.id}
-					style={{
-						display: "flex",
-						justifyContent: "space-between",
-						marginBottom: "10px",
-					}}
-				>
-					<span>
-						{d.id} — {d.numRows} rows
-					</span>
-					<Button danger onClick={() => removeDataset(d.id)}>
-						Delete
-					</Button>
-				</div>
-			))}
+			{safeDatasets.length === 0 ? (
+				<p style={{ fontStyle: "italic", color: "gray" }}>No datasets added</p>
+			) : (
+				safeDatasets.map((d: Dataset) => (
+					<div
+						key={d.id}
+						style={{
+							display: "flex",
+							justifyContent: "space-between",
+							marginBottom: "10px",
+						}}
+					>
+						<span>
+							{d.id} — {d.numRows} rows
+						</span>
+						<Button danger onClick={() => removeDataset(d.id)}>
+							Delete
+						</Button>
+					</div>
+				))
+			)}
 		</Card>
 	);
 }
-

@@ -1,7 +1,7 @@
 import { render, screen, waitFor } from "@testing-library/react";
 import "@testing-library/jest-dom";
 import userEvent from "@testing-library/user-event";
-import DatasetUploader from "../DatasetUploader";
+import DatasetUploader from "../src/components/DatasetUploader";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 describe("DatasetUploader", () => {

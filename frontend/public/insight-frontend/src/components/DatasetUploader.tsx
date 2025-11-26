@@ -44,22 +44,32 @@ export default function DatasetUploader({ setDatasets }: Props) {
 		});
 
 		const base64 = dataUrl.split(",")[1];
-		fetch(`${BASE_URL}/datasets/${id}`, {
-			method: "PUT",
-			headers: { "Content-Type": "text/plain" },
-			body: base64,
-		})
-			.then(async (r) => {
-				if (!r.ok) throw new Error(await r.text());
-				return r.json();
-			})
-			.then((updated) => {
-				setDatasets(updated as Dataset[]);
-				setSuccess(`Dataset '${id}' added.`);
-				setFile(null);
-				setId("");
-			})
-			.catch((e) => setError((e as Error).message));
+		try {
+			const res = await fetch(`${BASE_URL}/datasets/${id}`, {
+				method: "PUT",
+				headers: { "Content-Type": "text/plain" },
+				body: base64,
+			});
+
+			if (!res.ok) {
+				const body = await res.text();
+				throw new Error(body || `Upload failed with status ${res.status}`);
+			}
+
+			const listRes = await fetch(`${BASE_URL}/datasets`);
+			if (!listRes.ok) {
+				const body = await listRes.text();
+				throw new Error(`Uploaded but failed to refresh dataset list: ${body || listRes.status}`);
+			}
+			const listBody = await listRes.json();
+			const normalized = Array.isArray(listBody) ? listBody : (listBody?.result ?? []);
+			setDatasets(normalized as Dataset[]);
+			setSuccess(`Dataset '${id}' added.`);
+			setFile(null);
+			setId("");
+		} catch (e) {
+			setError((e as Error).message);
+		}
 	}
 
 	return (

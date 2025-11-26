@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import DatasetUploader from "./components/DatasetUploader";
 import DatasetList from "./components/DatasetList";
 import GlobalInsights from "./components/GlobalInsights";
+import ErrorBoundary from "./components/ErrorBoundary";
 import type { Dataset } from "./types";
 
 const BASE_URL = "http://localhost:4321";
@@ -11,7 +12,16 @@ export default function App() {
 
 	useEffect(() => {
 		fetch(`${BASE_URL}/datasets`)
-			.then((r) => r.json())
+			.then(async (r) => {
+				if (!r.ok) {
+					// swallow errors but don't crash
+					return [] as Dataset[];
+				}
+				const body = await r.json();
+				// normalize response shape: either an array or { result: [...] }
+				const normalized: Dataset[] = Array.isArray(body) ? body : (body?.result ?? []);
+				return normalized;
+			})
 			.then((data) => setDatasets(data as Dataset[]))
 			.catch(() => {});
 	}, []);
@@ -24,7 +34,9 @@ export default function App() {
 
 			<DatasetList datasets={datasets} setDatasets={setDatasets} />
 
-			<GlobalInsights datasets={datasets} />
+			<ErrorBoundary>
+				<GlobalInsights datasets={datasets} />
+			</ErrorBoundary>
 		</div>
 	);
 }
