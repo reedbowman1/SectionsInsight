@@ -74,7 +74,7 @@ export default class Server {
 			}
 
 			if (typeof raw !== "string") {
-				raw = raw == null ? "" : String(raw);
+				raw = raw === null ? "" : String(raw);
 			}
 
 			const content = raw.trim();
@@ -82,8 +82,6 @@ export default class Server {
 				res.status(Server.STATUS_BAD_REQUEST).json({ error: "Empty upload payload" });
 				return;
 			}
-
-			const data = Buffer.from(content, "base64");
 			const result = await this.facade.addDataset(id, content, InsightDatasetKind.Sections);
 			res.status(Server.STATUS_OK).json({ result });
 		} catch (err) {
@@ -172,9 +170,7 @@ export default class Server {
 		courseId: string | undefined
 	): Promise<any[]> {
 		const query = this.buildCourseAverageQuery(dept, courseId, id);
-		console.log("QUERY: ", JSON.stringify(query));
 		const results = await this.facade.performQuery(query);
-		console.log("RESULTS: ", JSON.stringify(results));
 
 		return results.map((row: any) => ({
 			year: row[`${id}_year`],
@@ -188,7 +184,6 @@ export default class Server {
 		courseId: string | undefined
 	): Promise<any[]> {
 		const query = this.buildPassFailQuery(dept, courseId, id);
-		console.log("QUERY: ", JSON.stringify(query));
 		const results = await this.facade.performQuery(query);
 
 		return results.map((row: any) => {
