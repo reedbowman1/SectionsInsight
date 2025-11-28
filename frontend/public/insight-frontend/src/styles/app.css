@@ -1,0 +1,51 @@
+body {
+	margin: 0;
+	font-family: Arial, sans-serif;
+	background: #f7f7f7;
+}
+
+.container {
+	max-width: 800px;
+	margin: auto;
+	padding: 20px;
+}
+
+.card {
+	background: white;
+	border-radius: 12px;
+	padding: 20px;
+	margin-bottom: 20px;
+	border: 1px solid #ccc;
+}
+
+.button {
+	padding: 10px 16px;
+	background: #0074ff;
+	border: none;
+	color: white;
+	border-radius: 6px;
+	cursor: pointer;
+}
+
+.button.danger {
+	background: #d9534f;
+}
+
+.input {
+	width: 100%;
+	padding: 10px;
+	border-radius: 6px;
+	border: 1px solid #ccc;
+	margin-bottom: 10px;
+}
+
+.dropzone {
+	padding: 20px;
+	border: 2px dashed #bbb;
+	border-radius: 10px;
+	text-align: center;
+	cursor: pointer;
+}
+.dropzone.active {
+	background: #e9e9e9;
+}
