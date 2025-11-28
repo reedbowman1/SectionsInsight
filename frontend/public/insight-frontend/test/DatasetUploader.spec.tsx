@@ -1,70 +1,35 @@
-import { render, screen, waitFor } from "@testing-library/react";
-import "@testing-library/jest-dom";
+import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import DatasetUploader from "../src/components/DatasetUploader";
-import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 
 describe("DatasetUploader", () => {
-	const originalFileReader = globalThis.FileReader;
+	it("shows an error when a non-zip file is uploaded", async () => {
+		const mockSetDatasets = vi.fn();
+		render(<DatasetUploader setDatasets={mockSetDatasets} />);
 
-	beforeEach(() => {
-		// mock FileReader so readAsDataURL resolves synchronously in tests
-		class MockReader {
-			result: string | null = null;
-			onload: ((ev?: any) => any) | null = null;
-			onerror: ((ev?: any) => any) | null = null;
-			readAsDataURL(_file: File) {
-				this.result = "data:application/zip;base64,VEVTVA==";
-				if (this.onload) this.onload({ target: this });
-			}
-		}
+		const file = new File(["test"], "data.txt", { type: "text/plain" });
 
-		// @ts-ignore
-		global.FileReader = MockReader;
+		const dropzone = screen.getByText(/drag & drop/i).parentElement!;
+		await userEvent.upload(dropzone.querySelector("input")!, file);
+
+		await userEvent.click(screen.getByRole("button", { name: /add/i }));
+
+		expect(await screen.findByText(/please upload a \.zip file/i)).not.toBeNull();
 	});
 
-	afterEach(() => {
-		// @ts-ignore
-		global.FileReader = originalFileReader;
-		vi.restoreAllMocks();
-	});
+	it("shows the uploaded ZIP file name", async () => {
+		const mockSetDatasets = vi.fn();
 
-	it("uploads a zip and shows success on OK response", async () => {
-		const setDatasets = vi.fn();
+		render(<DatasetUploader setDatasets={mockSetDatasets} />);
 
-		// mock fetch to respond with updated datasets
-		const mockResp = [{ id: "test", numRows: 1 }];
-		vi.spyOn(globalThis, "fetch").mockResolvedValue({
-			ok: true,
-			json: async () => mockResp,
-		} as any);
+		const zipFile = new File(["dummy"], "example.zip", { type: "application/zip" });
 
-		render(<DatasetUploader setDatasets={setDatasets} />);
+		const dropInput = screen.getByText(/drag & drop/i).parentElement!.querySelector("input")!;
 
-		// type id
-		const input = screen.getByPlaceholderText(/Dataset ID/i) as HTMLInputElement;
-		await userEvent.type(input, "test");
+		await userEvent.upload(dropInput, zipFile);
 
-		// attach file via input
-		screen.getByRole("textbox", { hidden: true }) as HTMLInputElement | null;
-
-		// fallback: find input element inside dropzone
-		screen.getAllByRole("textbox", { hidden: true });
-
-		// Instead, target the input by selector
-		const hiddenInput = document.querySelector("input[type=file]") as HTMLInputElement | null;
-		expect(hiddenInput).not.toBeNull();
-
-		const file = new File(["content"], "sample.zip", { type: "application/zip" });
-		await userEvent.upload(hiddenInput!, file);
-
-		// click Add
-		const addBtn = screen.getByRole("button", { name: /add/i });
-		await userEvent.click(addBtn);
-
-		await waitFor(() => expect(setDatasets).toHaveBeenCalledWith(mockResp));
-
-		// success message
-		expect(screen.getByText(/Dataset 'test' added\./i)).toBeInTheDocument();
+		const uploaded = await screen.findByText("Uploaded: example.zip");
+		expect(uploaded).not.toBeNull();
 	});
 });

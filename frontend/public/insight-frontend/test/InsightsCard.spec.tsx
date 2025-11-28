@@ -15,10 +15,10 @@ describe("InsightsCard", () => {
 
 		render(<InsightsCard dataset={dataset} />);
 
-		expect(screen.getByText(/Loading insights/i)).toBeInTheDocument();
+		expect(screen.getByText(/Loading insights/i)).not.toBeNull();
 
 		await waitFor(() => expect(globalThis.fetch).toHaveBeenCalled());
 
-		await waitFor(() => expect(screen.queryByText(/Loading insights/i)).not.toBeInTheDocument());
+		await waitFor(() => expect(screen.queryByText(/Loading insights/i)).toBeNull());
 	});
 });

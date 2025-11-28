@@ -15,8 +15,7 @@ describe("DatasetList", () => {
 
 		const del = await screen.findByRole("button", { name: /delete/i });
 		await userEvent.click(del);
-
-		// setDatasets should be called to remove the dataset from list
+		// expect remove
 		expect(setDatasets).toHaveBeenCalled();
 	});
 });

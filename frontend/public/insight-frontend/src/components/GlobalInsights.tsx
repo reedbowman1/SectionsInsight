@@ -219,7 +219,7 @@ export default function GlobalInsights({ datasets }: { datasets: Dataset[] }) {
 					Avg pass/fail rate
 				</button>
 				<button onClick={() => loadMetric("deptEnrolment")} disabled={loading}>
-					Dept total enrolment
+					Total enrolment
 				</button>
 			</div>
 
@@ -247,12 +247,12 @@ export default function GlobalInsights({ datasets }: { datasets: Dataset[] }) {
 					options={{
 						responsive: true,
 						plugins: {
-							title: { display: true, text: metricLabel },
+							title: { display: true, text: "Insight Metrics" },
 							legend: { display: true, position: "top" },
 						},
 						scales: {
-							x: { title: { display: true, text: "Label" } },
-							y: { beginAtZero: false, title: { display: true, text: "Value" } },
+							x: { title: { display: true, text: "Year" } },
+							y: { beginAtZero: false, title: { display: true, text: metricLabel } },
 						},
 					}}
 				/>
