@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import DatasetUploader from "./components/DatasetUploader";
 import DatasetList from "./components/DatasetList";
 import GlobalInsights from "./components/GlobalInsights";
+import FilterInsights from "./components/FilterInsights";
 import ErrorBoundary from "./components/ErrorBoundary";
 import type { Dataset } from "./types";
 
@@ -14,11 +15,9 @@ export default function App() {
 		fetch(`${BASE_URL}/datasets`)
 			.then(async (r) => {
 				if (!r.ok) {
-					// swallow errors but don't crash
 					return [] as Dataset[];
 				}
 				const body = await r.json();
-				// normalize response shape: either an array or { result: [...] }
 				const normalized: Dataset[] = Array.isArray(body) ? body : (body?.result ?? []);
 				return normalized;
 			})
@@ -36,6 +35,7 @@ export default function App() {
 
 			<ErrorBoundary>
 				<GlobalInsights datasets={datasets} />
+				<FilterInsights datasets={datasets} />
 			</ErrorBoundary>
 		</div>
 	);

@@ -49,6 +49,7 @@ export default class Server {
 		this.express.delete("/datasets/:id", this.removeDataset);
 		this.express.post("/query", this.performQuery);
 		this.express.get("/datasets", this.listDatasets);
+		this.express.post("/datasets/:id", this.perfromAdvancedQuery);
 	}
 
 	private echo(req: Request, res: Response): void {
@@ -127,6 +128,16 @@ export default class Server {
 
 			const result = await this.handleInsightQuery(datasetId, insightRequest);
 
+			res.status(Server.STATUS_OK).json({ result });
+		} catch (err) {
+			res.status(Server.STATUS_BAD_REQUEST).json({ error: (err as Error).message });
+		}
+	};
+
+	private perfromAdvancedQuery = async (req: Request, res: Response): Promise<void> => {
+		try {
+			const metadata = req.body.metadata;
+			const result = await this.facade.performQuery(metadata.query);
 			res.status(Server.STATUS_OK).json({ result });
 		} catch (err) {
 			res.status(Server.STATUS_BAD_REQUEST).json({ error: (err as Error).message });
